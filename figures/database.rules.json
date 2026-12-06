@@ -1,0 +1,521 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "st": {
+      ".read": "auth != null && auth.uid === 'WjzTvjoYtjcshmTn4P7Lg5yKsdE3'",
+      "$date": {
+        "$page": {
+          "$k": {
+            ".write": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/) && $page.matches(/^[a-z0-9_-]{1,20}$/) && $k.matches(/^[a-z0-9-]{1,20}$/)",
+            ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+          }
+        }
+      }
+    },
+    "dist": {
+      "$date": {
+        ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+        "$g": {
+          "$b": {
+            ".write": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/) && $g.matches(/^[a-z0-9]{1,20}$/) && $b.matches(/^b([0-9]|1[01])$/)",
+            ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+          }
+        }
+      }
+    },
+    "dg": {
+      "$date": {
+        ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+        "$g": {
+          "$p": {
+            ".write": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/) && $g.matches(/^[a-z0-9]{1,20}$/) && $p.matches(/^[A-Za-z0-9_-]{20}$/) && !data.exists()",
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 120 && newData.val() % 1 === 0"
+          }
+        }
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": true,
+        ".write": true,
+        ".validate": "$code.matches(/^[A-Z]{4}$/) && newData.hasChildren(['created', 'players']) && newData.child('created').isNumber()",
+        "game": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "players": {
+          ".validate": "newData.hasChildren()",
+          "$pid": {
+            ".validate": "$pid.matches(/^[A-Za-z0-9_-]{1,40}$/)",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            }
+          }
+        }
+      }
+    },
+    "leaderboard": {
+      "$date": {
+        ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          ".validate": "newData.hasChildren(['name', 's', 'c', 't']) && newData.child('t').val() === now",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+          },
+          "t": {
+            ".validate": "newData.isNumber()"
+          },
+          "s": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= ($date >= '2026-11-16' ? 1600 : 5000)"
+          },
+          "m": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+          },
+          "sec": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+          },
+          "ar": {
+            ".validate": "newData.val() === 1"
+          },
+          "pd": {
+            ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+          },
+          "c": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 16 && newData.val() % 1 === 0"
+          },
+          "w": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "n": {
+            ".validate": "newData.isNumber() && newData.val() >= 3 && newData.val() <= 5 && newData.val() % 1 === 0"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "lb": {
+      "capitals": {
+        "$date": {
+          ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            ".validate": "newData.hasChildren(['name', 's', 'c', 't']) && newData.child('t').val() === now",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= ($date >= '2026-11-16' ? 1600 : 5000)"
+            },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "sec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "pd": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "c": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 16 && newData.val() % 1 === 0"
+            },
+            "w": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "n": {
+              ".validate": "newData.isNumber() && newData.val() >= 3 && newData.val() <= 5 && newData.val() % 1 === 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "connections": {
+        "$date": {
+          ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            ".validate": "newData.hasChildren(['name', 's', 't']) && newData.child('t').val() === now",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4"
+            },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "sec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "pd": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "top10": {
+        "$date": {
+          ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            ".validate": "newData.hasChildren(['name', 's', 't']) && newData.child('t').val() === now",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10"
+            },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "sec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "pd": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "sil-easy": {
+        "$date": {
+          ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            ".validate": "newData.hasChildren(['name', 's', 't']) && newData.child('t').val() === now",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9"
+            },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "sec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "pd": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "sil-normal": {
+        "$date": {
+          ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            ".validate": "newData.hasChildren(['name', 's', 't']) && newData.child('t').val() === now",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9"
+            },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "sec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "pd": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "sil-hard": {
+        "$date": {
+          ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            ".validate": "newData.hasChildren(['name', 's', 't']) && newData.child('t').val() === now",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9"
+            },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "sec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "pd": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "customs": {
+        "$date": {
+          ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            ".validate": "newData.hasChildren(['name', 's', 't']) && newData.child('t').val() === now",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= (newData.parent().child('x3').val() === 1 || $date > '2026-11-15' ? 100 : 25)"
+            },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "sec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "pd": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "r": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5 && newData.val() % 1 === 0"
+            },
+            "x3": {
+              ".validate": "newData.val() === 1"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "flagpie": {
+        "$date": {
+          ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            ".validate": "newData.hasChildren(['name', 's', 't']) && newData.child('t').val() === now",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= (newData.parent().child('x3').val() === 1 || $date > '2026-11-15' ? 100 : 25)"
+            },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "sec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "pd": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "r": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5 && newData.val() % 1 === 0"
+            },
+            "x3": {
+              ".validate": "newData.val() === 1"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "compass": {
+        "$date": {
+          ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            ".validate": "newData.hasChildren(['name', 's', 't']) && newData.child('t').val() === now",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= (newData.parent().child('x3').val() === 1 || $date > '2026-11-15' ? 100 : 25)"
+            },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "sec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "pd": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "r": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5 && newData.val() % 1 === 0"
+            },
+            "x3": {
+              ".validate": "newData.val() === 1"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "impostor": {
+        "$date": {
+          ".read": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $date.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            ".validate": "newData.hasChildren(['name', 's', 't']) && newData.child('t').val() === now",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= ($date >= '2026-11-16' ? 100 : newData.parent().child('x3').val() === 1 ? 90 : 30)"
+            },
+            "m": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+            },
+            "sec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+            },
+            "ar": {
+              ".validate": "newData.val() === 1"
+            },
+            "pd": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "r": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 6 && newData.val() % 1 === 0"
+            },
+            "x3": {
+              ".validate": "newData.val() === 1"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "$game": {
+        ".validate": false
+      }
+    },
+    "gprofiles": {
+      "$game": {
+        "$uid": {
+          ".read": true,
+          ".write": "auth != null && auth.uid === $uid && $game.matches(/^[a-z0-9-]{1,20}$/)",
+          ".validate": "newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length <= 16"
+        }
+      }
+    },
+    "profiles": {
+      "$uid": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name', 'd', 's', 'f']) && newData.child('name').isString() && newData.child('name').val().length <= 16"
+      }
+    },
+    "names": {
+      "$key": {
+        ".read": true,
+        ".write": "auth != null && (data.exists() ? data.val() === auth.uid && (newData.exists() ? newData.val() === auth.uid : newData.parent().parent().child('pnames').child(auth.uid).child('k').val() !== $key) : newData.isString() && newData.parent().parent().child('pnames').child(newData.val()).child('k').val() === $key && (newData.val() === auth.uid || !root.child('pnames').child(newData.val()).exists()))"
+      }
+    },
+    "pnames": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && newData.exists() && (auth.uid === $uid || (!data.exists() && newData.child('t').val() === 0 && newData.child('n').val() === root.child('users').child($uid).child('profile').child('name').val()))",
+        ".validate": "newData.hasChildren(['n', 'k', 't']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 16 && newData.child('k').isString() && newData.child('k').val().matches(/^[a-z0-9]{1,16}$/) && newData.child('k').val() === newData.child('n').val().toLowerCase().replace(' ', '').replace('à', 'a').replace('á', 'a').replace('â', 'a').replace('ä', 'a').replace('ã', 'a').replace('å', 'a').replace('è', 'e').replace('é', 'e').replace('ê', 'e').replace('ë', 'e').replace('ì', 'i').replace('í', 'i').replace('î', 'i').replace('ï', 'i').replace('ò', 'o').replace('ó', 'o').replace('ô', 'o').replace('ö', 'o').replace('õ', 'o').replace('ù', 'u').replace('ú', 'u').replace('û', 'u').replace('ü', 'u').replace('ñ', 'n').replace('ç', 'c').replace('ý', 'y').replace('ÿ', 'y') && newData.parent().parent().child('names').child(newData.child('k').val()).val() === $uid && newData.child('t').isNumber() && (!data.exists() || data.child('k').val() === newData.child('k').val() || !newData.parent().parent().child('names').child(data.child('k').val()).exists()) && (data.exists() ? (newData.child('n').val() === data.child('n').val() && newData.child('k').val() === data.child('k').val() && newData.child('t').val() === data.child('t').val()) || (newData.child('t').val() === now && now >= data.child('t').val() + 2592000000) : (newData.child('t').val() === 0 || newData.child('t').val() === now))"
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "profile": {
+          ".validate": "(!data.exists() || newData.parent().parent().parent().child('pnames').child($uid).child('n').val() === newData.child('name').val()) && newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 16"
+        },
+        "games": {
+          "$id": {
+            ".validate": "newData.hasChildren(['m', 's', 'n']) && newData.child('s').isNumber() && newData.child('n').isNumber()"
+          }
+        },
+        "archive": {
+          "$date": {
+            ".validate": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/) && newData.hasChildren(['s', 'c', 'n', 'd']) && newData.child('s').isNumber() && newData.child('c').isNumber() && newData.child('n').isNumber() && newData.child('d').isString() && (!data.exists() || data.child('d').val() === newData.child('d').val())"
+          }
+        },
+        "daily": {
+          "$date": {
+            ".validate": "$date.matches(/^\\d{4}-\\d{2}-\\d{2}$/) && newData.hasChildren(['s', 'c', 'n', 'd']) && newData.child('s').isNumber() && newData.child('c').isNumber() && newData.child('n').isNumber() && newData.child('d').isString() && (!data.exists() || !data.child('d').exists() || data.child('d').val() === newData.child('d').val())"
+          }
+        }
+      }
+    }
+  }
+}

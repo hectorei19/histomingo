@@ -1,0 +1,19 @@
+Copyright (c) 2026 Héctor Rallo Tolos. All rights reserved.
+
+This repository and the Geomingo website (https://geomingo.com/) — the code,
+the games, their texts and puzzles, the design, the Geomingo name and Mingo —
+are the property of Héctor Rallo Tolos.
+
+No permission is granted to copy, modify, publish, distribute, host or sell
+any part of it, in whole or in part, without prior written permission from
+the copyright holder. Viewing the source on GitHub and playing the games on
+https://geomingo.com/ does not grant any of these rights.
+
+Third-party material used by the games (map and border data, country data,
+flags and fonts) remains under its own licence, as listed in each game's
+README and in the games' "Credits & data sources".
+
+Data adapted from third parties stays under the licence of its source: the
+country data adapted from mledoze/countries under the Open Database License
+(ODbL) 1.0, and the figures taken from Wikipedia under CC BY-SA 4.0. Anyone
+reusing that data must follow those licences.

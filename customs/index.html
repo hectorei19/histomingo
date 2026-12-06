@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-game="customs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Time Desk · Histomingo</title>
+<meta name="description" content="Guess the historical figure from five progressive clues at Mingo's Time Desk. Five new visitors every day. Daily world history games from Histomingo.">
+<meta name="theme-color" content="#151E30">
+<link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<link rel="manifest" href="../brand/site.webmanifest?v=1">
+<script src="../brand/mingo.js?v=2026120501"></script>
+<script src="../brand/account.js?v=2026120501"></script>
+<script src="../brand/party.js?v=2026120501"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<style>
+.play{display:flex;flex-direction:column;gap:12px;width:100%}
+.desk{display:flex;flex-wrap:wrap;gap:6px;width:100%}.desk>button{flex:0 0 calc((100% - 24px) / 5)!important}
+.desk button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;background:var(--sheet);border:2px dashed var(--line);border-radius:10px;color:var(--ink-2);font:inherit;font-size:.7rem;cursor:default}
+.desk button b{font-family:var(--mono);font-size:.95rem;color:var(--ink)}
+.desk button .ebadge{font-family:var(--mono);font-size:.66rem;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--sea-soft);color:var(--sea)}
+.desk button.right,.desk button.wrong{padding:6px 2px;cursor:pointer}
+.desk button.sel{border:2px solid var(--flamingo);background:var(--flamingo);color:var(--on-flamingo);font-weight:700;letter-spacing:.06em}
+.desk button.sel b{font-size:1.1rem;color:var(--on-flamingo)}
+.desk button.right{border-style:solid;border-color:var(--good);background:var(--p4-soft)}
+.desk button.wrong{border-style:solid;border-color:var(--bad);background:var(--p0-soft)}
+.clues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.clue{display:flex;gap:12px;align-items:flex-start;background:var(--sheet);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.clue .ci{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sea-soft);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:.85rem}
+.clue .ct{display:flex;flex-direction:column;gap:2px;min-width:0}
+.clue .ct span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.clue .ct b{font-weight:600;font-size:1rem;line-height:1.3}
+.clue .ct small{font-size:.85rem;color:var(--ink-2)}
+.clue.new{border:2px solid var(--gold)}
+.clue.off{border-style:dashed;opacity:.55}
+.missed{display:flex;flex-direction:column;gap:2px;margin:0;border:2px solid var(--bad);background:var(--bad-soft);border-radius:12px;padding:9px 12px}
+.missed b{color:var(--bad)}
+.missed span{font-size:.9rem;color:var(--ink-2)}
+.locked{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink-2);font-size:.92rem}
+.locked .linkbtn{margin-left:auto}
+.left{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:2px solid var(--good);border-radius:16px;padding:16px 14px;background:var(--p4-soft)}
+.left.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.left .ebig{font-family:var(--mono);font-size:.82rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sheet);border:1px solid var(--line);color:var(--gold)}
+.left .ln{font-family:var(--display);font-weight:700;font-size:1.75rem;line-height:1.1;overflow-wrap:anywhere}
+.left .lst{font-family:var(--type,var(--mono));letter-spacing:.15em;font-weight:700;color:var(--good);border:2px solid currentColor;padding:2px 10px;border-radius:4px;transform:rotate(-4deg)}
+.left.wrong .lst{color:var(--bad)}
+.left .ls{color:var(--ink-2);font-size:.92rem}
+.left .primary{width:100%;margin-top:6px}
+.reveal{display:flex;align-items:center;gap:12px;background:var(--sheet);border:2px solid var(--good);border-radius:16px;padding:10px 12px}
+.reveal.wrong{border-color:var(--bad)}
+.reveal .epill{flex:none;font-family:var(--mono);font-size:.76rem;font-weight:700;padding:4px 8px;border-radius:8px;background:var(--sea-soft);color:var(--sea)}
+.reveal .rn{display:flex;flex-direction:column;min-width:0}
+.reveal .rn b{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.1}
+.reveal .rn small{color:var(--ink-2);font-size:.88rem}
+.reveal .rpts{margin-left:auto;font-family:var(--mono);font-size:.95rem;white-space:nowrap;color:var(--gold)}
+.ans{display:flex;flex-direction:column;gap:6px}
+.ans input{width:100%;border:1.5px solid var(--ink);border-radius:5px;padding:12px;font-size:1.1rem;background:var(--paper)}
+.ans .sugg{max-height:none}
+.dsq{grid-template-columns:repeat(5,1fr);width:100px}
+.dsq i.mid{background:var(--p2)}
+.dsq i.bad{background:var(--bad)}
+.arch .dsq{width:64px}
+.cpre{display:flex;gap:6px;width:100%}
+.cpre i{flex:1;aspect-ratio:3/4;border-radius:8px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
+</style>
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
+<div id="layer"></div>
+
+<script src="../data/history.js?v=2026120501"></script>
+<script src="../shared/games.js?v=2026120501"></script>
+<script src="../shared/minigames.js?v=2026120501"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="../brand/firebase-config.js?v=2026120501"></script>
+<script src="../shared/race.js?v=2026120501"></script>
+<script>
+const CLUES = 5, PER = 5, FIRST = '2026-12-05';
+const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+FIGURES.forEach(c => {
+  c.k = N(c.n);
+  c.ak = (c.al || []).map(N);
+  c.wk = c.n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i, a) => a.slice(i).join('')).slice(1);
+});
+const cByCode = Object.fromEntries(FIGURES.map(c => [c.c, c]));
+const ROLE_NAME = { ruler: 'Ruler & Statesperson', military: 'Military Commander', science: 'Science & Invention', arts: 'Arts & Literature', thought: 'Philosophy & Thought', explorer: 'Exploration & Navigation' };
+
+function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+const worth = q => Histomingo.CL3[q.k - 1] || 0;
+const ptsOf = q => Histomingo.clFlag(q);
+const isNew = () => true;
+const newQ = c => ({ c, k: 1, tries: [], st: 'play', x3: 1 });
+
+let query = '', typing = false;
+
+function clue(q, i) {
+  const c = cByCode[q.c], eraName = (ERA_BY_ID[c.era] && ERA_BY_ID[c.era].n) || c.era;
+  if (i === 0) {
+    const span = c.died != null ? `Lived ${fmtYear(c.born)} – ${fmtYear(c.died)} (${c.died - c.born} years)` : `Born ${fmtYear(c.born)}`;
+    return { ico: 1, lab: 'Temporal Stamp', main: eraName, sub: span };
+  }
+  if (i === 1) {
+    const roles = (c.role || []).map(r => ROLE_NAME[r] || r).join(' · ');
+    return { ico: 2, lab: 'Origin & Calling', main: `${c.nat} · ${REG_NAME[c.r] || c.r}`, sub: roles };
+  }
+  if (i === 2) return { ico: 3, lab: 'Chronicle Note', main: c.clues[0], sub: '' };
+  if (i === 3) return { ico: 4, lab: 'Archive Dossier', main: c.clues[1], sub: '' };
+  return { ico: 5, lab: 'Signature Moment', main: c.clues[2], sub: c.hint ? 'Summary: ' + c.hint : '' };
+}
+function cluesHTML(q) {
+  const done = q.st !== 'play';
+  return `<ol class="clues">${Array.from({ length: CLUES }, (_, i) => {
+    if (i >= q.k && !done) return '';
+    const x = clue(q, i);
+    return `<li class="clue${!done && i === q.k - 1 ? ' new' : ''}${i >= q.k ? ' off' : ''}"><span class="ci">${x.ico}</span><span class="ct"><span>${x.lab}</span><b>${esc(x.main)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span></li>`;
+  }).join('')}</ol>`;
+}
+
+function matches(t) {
+  const k = N(t); if (k.length < 2) return [];
+  const ex = [], st = [], wd = [], ins = [];
+  for (const c of FIGURES) {
+    if (c.k === k || c.ak.includes(k)) ex.push(c);
+    else if (c.k.startsWith(k) || c.ak.some(a => a.startsWith(k))) st.push(c);
+    else if (c.wk.some(w => w.startsWith(k))) wd.push(c);
+    else if (k.length >= 3 && (c.k.includes(k) || c.ak.some(a => a.includes(k)))) ins.push(c);
+  }
+  return [...ex, ...st, ...wd, ...ins].slice(0, 6);
+}
+function suggHTML(q) {
+  if (query.trim().length < 2) return SHEETS ? '<li class="hint" style="padding:8px 2px">Start typing, then tap the historical figure.</li>' : '';
+  const res = matches(query);
+  if (!res.length) return `<li class="hint" style="padding:8px 2px">No figure matches “${esc(query)}”.</li>`;
+  return res.map(c => { const t = q.tries.includes(c.c); return `<li><button data-g="${c.c}" ${t ? 'disabled' : ''}>${esc(c.n)} <small style="opacity:.65">(${esc(c.era)})</small>${t ? '<span class="tag">not it</span>' : ''}</button></li>`; }).join('');
+}
+function answerBoxHTML(q) {
+  if (SHEETS) return askBtnHTML('Type a historical figure…');
+  return `<div class="ans"><input id="q" placeholder="Type a historical figure…" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(query)}" aria-label="Type a historical figure"><ul class="sugg" id="sugg">${suggHTML(q)}</ul></div>`;
+}
+function bindAnswer(q, onPick) {
+  if (SHEETS) {
+    bindAsk($('askbtn') ? {
+      key: q.c + ':' + q.k + ':' + view, back: 'Back to the clues', ph: 'Type a historical figure…',
+      head: `<span>Who is at the Time Desk? <i>${worth(q)} ${view === 'daily' && D ? 'yrs' : 'point' + (worth(q) === 1 ? '' : 's')}</i></span>`,
+      sugg: t => { query = t; return suggHTML(q); }, first: t => { const m = matches(t).filter(c => !q.tries.includes(c.c)); return m[0] && m[0].c; }, pick: onPick
+    } : null); return;
+  }
+  const box = $('q'); if (!box) return;
+  const draw = () => { const u = $('sugg'); if (u) { u.innerHTML = suggHTML(q); u.querySelectorAll('[data-g]').forEach(b => b.onclick = () => onPick(b.dataset.g)); } };
+  box.oninput = e => { query = e.target.value; draw(); };
+  box.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const m = matches(query).filter(c => !q.tries.includes(c.c)); if (m[0]) onPick(m[0].c); } };
+  draw(); if (query || typing) setTimeout(() => { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }, 0);
+}
+function answer(q, code) {
+  Histomingo.stat('start');
+  if (code === q.c) { q.st = 'right'; return 'right'; }
+  q.tries.push(code);
+  if (q.k >= CLUES) { q.st = 'wrong'; return 'out'; }
+  q.k++; return 'wrong';
+}
+function nextClue(q) { if (q.st !== 'play') return; if (q.k < CLUES) q.k++; else q.st = 'wrong'; }
+const tk = Histomingo.tk;
+function feedback(q, res) { if (res === 'right') Histomingo.stamp('customs', cByCode[q.c].n, '+' + worth(q), q.c); }
+function revealHTML(q) {
+  const c = cByCode[q.c], ok = q.st === 'right';
+  return `<div class="reveal ${ok ? '' : 'wrong'}"><span class="epill">${esc(c.era)}</span><span class="rn"><b>${esc(c.n)}</b><small>${ok ? 'Right with ' + q.k + ' clue' + (q.k === 1 ? '' : 's') : 'The answer'} · ${esc(c.nat)} (${fmtYear(c.born)})</small></span><span class="rpts">${ok ? '+' + worth(q) : '0'}</span></div>`;
+}
+const deskHTML = G => `<div class="desk" role="group" aria-label="The five visitors">${G.qs.map((q, i) => {
+  const cur = i === G.sel && !G.over && G.left == null, cls = [cur ? 'sel' : '', q.st === 'right' ? 'right' : q.st === 'wrong' ? 'wrong' : ''].join(' ');
+  return `<button data-tv="${i}" class="${cls}" aria-label="Visitor ${i + 1}${q.st === 'play' ? '' : ': ' + esc(cByCode[q.c].n)}"${cur ? ' aria-current="step"' : ''}${G.mode === 'online' && RACE.turns() ? RACE.winStyle(i) : ''}>${q.st !== 'play' ? `<span class="ebadge">${esc(cByCode[q.c].era)}</span><b>${q.st === 'right' ? '+' + worth(q) : '0'}</b>` : cur ? `NOW<b>${i + 1}</b>` : `#${i + 1}<b>–</b>`}</button>`;
+}).join('')}</div>`;
+const unit = (G, n) => G && (G.mode === 'daily' || G.mode === 'archive') ? 'yrs' : 'point' + (n === 1 ? '' : 's');
+const rawOf = G => G.qs.reduce((n, q) => n + ptsOf(q), 0), pointsOf = G => Histomingo.KM.cl3(rightOf(G), rawOf(G), G.date, isNew(G), PER);
+const rightOf = G => G.qs.filter(q => q.st === 'right').length;
+const wrongOf = G => G.qs.reduce((n, q) => n + q.tries.length, 0);
+
+function leftHTML(G, i) {
+  const q = G.qs[i], c = cByCode[q.c], ok = q.st === 'right';
+  return `<div class="left${ok ? '' : ' wrong'}"><span class="label">Visitor ${i + 1} of ${G.qs.length}</span><span class="ebig">${esc(c.era)} · ${fmtYear(c.born)}</span><b class="ln">${esc(c.n)}</b><span class="lst">${ok ? 'ADMITTED' : 'DENIED'}</span>
+    <span class="ls">${ok ? '+' + worth(q) + ' ' + unit(G, worth(q)) + ' · right with ' + q.k + ' clue' + (q.k === 1 ? '' : 's') : '0 ' + unit(G, 0) + (q.tries.length ? (G.mode === 'online' ? ' · tried ' : ' · you said ') + q.tries.map(x => esc(cByCode[x].n)).join(', ') : '')}</span>
+    <span class="ls">${esc(c.hint)}</span>
+    <button class="primary" id="nexttv">${G.over ? 'See your result' : 'Next visitor →'}</button></div>`;
+}
+function playHTML(G) {
+  let h = deskHTML(G);
+  if (G.left != null) return `<div class="play">${h}${leftHTML(G, G.left)}</div>`;
+  if (G.over) return `<div class="play">${h}</div>`;
+  const q = G.qs[G.sel], more = CLUES - q.k;
+  h += cluesHTML(q)
+    + `<div class="locked">${more ? '🔒 ' + more + ' more clue' + (more === 1 ? '' : 's') + ' locked' : 'All five clues are open'}<button class="linkbtn" id="nextclue">${more ? 'Next clue' : "I don't know"}</button></div>`
+    + (q.tries.length ? `<p class="missed"><b>✗ Not ${q.tries.map(c => esc(cByCode[c].n)).join(', not ')}.</b><span>Clue ${q.k} is open. Now worth ${worth(q)}.</span></p>` : '')
+    + answerBoxHTML(q) + giveUpHTML();
+  return `<div class="play">${h}</div>`;
+}
+function advance(G) { if (G.qs[G.sel].st === 'play') return; G.left = G.sel; const n = G.qs.findIndex(q => q.st === 'play'); if (n < 0) G.over = true; else G.sel = n; }
+function nextTraveller(G, saveFn) { const end = G.over; G.left = null; if (saveFn) saveFn(); render(); if (end) { window.scrollTo(0, 0); return; } const d = document.querySelector('.desk'); if (d) window.scrollTo(0, Math.max(0, d.getBoundingClientRect().top + window.scrollY - 90)); }
+function showLeft() { const d = document.querySelector('.desk'); if (d && d.getBoundingClientRect().top < 0) window.scrollTo(0, Math.max(0, d.getBoundingClientRect().top + window.scrollY - 90)); }
+const sq = q => q.st === 'right' ? (q.k === 1 ? '🟩' : q.k <= 3 ? '🟨' : '🟧') : '🟥';
+const sqClass = q => q.st === 'right' ? (q.k <= 2 ? 'on' : 'mid') : q.st === 'wrong' ? 'bad' : '';
+const squaresHTML = G => `<span class="dsq" aria-hidden="true">${G.qs.map(q => `<i class="${sqClass(q)}"></i>`).join('')}</span>`;
+
+function dailyQs(key) {
+  const n = dayNum(key, FIRST) - 1, codes = FIGURES.map(c => c.c).sort(), days = Math.floor(codes.length / PER);
+  const cyc = Math.floor(n / days), i = ((n % days) + days) % days;
+  return shuffle(codes, rngFrom(seedOf('hcu-cycle-' + cyc))).slice(i * PER, (i + 1) * PER).map(newQ);
+}
+let D = null;
+const dailySaved = () => { const d = load('hcu-daily', null); return d && d.date === todayKey() ? d : null; };
+function dailyGame() {
+  const d = dailySaved(); if (d && d.S) { if (d.S.over) d.S.left = null; return d.S; }
+  return { mode: 'daily', date: todayKey(), num: dayNum(todayKey(), FIRST), qs: dailyQs(todayKey()), sel: 0, over: false };
+}
+function dailySave() {
+  if (!D) return;
+  if (D.mode === 'archive') { const a = load('hcu-arch', {}); if (D.over && !D.pd) D.pd = Histomingo.dayKey(); a[D.date] = D; store('hcu-arch', a); if (D.over) logHist(D); return; }
+  store('hcu-daily', { date: D.date, over: D.over, S: D });
+  if (D.over && logHist(D) && !TESTDAY) { Histomingo.clock.stop('customs', D.date, rightOf(D) / PER); Histomingo.account.done('customs'); }
+}
+function logHist(G) {
+  if (G.mode !== 'daily') return false;
+  const h = load('hcu-hist', {}); if (h[G.date]) return false;
+  h[G.date] = { p: rawOf(G), r: rightOf(G), m: wrongOf(G), x3: 1 }; store('hcu-hist', h); return true;
+}
+function dailyPick(code) { const q = D.qs[D.sel]; if (!q || q.st !== 'play' || D.over) return; const res = answer(q, code); query = ''; typing = res === 'wrong'; feedback(q, res); advance(D); dailySave(); render(); if (res !== 'wrong') showLeft(); }
+function dailyNextClue() { const q = D.qs[D.sel]; if (!q || q.st !== 'play' || D.over) return; nextClue(q); advance(D); dailySave(); render(); if (q.st !== 'play') showLeft(); }
+function dailyShareText(G) { return `${Histomingo.share('Time Desk')} ${Histomingo.archNo(G.num)}${G.mode === 'archive' ? ' (archive)' : ''} — ${pointsOf(G)} ${unit(G, 2)}\n${G.qs.map(sq).join('')}`; }
+const dailyShare = G => dailyShareText(G) + "\n\nPlay today's Time Desk: " + pageLink();
+const soloShare = G => `${Histomingo.share('Time Desk')} (practice) — ${pointsOf(G)} points\n${G.qs.map(sq).join('')}\n\nPlay Time Desk: ` + pageLink();
+
+function resultHTML(G) {
+  const p = pointsOf(G);
+  if (G.mode === 'archive') return `${Histomingo.archTicket({ id: 'customs', num: G.num, day: G.date, state: G, score: p + ' yrs', detail: rightOf(G) + ' of 5 named', body: summaryHTML(G) })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  return `${Histomingo.doneTicket('customs', G.num, p + ' yrs', 'next in ' + nextIn(), summaryHTML(G))}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns">${nextGameBtn('customs')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
+}
+const summaryHTML = G => `<section class="panel"><span class="label">The five visitors</span>${G.qs.map(revealHTML).join('')}</section>`;
+const rankingHTML = () => Histomingo.account.rankingHTML('customs', { what: 'game', score: r => [EU(Histomingo.rowKm('customs', r, todayKey())) + ' yrs', (r.r || 0) + '/5' + ((+r.s || 0) >= 100 ? ' +20' : '')] });
+Histomingo.account.onChange((why, t) => { if (why === 'adopt' && D && D.mode === 'daily' && D.date === todayKey()) D = dailyGame(); if (!t && (view === 'home' || view === 'daily' && D && D.over)) render(); });
+function openDaily() { D = dailyGame(); query = ''; view = 'daily'; render(); window.scrollTo(0, 0); }
+function ticketHTML(G, md) {
+  const lf = G.left != null, i = lf ? G.left : G.sel, q = G.qs[i];
+  const m = lf ? (q.st === 'right' ? ['happy', 'Admitted.', 'Tap Next visitor when you are ready.'] : ['sad', 'Not this time.', 'Tap Next visitor when you are ready.'])
+    : [G.qs.some(x => x.st !== 'play') || q.k > 1 ? 'think' : 'pass', 'Visitor at the Time Desk.', 'Read the clues and name the historical figure. Every new clue lowers the ' + (md === 'daily' || md === 'archive' ? 'yrs' : 'points') + '.'];
+  return Histomingo.ticket(Histomingo.hello(m[0], m[1], m[2]),
+    tk('Traveller', esc(md === 'online' ? RACE.me() : Histomingo.traveller()), 'tk-name') + tk('Desk', (i + 1) + '/' + G.qs.length) + tk(md === 'daily' || md === 'archive' ? 'yrs' : 'Points', pointsOf(G), 'tk-pts') + tk('Worth', lf ? (q.st === 'right' ? '+' + worth(q) : '0') : '+' + worth(q), 'tk-pts'), { mode: md, num: G.num });
+}
+function dailyHTML() {
+  const arch = D.mode === 'archive';
+  let h = header('Time <span>Desk</span>', (arch ? 'Archive ' : 'Daily ') + Histomingo.archNo(D.num));
+  if (D.over && D.left == null) return h + resultHTML(D) + (D.mode === 'archive' ? '' : rankingHTML());
+  return h + ticketHTML(D, arch ? 'archive' : 'daily') + `<section class="panel">${playHTML(D)}</section>` + quickRules();
+}
+const cuAverage = () => { const v = Object.entries(load('hcu-hist', {})); return v.length ? EU(v.reduce((a, [d, e]) => a + Histomingo.KM.cl3(e.r, e.p, d, e.x3, PER), 0) / v.length, 1) : '–'; };
+const archDay = k => { const e = load('hcu-hist', {})[k]; return e ? Histomingo.KM.cl3(e.r, e.p, k, e.x3, PER) + ' yrs' : null; };
+function openArchive() { view = 'archive'; query = ''; typing = false; render(); window.scrollTo(0, 0); }
+function playArchive(k) {
+  if (archDay(k)) { toast('You played this day already.'); return; }
+  const a = load('hcu-arch', {}); D = a[k] || { mode: 'archive', date: k, num: archNum(k, FIRST), qs: dailyQs(k), sel: 0, over: false };
+  query = ''; typing = false; view = 'daily'; dailySave(); render(); window.scrollTo(0, 0);
+}
+const archiveView = () => header('Time <span>Desk</span>', 'Archive') + archiveHTML({ first: FIRST, label: 'Day', num: k => archNum(k, FIRST), played: archDay, saved: k => load('hcu-arch', {})[k] || null, done: g => [pointsOf(g) + ' yrs', squaresHTML(g)] });
+
+let T = null;
+function openSolo() { openTrain(); }
+function openTrain() {
+  const codes = shuffle(FIGURES.map(c => c.c), Math.random).slice(0, PER);
+  T = { mode: 'solo', qs: codes.map(newQ), sel: 0, over: false }; view = 'train'; query = ''; typing = false; render(); window.scrollTo(0, 0);
+}
+function trainEnd() { if (view === 'room' || T.logged) return; T.logged = 1; logSolo('hcu-solo', { p: pointsOf(T), best: pointsOf(T), r: rightOf(T) }); }
+function trainPick(code) { const q = T.qs[T.sel]; if (!q || q.st !== 'play' || T.over) return; const res = answer(q, code); query = ''; typing = res === 'wrong'; feedback(q, res); advance(T); if (T.over) trainEnd(); render(); if (res !== 'wrong') showLeft(); }
+function trainNextClue() { const q = T.qs[T.sel]; if (!q || q.st !== 'play' || T.over) return; nextClue(q); advance(T); if (T.over) trainEnd(); render(); if (q.st !== 'play') showLeft(); }
+function trainHTML() {
+  let h = header('Time <span>Desk</span>', '', 0, true);
+  if (T.over && T.left == null) {
+    const p = pointsOf(T), s = load('hcu-solo', null) || {};
+    return h + Histomingo.soloTicket({ id: 'customs', what: '', score: p + ' points', best: 'Best: ' + Math.max(s.best || 0, p) + ' points', detail: rightOf(T) + ' of 5 named', body: summaryHTML(T) }) + `<div class="gm-done-btns gm-solo-btns"><button class="primary" id="tagain" style="flex:1">New game</button>${SHARE_BTN.replace('Share result', 'Share')}</div>`;
+  }
+  return h + ticketHTML(T, 'practice') + `<section class="panel">${playHTML(T)}</section>` + quickRules();
+}
+
+function myStatsHTML() {
+  const h = load('hcu-hist', {}), so = load('hcu-solo', null) || { n: 0 };
+  return statsPageHTML({
+    game: 'Time Desk', hist: h, unit: 'day', avg: cuAverage(), lbs: d => [{ path: 'lb/customs', dates: d }], num: k => 'Time Desk #' + dayNum(k, FIRST),
+    solo: { n: so.n, unit: 'game', medal: so.best || 0, stats: [[so.best || 0, 'best'], [so.n ? EU(so.p / so.n, 1) : 0, 'average'], [so.r || 0, 'named']] },
+    friends: (fr => Object.assign(fr, { third: [fr.best || 0, 'best'] }))(friendsOf('hcu-friends'))
+  });
+}
+const quickRules = () => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Name each historical visitor at the Time Desk. Five clues from vague to specific; wrong answers open the next clue. Scoring: 20, 15, 10, 5, 3 ${view === 'train' ? 'points' : 'yrs'}.<button type="button" class="qhelp">How to play</button></p></section>`;
+function rulesHTML() {
+  return `<h3>The idea</h3><ul>
+  <li>Five historical figures arrive at Mingo's Time Desk, one by one.</li>
+  <li>Each hands over up to five clues: Temporal Stamp, Origin &amp; Calling, Chronicle Note, Archive Dossier, and Signature Moment.</li></ul>
+  <h3>Points</h3><ul>
+  <li>1 clue: <b>20</b> · 2 clues: 15 · 3 clues: 10 · 4 clues: 5 · 5 clues: 3 · Missed: 0. All five with 1 clue: +20 bonus.</li></ul>`;
+}
+function creditsHTML() { return DATA_CREDITS; }
+
+let view = 'home';
+try { if (new URLSearchParams(location.search).has('solo')) { view = 'solo'; history.replaceState(null, '', location.pathname); } } catch (e) {}
+const toHub = () => { if (typeof roomCode !== 'undefined' && roomCode) { goHome(); return; } location.href = Histomingo.HOME; };
+function goHome() { view = 'home'; toastMsg = null; drawToast(); query = ''; typing = false; render(); window.scrollTo(0, 0); }
+
+const FR = 10;
+const RACE = GeoRace({
+  game: 'customs', key: 'hcu', name: 'Time Desk', total: FR, what: 'the same ten visitors', hold: 2500, items: 'visitors',
+  itemName: i => 'Visitor ' + (i + 1), thumb: (G, i) => `<span class="ebadge">${esc(cByCode[G.qs[i].c].era)}</span>`,
+  deal: seed => { const pool = FIGURES.map(c => c.c).sort(); return { qs: shuffle(pool, rngFrom(seed)).slice(0, FR).map(newQ), sel: 0, over: false, left: null }; },
+  points: pointsOf, right: rightOf, shareLine: G => G.qs.map(sq).join(''), header, render: () => render(),
+  move: (G, a) => { const q = G.qs[G.sel]; let res = 'pass'; if (a) res = answer(q, a); else nextClue(q); const pts = res === 'right' ? worth(q) : 0; advance(G); return { res, pts }; },
+  ansName: c => cByCode[c].n, item: G => 'Visitor ' + (G.sel + 1) + ' of ' + G.qs.length, sol: (G, i) => G.qs[i].c, worth: G => worth(G.qs[G.sel])
+});
+function roomPick(code) { const r = RACE.play(code); if (!r) return; query = ''; typing = false; if (r.res === 'right') feedback(r.q, 'right'); }
+function roomPass() { RACE.play(null); }
+function roomHTML() {
+  if (!RACE.inGame()) return RACE.lobbyHTML();
+  let h = header('Time <span>Desk</span>', 'Room ' + RACE.code) + RACE.backHTML() + RACE.scoresHTML();
+  const hd = RACE.turns() && RACE.holding();
+  if (hd) { const L = T.left; T.left = hd.i; const body = playHTML(T).replace(/<button class="primary" id="nexttv">[\s\S]*?<\/button>/, ''); T.left = L; return h + RACE.turnTicket() + `<section class="panel turns">${body}</section>${hd.ok ? `<div class="bigpts" style="--pc:var(--p${hd.k})"><b>+${hd.pts}</b><span>${esc(hd.n)}</span></div>` : ''}`; }
+  if (T.over && T.left == null) return h + RACE.resultHTML() + (RACE.turns() ? '' : summaryHTML(T));
+  if (RACE.turns()) return h + RACE.turnTicket() + `<section class="panel turns${RACE.myTurn() ? '' : ' turnwait'}">${playHTML(T).replace(giveUpHTML(), '')}</section>`;
+  return h + ticketHTML(T, 'online') + `<section class="panel">${playHTML(T)}</section>`;
+}
+function render() {
+  const rv = RACE.view();
+  if (rv === 'friends') { view = 'friends'; app.innerHTML = RACE.friendsHTML(); bind(); return; }
+  if (rv === 'room') { view = 'room'; if (RACE.inGame()) { T = RACE.G; RACE.save(); } app.innerHTML = roomHTML(); bind(); return; }
+  if (view === 'room' || view === 'friends') view = 'home';
+  if (view === 'home') { openDaily(); return; }
+  if (!TESTDAY && (view === 'home' || view === 'daily' && D && D.mode === 'daily')) { const g = dailyGame(); if (!g.over) Histomingo.clock.start('customs', todayKey()); }
+  if (D && D.mode === 'daily') watchResult('hcu:' + D.date, D.over && D.left == null);
+  if (view === 'train') app.innerHTML = trainHTML();
+  else if (view === 'solo') { openTrain(); return; }
+  else if (view === 'archive') app.innerHTML = archiveView();
+  else app.innerHTML = dailyHTML();
+  bind();
+}
+function bind() {
+  Histomingo.where(view === 'solo' || view === 'train' ? 'solo' : view === 'friends' || view === 'room' ? 'friends' : '');
+  RACE.bind(); const TV = view === 'train' || view === 'room' && RACE.inGame();
+  if (!$('askbtn')) closeSheet();
+  if (TV) bindGiveUp(() => { if (T.over) return; T.qs.forEach(q => { if (q.st === 'play') q.st = 'wrong'; }); T.over = true; T.left = null; trainEnd(); render(); window.scrollTo(0, 0); });
+  else bindGiveUp(() => { if (!D || D.over) return; D.qs.forEach(q => { if (q.st === 'play') q.st = 'wrong'; }); D.over = true; D.left = null; query = ''; typing = false; dailySave(); render(); window.scrollTo(0, 0); });
+  if ($('home')) $('home').onclick = toHub;
+  if ($('playsolo')) $('playsolo').onclick = openSolo;
+  if ($('soloback')) $('soloback').onclick = openSolo;
+  if ($('archback')) $('archback').onclick = toArchive;
+  if ($('tagain')) $('tagain').onclick = openTrain;
+  if ($('daily')) $('daily').onclick = openDaily;
+  if ($('copy') && view !== 'room') $('copy').onclick = () => share(view === 'train' && T ? soloShare(T) : dailyShare(D));
+  app.querySelectorAll('[data-arch]').forEach(b => b.onclick = () => playArchive(b.dataset.arch));
+  const G = TV ? T : view === 'daily' ? D : null;
+  app.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => { const q = G && G.qs[+b.dataset.tv]; if (q && q.st !== 'play') toast(cByCode[q.c].n + (q.st === 'right' ? ' · +' + worth(q) : '')); });
+  const TURNS = view === 'room' && RACE.turns();
+  if ($('nextclue')) $('nextclue').onclick = TURNS ? roomPass : TV ? trainNextClue : dailyNextClue;
+  if ($('nexttv')) $('nexttv').onclick = () => TV ? nextTraveller(T) : nextTraveller(D, dailySave);
+  if (TV && T && !T.over) bindAnswer(T.qs[T.sel], TURNS ? roomPick : trainPick);
+  else if (view === 'daily' && D && !D.over) bindAnswer(D.qs[D.sel], dailyPick);
+}
+RACE.boot();
+{ const ak = Histomingo.askedDay(FIRST); if (ak) openDay(ak); else render(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (view === 'daily' && D && D.mode === 'daily' && D.date !== todayKey()) { D = null; openDaily(); } });
+</script>
+</body>
+</html>

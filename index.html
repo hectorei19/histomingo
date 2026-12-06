@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Histomingo · Daily world history games</title>
+<meta name="description" content="Nine daily world history games, better with friends: Figures, Events, Connections, Top 10, Monuments, Time Desk, Chronicle, Impostor and Time Compass. New trips through time every day at midnight CET.">
+<meta name="theme-color" content="#151E30">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Histomingo">
+<meta property="og:title" content="Histomingo · Daily world history games">
+<meta property="og:description" content="Nine daily world history games, guided by Time-Traveler Mingo.">
+<link rel="icon" href="brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<link rel="icon" href="brand/icons/favicon-32.png?v=2026120501" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/icons/apple-touch-icon.png?v=2026120501">
+<link rel="manifest" href="brand/site.webmanifest?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="brand/histomingo.css?v=2026120501">
+<script src="brand/firebase-config.js?v=2026120501"></script>
+<script src="brand/mingo.js?v=2026120501"></script>
+<script src="brand/account.js?v=2026120501"></script>
+<script src="brand/party.js?v=2026120501"></script>
+<style>
+.app{max-width:460px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:max(16px,env(safe-area-inset-top,0px)) calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+main{display:flex;flex-direction:column;gap:18px}
+.gm-top>.gm-logo{font-size:30px}
+button.gm-home{background:none;border:0;font:inherit;cursor:pointer}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;--ic:44px;--nm:19px}
+.tiles li{display:flex;min-width:0}
+.tile{flex:1;min-width:0;aspect-ratio:1;box-sizing:border-box;border-radius:16px;background:var(--c);color:#16202F;text-decoration:none;padding:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;transition:transform .12s ease}
+.tile:active{transform:scale(.98)}
+.tile:focus-visible{outline:3px solid #F6F8F5;outline-offset:3px}
+.tile .tt{display:flex;justify-content:space-between;gap:6px;font-family:var(--type);font-weight:700;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+.tile svg{display:block;flex:1 1 0;min-height:0;width:100%;height:100%;margin:2px 0}
+.tile b{font-family:var(--display);font-weight:900;font-stretch:85%;font-size:var(--nm);line-height:1.05;text-transform:uppercase;margin-top:auto;white-space:nowrap;word-spacing:.18em;overflow:hidden;text-overflow:ellipsis}
+.tile small{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .s3{display:none;font-family:var(--type);font-weight:700;font-size:11px;white-space:nowrap}
+.tile.ctr b,.tile.ctr small,.tile.ctr .s3{text-align:center}
+.tile.ctr{gap:3px;padding-bottom:10px}
+.tile.ctr small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,3.1vw,12.5px);letter-spacing:-.01em}
+.tile.ctr svg{margin:0 -4px 4px}
+.tiles.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.c3 li{container-type:inline-size}
+.c3 .tile{padding:8cqw 7cqw;border-radius:14px;gap:2.5cqw}
+.c3 .tile .tt{font-size:8.4cqw;letter-spacing:0;gap:2cqw}
+.c3 .tile.ctr svg{margin:1cqw 0 1.5cqw}
+.c3 .tile b{font-size:13.2cqw;font-stretch:72%}
+.c3 .tile.ctr small{font-size:8.6cqw;letter-spacing:-.01em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two button{min-height:84px;border-radius:14px;border:1.5px solid var(--gold);background:var(--cover);color:#F3D98B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:10px;cursor:pointer}
+.two small{font-family:var(--body);font-weight:500;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.pkhead{display:flex;flex-direction:column;gap:8px}
+.pkhead h2{margin:0;font-family:var(--display);font-weight:900;font-size:34px;text-transform:uppercase;line-height:1}
+.pkhead p{margin:0;color:var(--muted);font-size:15px}
+.pktop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pktop h2{font-size:28px}
+.pklives{display:flex;align-items:center;flex:none}
+.pklives .seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border-radius:999px;border-color:var(--line)}
+.pklives .seg button{min-height:32px;padding:0 8px;font-size:13px;white-space:nowrap;border:0;border-radius:999px;background:transparent;color:var(--muted)}
+.acal{background:var(--cover);border:1.5px solid var(--line);border-radius:16px;padding:12px 12px 14px}
+.acal .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.acal .mh button{width:40px;height:36px;border:0;background:transparent;color:var(--ink);font-size:24px;line-height:1;border-radius:10px;cursor:pointer}
+.acal .mh button:disabled{opacity:.2;cursor:default}
+.acal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.acal .wd{font-family:var(--type);font-size:10px;color:var(--muted);text-align:center;padding-bottom:2px}
+.acal .d{aspect-ratio:1;min-width:0;padding:0;border-radius:9px;background:var(--page);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:var(--display);font-weight:800;font-size:15px;color:var(--ink);cursor:pointer}
+.acal .d small{font-family:var(--type);font-weight:400;font-size:9px;color:var(--coral-text);letter-spacing:0}
+.acal .d.full small{color:var(--green)}
+.acal .d.off{opacity:.25;cursor:default}
+.acal .d.today{border-color:var(--gold);color:#F3D98B}
+.acal .d.today small{color:#F3D98B}
+.acal .d.sel{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 16%,var(--page))}
+.aday{margin:4px 2px 0;font-family:var(--type);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-text)}
+.tile{position:relative}
+.tile.done>svg{opacity:.45}
+.stamp{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%) rotate(var(--r,-12deg));display:flex;flex-direction:column;align-items:center;justify-content:center;border:2.2px solid rgba(22,32,47,.85);color:rgba(22,32,47,.9);font-family:var(--type);font-weight:700;line-height:1.1;text-align:center;white-space:nowrap;pointer-events:none}
+.stamp b,.c3 .tile .stamp b{font-family:var(--type);font-weight:700;font-stretch:100%;font-size:11cqw;letter-spacing:.08em;margin:0;line-height:1.1;text-transform:none}
+.stamp i{font-style:normal;font-size:7cqw}
+.tile .stamp .mingo{display:block;flex:none;margin:0}
+.stamp .mg-body,.stamp .mg-deep,.stamp .mg-beak,.stamp .mg-tip,.stamp .mg-pass{fill:rgba(22,32,47,.88)}
+.stamp .mg-neck,.stamp .mg-leg,.stamp .mg-strap{stroke:rgba(22,32,47,.88)}
+.stamp .mg-eye{fill:var(--c)}
+.stamp .mg-eyel,.stamp .mg-gold{stroke:var(--c)}
+.stamp .mg-lens{fill:var(--c);stroke:rgba(22,32,47,.88)}
+.stamp.rect{flex-direction:row;gap:2cqw;padding:2cqw 3.5cqw 2cqw 2cqw;border-radius:6px;background:color-mix(in srgb,var(--c) 70%,transparent)}
+.stamp.rect .mingo{width:20cqw;height:20cqw}
+.stamp.rect span{display:flex;flex-direction:column;align-items:flex-start}
+.tile.off{filter:grayscale(1);opacity:.35;box-shadow:none}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hrow .gm-head{flex:1;min-width:0}
+.hmingo{flex:none;display:flex;margin:-4px -4px -6px -8px}
+.mypass{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 7px;border-radius:12px;border:1.5px solid var(--gold);background:linear-gradient(135deg,#2A2414,var(--page) 70%);color:#F3D98B;cursor:pointer;text-align:left}
+.mypass svg{width:22px;height:28px;flex:none}
+.mypass span{display:flex;flex-direction:column;line-height:1.05}
+.mypass small{font-family:var(--type);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#C9B37A}
+.mypass b{font-family:var(--display);font-weight:900;font-size:17px;color:#F3D98B}
+.mypass em{font-style:normal;font-family:var(--display);font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#16202F;background:var(--gold);border-radius:4px;padding:1px 5px;margin-top:3px;align-self:flex-start}
+.pass,.week{border-radius:18px;background:var(--guil);border:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.pass .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pass .lab,.week h3{font-family:var(--type);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.lvl{font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:.12em;color:#F3D98B;text-transform:uppercase}
+.pass .who{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer}
+.pass .mi{display:block;font-family:var(--display);font-weight:900;font-size:40px;line-height:1;color:#F3D98B}
+.pass .km{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pass .km em{font-style:normal;font-size:15px;color:var(--ink)}
+.bar{height:6px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--gold)}
+.ladder{display:flex;justify-content:space-between;font-family:var(--type);font-size:11px;color:#C9CED6;margin-top:-4px}
+.ladder b{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.stat{border:0;background:none;padding:0 4px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:20px;color:var(--ink);line-height:1}
+.stat span{display:block;font-size:11.5px;color:#C9CED6;margin-top:4px;line-height:1.15}
+.gbtn{min-height:50px;border-radius:12px;border:0;background:#F6F8F5;color:#16202F;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;cursor:pointer}
+.gbtn i{width:22px;height:22px;border-radius:50%;border:2px solid #2A56B8;color:#2A56B8;font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+footer{display:flex;flex-direction:column;gap:4px;align-items:center;padding-top:4px}
+footer .links{display:flex;align-items:center;justify-content:center;margin-top:0;color:var(--muted);font-size:14px}
+footer .links button,footer .links a{background:none;border:0;padding:12px 6px;font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+footer .links button:hover,footer .links a:hover{color:var(--ink);text-decoration:underline}
+footer .links i{font-style:normal}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="gm-top">
+    <h1 class="gm-logo" id="toplogo">histo<span>mingo</span></h1>
+    <span class="gm-beta" id="topbeta" title="Beta preview">BETA</span>
+    <button class="gm-home" type="button" id="pkback" aria-label="Back to today's games" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="gm-logo">histo<span>mingo</span></span><span class="gm-beta" title="Beta preview">BETA</span></button>
+    <span class="gm-spacer"></span>
+    <span class="gm-acctslot" data-gm-acctslot></span>
+  </header>
+  <main>
+    <div class="hrow" id="todayhead"><span class="hmingo"></span><div class="gm-head"><span class="gm-lab" id="dep">Today</span><h2>Today's itinerary</h2></div><button class="mypass" id="mypass" type="button" aria-label="Open my ChronoPass"></button></div>
+    <div class="pkhead" id="pkhead" hidden></div>
+    <ul class="tiles c3" id="games"></ul>
+    <section id="party" aria-label="With friends room" hidden></section>
+    <div class="two" id="two">
+      <button type="button" data-mode="practice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Practice<small>Unlimited games</small></button>
+      <button type="button" data-mode="friends"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5M15 14.6c2.6-.4 5 1.2 6 4.4"/></svg>With friends<small>Online, 2 to 6 players</small></button>
+    </div>
+    <section class="pass" id="pass" aria-label="Your ChronoPass"></section>
+  </main>
+  <footer>
+    <nav class="links" aria-label="About Histomingo"><button data-foot="faq">FAQ</button><i aria-hidden="true">·</i><button data-foot="privacy">Privacy</button><i aria-hidden="true">·</i><button data-foot="sources">Sources</button></nav>
+  </footer>
+</div>
+
+<script>
+const G = Histomingo, esc = G.esc, A = () => G.account;
+function streakTag() { let n = 0; try { n = G.streak(); } catch (e) {} return n >= 2 ? ' · 🔥 Day ' + n : ''; }
+document.querySelector('footer .links').addEventListener('click', e => {
+  const b = e.target.closest('[data-foot]'); if (!b) return;
+  ({ faq: () => G.openFaq(), privacy: () => G.openPrivacy(), sources: () => G.openCredits() })[b.dataset.foot]();
+});
+const fmt = n => EU(Math.round(Number(n || 0)));
+const json = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+
+const LOOK = {
+  figures: { c: '#F07884', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#16202F"><rect x="0" y="0" width="6.6" height="6.6" rx="1.3"/><rect x="7.8" y="0" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="15.6" y="0" width="6.6" height="6.6" rx="1.3"/><rect x="23.4" y="0" width="6.6" height="6.6" rx="1.3"/><rect x="0" y="7.8" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="7.8" y="7.8" width="6.6" height="6.6" rx="1.3"/><rect x="15.6" y="7.8" width="6.6" height="6.6" rx="1.3"/><rect x="23.4" y="7.8" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="0" y="15.6" width="6.6" height="6.6" rx="1.3"/><rect x="7.8" y="15.6" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="15.6" y="15.6" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="23.4" y="15.6" width="6.6" height="6.6" rx="1.3"/><rect x="0" y="23.4" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="7.8" y="23.4" width="6.6" height="6.6" rx="1.3"/><rect x="15.6" y="23.4" width="6.6" height="6.6" rx="1.3"/><rect x="23.4" y="23.4" width="6.6" height="6.6" rx="1.3"/></g></svg>' },
+  events: { c: '#D4AD4B', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#16202F"><rect x="0" y="0" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="7.8" y="0" width="6.6" height="6.6" rx="1.3"/><rect x="15.6" y="0" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="23.4" y="0" width="6.6" height="6.6" rx="1.3"/><rect x="0" y="7.8" width="6.6" height="6.6" rx="1.3"/><rect x="7.8" y="7.8" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="15.6" y="7.8" width="6.6" height="6.6" rx="1.3"/><rect x="23.4" y="7.8" width="6.6" height="6.6" rx="1.3"/><rect x="0" y="15.6" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="7.8" y="15.6" width="6.6" height="6.6" rx="1.3"/><rect x="15.6" y="15.6" width="6.6" height="6.6" rx="1.3"/><rect x="23.4" y="15.6" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="0" y="23.4" width="6.6" height="6.6" rx="1.3"/><rect x="7.8" y="23.4" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="15.6" y="23.4" width="6.6" height="6.6" rx="1.3" opacity=".3"/><rect x="23.4" y="23.4" width="6.6" height="6.6" rx="1.3"/></g></svg>' },
+  connections: { c: '#7FA2F0', ctr: 1, svg: '<svg viewBox="0 0 48 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#16202F"><rect x="0" y="0" width="11" height="6" rx="1.5"/><rect x="12.33" y="0" width="11" height="6" rx="1.5"/><rect x="24.66" y="0" width="11" height="6" rx="1.5"/><rect x="36.99" y="0" width="11" height="6" rx="1.5"/><rect x="0" y="8" width="11" height="6" rx="1.5" opacity=".35"/><rect x="12.33" y="8" width="11" height="6" rx="1.5" opacity=".35"/><rect x="24.66" y="8" width="11" height="6" rx="1.5" opacity=".35"/><rect x="36.99" y="8" width="11" height="6" rx="1.5" opacity=".35"/><rect x="0" y="16" width="11" height="6" rx="1.5" opacity=".35"/><rect x="12.33" y="16" width="11" height="6" rx="1.5" opacity=".35"/><rect x="24.66" y="16" width="11" height="6" rx="1.5" opacity=".35"/><rect x="36.99" y="16" width="11" height="6" rx="1.5" opacity=".35"/><rect x="0" y="24" width="11" height="6" rx="1.5" opacity=".35"/><rect x="12.33" y="24" width="11" height="6" rx="1.5" opacity=".35"/><rect x="24.66" y="24" width="11" height="6" rx="1.5" opacity=".35"/><rect x="36.99" y="24" width="11" height="6" rx="1.5" opacity=".35"/></g></svg>' },
+  top10: { c: '#5FC28F', ctr: 1, svg: '<svg viewBox="0 0 48 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#16202F"><rect y="1" width="48" height="5" rx="1.5"/><rect y="9" width="39" height="5" rx="1.5"/><rect y="17" width="30" height="5" rx="1.5"/><rect y="25" width="20" height="5" rx="1.5"/></g></svg>' },
+  monuments: { c: '#A98BE0', ctr: 1, svg: '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M50 12 L10 34 H90 Z M16 36 H84 V42 H16 Z M22 44 H30 V80 H22 Z M38 44 H46 V80 H38 Z M54 44 H62 V80 H54 Z M70 44 H78 V80 H70 Z M12 82 H88 V92 H12 Z" fill="#16202F"/><text x="50" y="70" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="38" fill="#A98BE0">?</text></svg>' },
+  customs: { c: '#E39A5C', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="5" y="1" width="20" height="28" rx="3" fill="#16202F"/><circle cx="15" cy="12" r="5.5" fill="none" stroke="#E39A5C" stroke-width="1.6"/><path d="M15 8.5 V12 L17.5 13.5" fill="none" stroke="#E39A5C" stroke-width="1.4" stroke-linecap="round"/><path d="M10 23h10" stroke="#E39A5C" stroke-width="1.6" stroke-linecap="round"/></svg>' },
+  chronicle: { c: '#5CC2C2', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#16202F"/><path d="M15 15V2A13 13 0 0 1 27.4 19Z" fill="#16202F" stroke="#5CC2C2" stroke-width="1.4" stroke-linejoin="round" transform="translate(1.2 -1.2)"/><path d="M15 15L27.4 19A13 13 0 0 1 6 24.4Z" fill="#16202F" opacity=".55"/></svg>' },
+  impostor: { c: '#E58BC8', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#16202F"><path d="M8.5 12.5L10 4.6Q15 2.6 20 4.6L21.5 12.5Z"/><ellipse cx="15" cy="13" rx="13.5" ry="2.4"/><circle cx="10" cy="20.5" r="4.2"/><circle cx="20" cy="20.5" r="4.2"/></g><path d="M9.3 10.4H20.7" stroke="#E58BC8" stroke-width="1.4"/><path d="M13.6 20Q15 18.6 16.4 20" fill="none" stroke="#16202F" stroke-width="1.4"/></svg>' },
+  compass: { c: '#B5D46A', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="#16202F"/><circle cx="15" cy="15" r="10" fill="none" stroke="#B5D46A" stroke-width="1" opacity=".6"/><path d="M15 5 V15 L21 18" fill="none" stroke="#B5D46A" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="2" fill="#B5D46A"/></svg>' }
+};
+const look = id => LOOK[id] || { c: '#9AA6B6', svg: '' };
+const LEVELS = G.LEVELS, ALL5 = G.ALL5, level = G.level, geo = G.geo;
+const set = (id, h) => { const el = document.getElementById(id); if (el && el.innerHTML !== h) el.innerHTML = h; };
+
+function rightOf(id) {
+  const k = G.dayKey(), q = d => { const a = (d && d.S && d.S.qs) || []; return a.length ? a.filter(x => x.st === 'right').length + '/' + a.length : ''; };
+  if (id === 'figures' || id === 'events') {
+    const e = (json(id === 'figures' ? 'hf-hist' : 'he-hist') || {})[k];
+    if (e && e.f !== 0 && e.c != null) { const n = +e.n || 4; return (+e.c || 0) + '/' + n * n; } return '';
+  }
+  if (id === 'connections') { const d = json('hcx-daily') || {}, s = d.S || {}; return (s.won ? 4 : (s.found || []).length) + '/4'; }
+  if (id === 'top10') { const d = json('ht10-daily') || {}; return ((d.S && d.S.found) || []).length + '/10'; }
+  if (id === 'monuments') { const day = (json('hmw-hist') || {})[k] || {}, v = Object.values(day).filter(x => typeof x === 'number'); return v.length ? Math.max(...v) + '/9' : ''; }
+  const key = { customs: 'hcu-daily', chronicle: 'hch-daily', impostor: 'him-daily', compass: 'htc-daily' }[id];
+  return key ? q(json(key)) : '';
+}
+function doneLine(id, label) { if (G.tried && !G.tried(id, G.dayKey())) return 'Gave up'; const r = rightOf(id); return r ? 'Right · ' + r : esc(label); }
+const HINT3 = {
+  figures: 'Fill a figure grid', events: 'Fill an event grid', connections: 'Find 4 groups', top10: 'Name the top 10',
+  monuments: 'Guess the wonder', customs: 'Guess from clues', chronicle: 'Date the event', impostor: 'Spot the lie', compass: 'Triangulate by years'
+};
+
+let MODE = 'today'; const SCREENS = ['practice', 'friends', 'archive'];
+try { const t = sessionStorage.getItem('hm-tab'); if (SCREENS.includes(t)) MODE = t; } catch (e) {}
+try { if (location.hash === '#archive') { MODE = 'archive'; sessionStorage.setItem('hm-tab', 'archive'); } } catch (e) {}
+try { if (/[?&]party=/.test(location.search) || location.hash === '#friends') { MODE = 'friends'; sessionStorage.setItem('hm-tab', 'friends'); } } catch (e) {}
+
+function setMode(t, push) {
+  MODE = t; try { sessionStorage.setItem('hm-tab', t); } catch (e) {}
+  try { if (push && t !== 'today') history.pushState({ hm: t }, '', '#' + t); else if (t === 'today' && location.hash) history.replaceState(null, '', location.pathname); } catch (e) {}
+  draw(); window.scrollTo(0, 0);
+}
+if (MODE !== 'today') try { history.replaceState(null, '', location.pathname); history.pushState({ hm: MODE }, '', '#' + MODE); } catch (e) {}
+window.addEventListener('popstate', () => { const h = location.hash.slice(1); setMode(SCREENS.includes(h) ? h : 'today'); });
+
+const livesHTML = lv => '<div class="pklives"><div class="seg" role="group" aria-label="Lives">' +
+  [['5', '5 lives'], ['unl', 'Unlimited']].map(([v, l]) => '<button type="button" data-lives="' + v + '" aria-pressed="' + (v === lv) + '">' + l + '</button>').join('') + '</div></div>';
+const PKHEAD = {
+  practice: ['Practice', 'Play as much as you like. Unlimited random history puzzles.'],
+  friends: ['With friends', 'One room, all 9 games. 2 to 6 players (requires Firebase config).'],
+  archive: ['Archive', 'Play the days you missed. One try each. Years count for that day.']
+};
+
+function modeTile(g) {
+  const lk = look(g.id), pr = MODE === 'practice';
+  const state = pr ? 'PRACTICE' : 'ONLINE', hint = pr ? 'Random game' : 'Create or join a room';
+  const top = '<span class="tt"><span>TRIP ' + g.gate + '</span><span class="s2">' + state + '</span></span>' + lk.svg + '<b>' + esc(g.name) + '</b><small>' + hint + '</small><span class="s3">' + state + '</span>';
+  return '<li><a class="tile' + (lk.ctr ? ' ctr' : '') + '" href="' + g.href + (pr ? '?solo' : '?friends') + '" style="--c:' + lk.c + '" aria-label="' + esc(g.name) + ', ' + (pr ? 'practice' : 'play with friends') + '">' + top + '</a></li>';
+}
+function partyTile(g, o) {
+  const lk = look(g.id), st = o.played ? 'PLAYED' : '', inner = '<span class="tt"><span>TRIP ' + g.gate + '</span><span class="s2">' + st + '</span></span>' + lk.svg + '<b>' + esc(g.name) + '</b><small>' + (o.played ? 'Played' : esc(HINT3[g.id] || g.hint)) + '</small><span class="s3">' + st + '</span>';
+  const cls = 'tile' + (lk.ctr ? ' ctr' : '') + (o.played ? ' played' : '');
+  return '<li>' + (o.click ? '<button type="button" class="' + cls + '" data-pick="' + g.id + '" style="--c:' + lk.c + '">' + inner + '</button>' : '<div class="' + cls + '" style="--c:' + lk.c + '">' + inner + '</div>') + '</li>';
+}
+
+const addDay = (k, n) => new Date(Date.parse(k + 'T12:00Z') + n * 864e5).toISOString().slice(0, 10);
+const A_FROM = g => g.first && G.ARCH_FROM && G.ARCH_FROM < g.first ? G.ARCH_FROM : g.first;
+const A_FIRST = () => G.live().reduce((m, g) => A_FROM(g) && A_FROM(g) < m ? A_FROM(g) : m, G.dayKey());
+let ADAY = null; try { ADAY = sessionStorage.getItem('hm-aday'); } catch (e) {}
+let AMON = null;
+function archDay() { const t = G.dayKey(); if (!ADAY || !/^\d{4}-\d{2}-\d{2}$/.test(ADAY) || ADAY >= t || ADAY < A_FIRST()) ADAY = addDay(t, -1); return ADAY; }
+function archState(g, k, L, AR) {
+  if (!g.first || k < A_FROM(g)) return 'no';
+  const a = (AR[g.arch] = AR[g.arch] || json(g.arch) || {})[k], ag = a && typeof a === 'object';
+  if (ag && a.over) return 'arch'; if (L[k] && L[k][g.id] != null) return 'day'; return ag ? 'prog' : 'play';
+}
+function archCal(P) {
+  const t = G.dayKey(), first = A_FIRST(), k0 = archDay(), L = P.L, AR = {};
+  const mon = AMON || k0.slice(0, 7), [y, m] = mon.split('-').map(Number), days = new Date(Date.UTC(y, m, 0)).getUTCDate(), lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+  let c = 'M T W T F S S'.split(' ').map(x => '<span class="wd" aria-hidden="true">' + x + '</span>').join('') + '<span></span>'.repeat(lead);
+  for (let d = 1; d <= days; d++) {
+    const k = mon + '-' + String(d).padStart(2, '0');
+    if (k === t) { c += '<button type="button" class="d today" data-aday="today">TODAY</button>'; continue; }
+    if (k > t || k < first) { c += '<span class="d off" aria-hidden="true">' + d + '</span>'; continue; }
+    const gs = G.live().filter(g => g.first && k >= A_FROM(g)), n = gs.filter(g => { const s = archState(g, k, L, AR); return s === 'day' || s === 'arch'; }).length;
+    c += '<button type="button" class="d' + (n === gs.length ? ' full' : '') + (k === k0 ? ' sel' : '') + '" data-aday="' + k + '">' + d + '<small>' + (n ? n + '/' + gs.length : '&nbsp;') + '</small></button>';
+  }
+  const name = new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return '<div class="acal"><div class="mh"><button type="button" data-amon="-1"' + (mon <= first.slice(0, 7) ? ' disabled' : '') + '>‹</button><span>' + name + '</span>' +
+    '<button type="button" data-amon="1"' + (mon >= t.slice(0, 7) ? ' disabled' : '') + '>›</button></div><div class="g">' + c + '</div></div>' +
+    '<p class="aday">' + esc(G.dateText(k0, { weekday: 'long', day: 'numeric', month: 'short' })) + ' · tap a game</p>';
+}
+const AST = { no: ['NOT YET', ''], day: ['✓ PLAYED', 'Played on the day'], arch: ['✓ ARCHIVE', ''], prog: ['IN PROGRESS', ''], play: ['PLAY', ''] };
+const archOn = (g, k, AR) => { const a = (AR[g.arch] || {})[k]; return a && /^\d{4}-\d\d-\d\d$/.test(a.pd || '') ? a.pd : k; };
+function archTile(g, P, AR) {
+  const k = archDay(), st = archState(g, k, P.L, AR), lk = look(g.id), [lab, h] = AST[st];
+  const km = P.L[k] && P.L[k][g.id];
+  const hint = st === 'no' ? 'From ' + esc(G.dateText(A_FROM(g), { day: 'numeric', month: 'short' })) : st === 'day' && km != null ? '+' + km + ' yrs on the day' : st === 'arch' && km != null ? '+' + km + ' yrs' : h || esc(HINT3[g.id] || g.hint);
+  const top = '<span class="tt"><span>TRIP ' + g.gate + '</span><span class="s2">' + lab + '</span></span>' + lk.svg + '<b>' + esc(g.name) + '</b><small>' + hint + '</small><span class="s3">' + lab + '</span>';
+  if (st === 'no') return '<li><div class="tile off' + (lk.ctr ? ' ctr' : '') + '" style="--c:' + lk.c + '">' + top + '</div></li>';
+  return '<li><a class="tile' + (lk.ctr ? ' ctr' : '') + (st === 'day' || st === 'arch' ? ' done' : '') + '" href="' + g.href + '?day=' + k + '" style="--c:' + lk.c + '">' + top + (st === 'day' ? stamp(g.id, k) : st === 'arch' ? stamp(g.id, k, archOn(g, k, AR)) : '') + '</a></li>';
+}
+function tile(g, P) {
+  if (MODE === 'archive') return archTile(g, P, P.AR || (P.AR = {}));
+  if (MODE !== 'today') return modeTile(g);
+  const r = G.result(g.id), lk = look(g.id), mi = P.today[g.id];
+  const state = r.done ? '✓ ' + (mi != null ? '+' + mi + ' YRS' : esc(r.label)) : 'TO VISIT', hint = r.done ? doneLine(g.id, r.label) : esc(HINT3[g.id] || g.hint);
+  const lab = 'aria-label="' + esc(g.name) + ', trip ' + g.gate + ': ' + (r.done ? 'played today, ' + esc(r.label) : 'play') + '"';
+  return '<li><a class="tile' + (lk.ctr ? ' ctr' : '') + (r.done ? ' done' : '') + '" href="' + g.href + '" style="--c:' + lk.c + '" ' + lab + '><span class="tt"><span>TRIP ' + g.gate + '</span><span class="s2">' + state + '</span></span>' + lk.svg +
+    '<b>' + esc(g.name) + '</b><small>' + hint + '</small><span class="s3">' + state + '</span>' + (r.done ? stamp(g.id) : '') + '</a></li>';
+}
+const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+function stamp(id, k, on) {
+  k = k || G.dayKey(); let h = 0; for (const ch of id + k) h = Math.imul(h ^ ch.charCodeAt(0), 2654435761) >>> 0; h ^= h >>> 15;
+  const tilt = [-16, -12, -8, -5, 6, 9, 13][(h >>> 4) % 7], d = (on || k).split('-');
+  return '<span class="stamp rect" style="--r:' + tilt + 'deg" aria-hidden="true">' + G.mingo('head', 30) + '<span><b>LOGGED</b><i>' + (+d[2]) + ' ' + MON[+d[1] - 1] + '</i></span></span>';
+}
+function passHTML(P) {
+  const lv = level(P.miles), live = G.live(), played = live.filter(g => G.result(g.id).done).length;
+  const st = (n, t) => '<div class="stat"><b>' + n + '</b><span>' + t + '</span></div>';
+  return '<div class="row"><span class="lab">My ChronoPass</span><span class="lvl">' + lv.name + '</span></div>' +
+    '<button class="who" id="openpass" aria-label="Open your ChronoPass: ' + fmt(P.miles) + ' yrs, rank ' + lv.name + '">' + G.mingo(played ? 'happy' : 'pass', 56) +
+    '<span><span class="km"><span class="mi">' + fmt(P.miles) + '</span><em>years travelled</em></span></span></button>' +
+    '<div class="bar" role="img" aria-label="' + (lv.next ? lv.pct + '% to ' + lv.next[0] : 'Top rank') + '"><i style="width:' + lv.pct + '%"></i></div>' +
+    '<div class="ladder" aria-hidden="true"><b>' + lv.name.toUpperCase() + '</b><span>' + (lv.next ? 'NEXT · ' + lv.next[0].toUpperCase() + ' ' + fmt(lv.next[1]) : 'TOP RANK') + '</span></div>' +
+    '<div class="stats">' + st(P.streak, (P.streak === 1 ? 'day' : 'days') + ' in<br>a row') + st(G.countriesSeen(), 'entries<br>logged') + st(G.visas().got, 'seals') + '</div>';
+}
+function myPassHTML(P) {
+  const lv = level(P.miles);
+  return '<svg viewBox="0 0 22 28" aria-hidden="true"><rect x="1" y="1" width="20" height="26" rx="3" fill="#0A1328" stroke="#D4AD4B" stroke-width="1.5"/><circle cx="11" cy="12" r="5" fill="none" stroke="#D4AD4B" stroke-width="1.2"/><path d="M11 9 V12 L13.5 13.5" fill="none" stroke="#D4AD4B" stroke-width="1.1" stroke-linecap="round"/><path d="M6 22h10" stroke="#D4AD4B" stroke-width="1.2"/></svg>' +
+    '<span><small>ChronoPass</small><b>' + fmt(P.miles) + ' yrs</b><em>' + lv.name + '</em></span>';
+}
+
+function draw() {
+  const P = geo();
+  document.querySelectorAll('.hmingo').forEach(el => { if (!el.firstChild) el.innerHTML = G.mingo('pass', 56); });
+  document.querySelectorAll('[data-gm-acctslot]').forEach(el => { const h = G.acctHTML ? G.acctHTML() : ''; if (el.innerHTML !== h) el.innerHTML = h; });
+  set('dep', esc(G.dateText(G.dayKey(), { weekday: 'short', day: 'numeric', month: 'short' })) + streakTag());
+  const fr = MODE === 'friends'; document.getElementById('games').hidden = fr; document.getElementById('party').hidden = !fr;
+  if (!fr) set('games', G.live().map(g => tile(g, P)).join(''));
+  const pk = document.getElementById('pkhead'), on = MODE !== 'today'; pk.hidden = !on;
+  const lv = MODE === 'practice' ? (G.lives() ? '5' : 'unl') : '';
+  if (on && (pk.dataset.m !== MODE || pk.dataset.lv !== lv)) {
+    pk.dataset.m = MODE; pk.dataset.lv = lv;
+    pk.innerHTML = '<div class="pktop"><h2>' + PKHEAD[MODE][0] + '</h2>' + (lv ? livesHTML(lv) : '') + '</div><p>' + PKHEAD[MODE][1] + '</p>';
+    pk.querySelectorAll('[data-lives]').forEach(b => b.onclick = () => { G.setLives(b.dataset.lives === '5'); draw(); });
+  }
+  if (MODE === 'archive') {
+    let cal = document.getElementById('acal'); if (!cal) { cal = document.createElement('div'); cal.id = 'acal'; pk.appendChild(cal); }
+    const h = archCal(P);
+    if (cal.innerHTML !== h) {
+      cal.innerHTML = h;
+      cal.querySelectorAll('[data-aday]').forEach(b => b.onclick = () => { const k = b.dataset.aday; if (k === 'today') { setMode('today'); return; } ADAY = k; try { sessionStorage.setItem('hm-aday', k); } catch (e) {} draw(); });
+      cal.querySelectorAll('[data-amon]').forEach(b => b.onclick = () => { const [y, m] = (AMON || archDay().slice(0, 7)).split('-').map(Number), d = new Date(Date.UTC(y, m - 1 + (+b.dataset.amon), 1)); AMON = d.toISOString().slice(0, 7); draw(); });
+    }
+  } else { const cal = document.getElementById('acal'); if (cal) cal.remove(); }
+  document.getElementById('pkback').hidden = !on; document.getElementById('toplogo').hidden = on; document.getElementById('topbeta').hidden = on;
+  ['todayhead', 'two', 'pass'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = on ? 'none' : ''; });
+  set('pass', passHTML(P));
+  set('mypass', myPassHTML(P));
+}
+
+G.showArchive = () => { if (MODE !== 'archive') setMode('archive', true); };
+document.getElementById('pkback').onclick = () => { if (history.state && history.state.hm) history.back(); else setMode('today'); };
+document.querySelectorAll('#two [data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode, true));
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#openpass,#mypass')) G.openPass('passport'); });
+draw();
+if (G.party) G.party.home({ el: document.getElementById('party'), tile: partyTile });
+if (G.account) G.account.onChange((why, typing) => { if (!typing) draw(); });
+setInterval(draw, 30000);
+addEventListener('pageshow', draw); addEventListener('focus', draw);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
+</script>
+</body>
+</html>

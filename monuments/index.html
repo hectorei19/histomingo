@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-game="monuments">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Monuments · Histomingo</title>
+<meta name="description" content="Name the historic monument or landmark from its architectural silhouette. Nine new wonders every day. Daily world history games from Histomingo.">
+<meta name="theme-color" content="#151E30">
+<link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<link rel="manifest" href="../brand/site.webmanifest?v=1">
+<script src="../brand/mingo.js?v=2026120501"></script>
+<script src="../brand/account.js?v=2026120501"></script>
+<script src="../brand/party.js?v=2026120501"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<style>
+.silbox{position:relative;width:100%;max-width:340px;align-self:center;aspect-ratio:1;background:var(--sheet);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:14px;
+  background-image:linear-gradient(var(--sea-soft) 1px,transparent 1px),linear-gradient(90deg,var(--sea-soft) 1px,transparent 1px);background-size:25% 25%;background-position:-1px -1px}
+.silbox .sil{width:100%;height:100%;display:block;color:var(--ink)}
+.silbox.right{border-color:var(--good)}.silbox.right .sil{color:var(--good)}
+.silbox.wrong{border-color:var(--bad)}.silbox.wrong .sil{color:var(--bad)}
+.play{display:flex;flex-direction:column;gap:10px;width:100%}
+.ans{display:flex;flex-direction:column;gap:6px}
+.ans input{width:100%;border:1.5px solid var(--ink);border-radius:5px;padding:12px;font-size:1.1rem;background:var(--paper)}
+.ans .sugg{max-height:none}
+.sheet .q .ssil{width:64px;height:64px;flex:none;color:var(--ink)}
+.sheet .q .ssil .sil{width:100%;height:100%;display:block}
+.recap{display:flex;flex-direction:column;gap:6px;margin-top:8px}.recap div{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--line,#2a3447);border-radius:12px}.recap svg{width:40px;height:40px;flex:none}.recap .rn{flex:1;min-width:0}.recap .rn small{display:block;opacity:.6;font-size:.75rem}.recap .rw{display:flex;align-items:center;gap:6px;font-size:.9rem;text-align:right}.recap .rw .pin{width:8px;height:8px;border-radius:50%}.recap .no{opacity:.55}.recap .rp{font-family:var(--mono);color:var(--gold,#e9c46a);margin-left:4px}
+.said{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.said span{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:14px;border:1px solid var(--line,#2a3447);font-size:.85rem}.said s{text-decoration-thickness:1.5px;opacity:.85}.said .pin{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tries{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink-2)}
+.tries i{width:12px;height:12px;border-radius:50%;background:var(--flamingo)}
+.tries i.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.tries .cnt{margin-left:auto;font-family:var(--mono);font-size:.8rem}
+.missed{margin:0;font-size:.92rem;color:var(--ink-2)}
+.reveal{display:flex;align-items:center;gap:12px;background:var(--sheet);border:2px solid var(--good);border-radius:16px;padding:10px 12px}
+.reveal.wrong{border-color:var(--bad)}
+.reveal .mthumb{width:46px;height:46px;flex:none;color:var(--ink)}
+.reveal .rn{display:flex;flex-direction:column;min-width:0}
+.reveal .rn b{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.1}
+.reveal .rn small{color:var(--ink-2);font-size:.88rem}
+.reveal .rpts{margin-left:auto;font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+.board9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:340px;align-self:center}
+.board9 button{display:block;width:100%;min-width:0;height:auto;background:var(--sheet);border:2px dashed var(--line);border-radius:14px;padding:0;position:relative;overflow:hidden;cursor:pointer}
+.board9 button::before{content:"";display:block;padding-top:100%}
+.board9 button .sil{position:absolute;top:6px;left:6px;width:calc(100% - 12px);height:calc(100% - 12px);display:block;color:var(--ink)}
+.board9 button.sel{border:2px solid var(--flamingo);box-shadow:0 0 0 3px color-mix(in srgb,var(--flamingo) 30%,transparent)}
+.board9 button.right{border-style:solid;border-color:var(--good);background:var(--p4-soft)}.board9 button.right .sil{color:var(--good)}
+.board9 button.wrong{border-style:solid;border-color:var(--bad);background:var(--p0-soft)}.board9 button.wrong .sil{color:var(--bad)}
+.board9 .n{position:absolute;top:3px;left:5px;font-family:var(--mono);font-size:.62rem;color:var(--ink-2)}
+.board9 .nm{position:absolute;left:3px;right:3px;bottom:3px;font-size:.66rem;font-weight:700;line-height:1.05;text-align:center;background:var(--sheet);border-radius:3px;padding:1px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsq{grid-template-columns:repeat(3,1fr);width:60px}
+.dsq i.mid{background:var(--p2)}
+.dsq i.bad{background:var(--bad)}
+.modes{max-width:320px;width:100%;align-self:center}
+.rank td:first-child,.rank th:first-child{width:28px}
+.rank td:nth-child(2),.rank th:nth-child(2){text-align:left;font-family:var(--ui);font-weight:600}
+.rank tr.me td{background:var(--sea-soft)}
+.ready{display:flex}
+@media (prefers-reduced-motion:no-preference){.silbox.pop{animation:pop .35s cubic-bezier(.3,1.6,.6,1)}}
+</style>
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
+<div id="layer"></div>
+
+<script src="monuments.js?v=2026120501"></script>
+<script src="../data/history.js?v=2026120501"></script>
+<script src="../shared/games.js?v=2026120501"></script>
+<script src="../shared/minigames.js?v=2026120501"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script defer src="../brand/firebase-config.js?v=2026120501"></script>
+<script>
+const LIVES = 5, DIFF_NAME = { easy: 'Easy', normal: 'Normal', hard: 'Hard' };
+const DAILY_FIRST = '2026-12-05', DAILY_N = 9, DAILY_LV = 'normal';
+const newQ = c => ({ c, tries: [], st: 'play' });
+const byCode = Object.fromEntries(MONUMENTS.map(m => [m.c, m]));
+const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+MONUMENTS.forEach(m => {
+  m.k = N(m.n);
+  m.ak = (m.al || []).map(N);
+  m.wk = m.n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i, a) => a.slice(i).join('')).slice(1);
+});
+
+function silSVG(c) {
+  const m = byCode[c];
+  if (!m) return '<svg class="sil" viewBox="0 0 100 100"></svg>';
+  return `<svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor"${m.eo ? ' fill-rule="evenodd"' : ''} d="${m.d}"/></svg>`;
+}
+function searchMonuments(q, limit = 6) {
+  const k = N(q);
+  if (k.length < 2) return [];
+  const ex = [], st = [], wd = [], ins = [];
+  for (const m of MONUMENTS) {
+    if (m.k === k || m.ak.includes(k)) ex.push(m);
+    else if (m.k.startsWith(k) || m.ak.some(a => a.startsWith(k))) st.push(m);
+    else if (m.wk.some(w => w.startsWith(k))) wd.push(m);
+    else if (k.length >= 3 && (m.k.includes(k) || m.ak.some(a => a.includes(k)))) ins.push(m);
+  }
+  return [...ex, ...st, ...wd, ...ins].slice(0, limit);
+}
+
+let query = '', typing = false;
+const livesLeft = qs => Math.max(0, LIVES - qs.reduce((n, q) => n + q.tries.length, 0));
+const livesWord = n => n + ' ' + (n === 1 ? 'life' : 'lives');
+function answer(q, code, left) {
+  Histomingo.stat('start');
+  if (code === q.c) { q.st = 'right'; return 'right'; }
+  q.tries.push(code);
+  if (left - 1 <= 0) { q.st = 'wrong'; return 'out'; }
+  return 'wrong';
+}
+function triesHTML(q, tkt, left) {
+  return (tkt || left == null ? '' : `<div class="tries" aria-label="${livesWord(left)} left">Lives ${Array.from({ length: LIVES }, (_, i) => `<i class="${i < left ? '' : 'off'}"></i>`).join('')}</div>`)
+    + (q.tries.length ? `<p class="missed">Not ${q.tries.map(c => esc(byCode[c].n)).join(', not ')}.</p>` : '');
+}
+function suggHTML(q) {
+  if (query.trim().length < 2) return SHEETS ? '<li class="hint" style="padding:8px 2px">Start typing, then tap the monument.</li>' : '';
+  const res = searchMonuments(query, 6);
+  if (!res.length) return `<li class="hint" style="padding:8px 2px">No monument matches “${esc(query)}”.</li>`;
+  return res.map(m => { const t = q.tries.includes(m.c); return `<li><button data-g="${m.c}" ${t ? 'disabled' : ''}>${esc(m.n)} <small style="opacity:.65">(${esc(m.loc)})</small>${t ? '<span class="tag">not it</span>' : ''}</button></li>`; }).join('');
+}
+function answerBoxHTML(q, extra) {
+  if (SHEETS) return askBtnHTML('Type a monument…') + (extra || '');
+  return `<div class="ans"><input id="q" placeholder="Type a monument…" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(query)}" aria-label="Type a monument"><ul class="sugg" id="sugg">${suggHTML(q)}</ul></div>${extra || ''}`;
+}
+function revealHTML(q, note) {
+  const m = byCode[q.c], ok = q.st === 'right';
+  return `<div class="reveal ${ok ? '' : 'wrong'}"><span class="mthumb">${silSVG(q.c)}</span><span class="rn"><b>${esc(m.n)}</b><small>${ok ? (q.tries.length ? 'Right, at try ' + (q.tries.length + 1) : 'Right, first try') : 'The answer'} · ${esc(m.loc)} (${esc(m.y)})</small></span>${note ? `<span class="rpts">${note}</span>` : ''}</div>`;
+}
+function bindAnswer(q, onPick) {
+  if (SHEETS) {
+    bindAsk($('askbtn') ? {
+      key: q.c + ':' + view, back: 'Back to monument', fit: true, ph: 'Type a monument…',
+      head: `<span class="ssil">${silSVG(q.c)}</span><span>Which monument is this?</span>`,
+      sugg: t => { query = t; return suggHTML(q); }, first: t => { const m = searchMonuments(t, 6).filter(x => !q.tries.includes(x.c)); return m[0] && m[0].c; },
+      pick: onPick
+    } : null); return;
+  }
+  const box = $('q'); if (!box) return;
+  const draw = () => { const u = $('sugg'); if (u) { u.innerHTML = suggHTML(q); u.querySelectorAll('[data-g]').forEach(b => b.onclick = () => onPick(b.dataset.g)); } };
+  box.oninput = e => { query = e.target.value; draw(); };
+  box.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const m = searchMonuments(query, 6).filter(x => !q.tries.includes(x.c)); if (m[0]) onPick(m[0].c); } };
+  draw();
+  if (query || typing) setTimeout(() => { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }, 0);
+}
+const tk = Histomingo.tk;
+function feedback(q, res, code, key, left) {
+  if (res === 'right') { Histomingo.stamp('monuments', byCode[q.c].n, '', byCode[q.c].era); say(key, 'happy', 'Stamped: ' + byCode[q.c].n + '.', q.tries.length ? 'Got it on try ' + (q.tries.length + 1) + '.' : 'First try.'); }
+  else if (res === 'wrong') say(key, 'sad', 'Denied entry.', `It's not ${byCode[code].n}.` + (left == null ? ' Try again.' : ` ${livesWord(left)} left.`));
+  else say(key, 'sad', 'It was ' + byCode[q.c].n + '.', `Not ${byCode[code].n}. No lives left: the game is over.`);
+}
+const silKey = () => view === 'train' && T ? 'train:' + T.diff : D ? 'hmw:' + D.date : '';
+
+function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ---- Practice ---- */
+let T = null;
+const trainStats = () => load('hmw-train', {});
+function openTrain() {
+  const today = new Set(dailyBoard(todayKey(), DAILY_LV).map(q => q.c));
+  const codes = shuffled(MONUMENTS.map(m => m.c).filter(c => !today.has(c)), Math.random).slice(0, DAILY_N);
+  T = { diff: DAILY_LV, nolives: Histomingo.lives() ? 0 : 1, qs: codes.map(newQ), sel: 0, over: false };
+  view = 'train'; query = ''; typing = false; render(); window.scrollTo(0, 0);
+}
+function openSolo() { openTrain(); }
+const trainMiss = () => T.qs.reduce((n, q) => n + q.tries.length, 0);
+const trainLeft = () => T.nolives ? Infinity : livesLeft(T.qs);
+function trainEnd() {
+  if (T.logged) return; T.qs.forEach(q => { if (q.st === 'play') q.st = 'wrong'; }); T.over = true; T.logged = 1;
+  const st = trainStats(), s = st[T.diff] || { n: 0, ok: 0, best: 0 }, r = rightOf(T); s.n += T.qs.length; s.ok += r; if (!T.nolives) s.best = Math.max(s.best || 0, r);
+  st[T.diff] = s; store('hmw-train', st); Histomingo.stat('fin', 'solo');
+}
+function trainPick(code) {
+  const q = T.qs[T.sel]; if (!q || q.st !== 'play' || T.over) return;
+  const res = answer(q, code, trainLeft()); query = ''; typing = res === 'wrong';
+  if (res === 'out') trainEnd();
+  else if (res === 'right') {
+    const next = T.qs.findIndex((x, i) => i > T.sel && x.st === 'play'), any = T.qs.findIndex(x => x.st === 'play');
+    T.justDone = T.sel; if (any < 0) trainEnd(); else T.sel = next >= 0 ? next : any;
+  }
+  feedback(q, res, code, silKey(), T.nolives ? null : livesLeft(T.qs)); render(); if (T.over) window.scrollTo(0, 0);
+}
+function trainHTML() {
+  const r = rightOf(T), m = trainMiss(), s = trainStats()[T.diff] || { best: 0 };
+  let h = header('Monu<span>ments</span>', '', 0, true);
+  if (T.over) return h + Histomingo.soloTicket({ id: 'monuments', what: T.nolives ? 'Unlimited' : LIVES + ' lives', score: r + ' of 9', best: 'Best: ' + Math.max(s.best || 0, T.nolives ? 0 : r) + ' of 9', detail: m + ' mistake' + (m === 1 ? '' : 's'), body: `<section class="panel play">${boardHTML(T)}</section>` }) + `<div class="gm-done-btns gm-solo-btns"><button class="primary" id="tagain" style="flex:1">New game</button>${SHARE_BTN.replace('Share result', 'Share')}</div>`;
+  const started = T.qs.some(q => q.st !== 'play');
+  h += Histomingo.ticket(moodHTML(silKey(), started ? 'think' : 'pass', started ? 'Keep going: ' + r + ' of 9 so far.' : 'Nine silhouettes to name.', started ? 'Tap any silhouette to jump to it.' : (T.nolives ? 'Unlimited: no game over, take your time.' : LIVES + ' lives for the whole board.')),
+    tk('Traveller', esc(Histomingo.traveller()), 'tk-name') + tk('Named', r + '/' + T.qs.length) + tk('Points', Histomingo.KM.sil(r, m), 'tk-pts') + (T.nolives ? tk('Mistakes', m, 'tk-gs') : tk('Lives', livesHTML(livesLeft(T.qs), LIVES), 'tk-gs')), { mode: 'practice' });
+  return h + `<section class="panel">${dailyPlayHTML(T, true)}</section>` + quickRules('<button type="button" class="qhelp">How to play</button>');
+}
+
+/* ---- Daily ---- */
+function dailyBoard(key) {
+  const all = MONUMENTS.map(m => m.c).sort(), days = Math.floor(all.length / DAILY_N), n = dayNum(key, DAILY_FIRST) - 1;
+  const cyc = Math.max(0, Math.floor(n / days)), i = ((n % days) + days) % days;
+  return shuffled(all, rngFrom(seedOf('hmw-cycle-' + cyc))).slice(i * DAILY_N, (i + 1) * DAILY_N).map(newQ);
+}
+let D = null;
+const dailyAll = () => { const d = load('hmw-daily', null); return d && d.date === todayKey() ? d : { date: todayKey(), over: false }; };
+function dailyGame() {
+  const d = dailyAll(), diff = DAILY_LV;
+  return noLives(d[diff] || { diff, date: todayKey(), num: dayNum(todayKey(), DAILY_FIRST), qs: dailyBoard(todayKey()), sel: 0, over: false });
+}
+function noLives(G) { if (!G.over && !livesLeft(G.qs)) { G.qs.forEach(q => { if (q.st === 'play') q.st = 'wrong'; }); G.over = true; G.ended = true; } return G; }
+function dailySave() {
+  if (!D) return;
+  if (D.arch) { const a = load('hmw-arch', {}); if (D.over && !D.pd) D.pd = Histomingo.dayKey(); a[D.date] = D; store('hmw-arch', a); return; }
+  const d = dailyAll(); d[D.diff] = D; d.over = d.over || D.over; store('hmw-daily', d);
+  if (D.over) {
+    const h = load('hmw-hist', {}), day = h[D.date] || {};
+    if (day[D.diff] == null) {
+      day[D.diff] = D.qs.filter(q => q.st === 'right').length; h[D.date] = day; store('hmw-hist', h);
+      const mm = load('hmw-miss', {}); (mm[D.date] = mm[D.date] || {})[D.diff] = D.qs.reduce((n, q) => n + q.tries.length, 0); store('hmw-miss', mm);
+      if (!TESTDAY) { Histomingo.clock.stop('monuments', D.date, rightOf(D) / 9); Histomingo.account.done('mon-' + D.diff); }
+    }
+  }
+}
+function dailyPick(code) {
+  const q = D.qs[D.sel]; if (!q || q.st !== 'play' || D.over) return;
+  const res = answer(q, code, livesLeft(D.qs)); query = ''; typing = res === 'wrong';
+  if (res === 'out') noLives(D);
+  if (res !== 'wrong') {
+    const next = D.qs.findIndex((x, i) => i > D.sel && x.st === 'play'), any = D.qs.findIndex(x => x.st === 'play');
+    D.justDone = D.sel; if (any < 0) D.over = true; else D.sel = next >= 0 ? next : any;
+  }
+  feedback(q, res, code, silKey(), livesLeft(D.qs)); dailySave();
+  if (D.over && view === 'home') view = 'daily';
+  render(); if (D.over) window.scrollTo(0, 0);
+}
+const rightOf = G => G.qs.filter(q => q.st === 'right').length;
+const sq = q => q.st === 'right' ? (q.tries.length ? '🟨' : '🟩') : '🟥';
+function dailyShareText(G) { return `${Histomingo.share('Monuments')} ${Histomingo.archNo(G.num)}${G.arch ? ' (archive)' : ''} — ${rightOf(G)}/9\n${[0, 3, 6].map(i => G.qs.slice(i, i + 3).map(sq).join('')).join('\n')}`; }
+const dailyShare = G => dailyShareText(G) + "\n\nPlay today's Monuments: " + pageLink();
+const soloShare = () => `${Histomingo.share('Monuments')} (practice) — ${rightOf(T)}/9\n${[0, 3, 6].map(i => T.qs.slice(i, i + 3).map(sq).join('')).join('\n')}\n\nPlay Monuments: ` + pageLink();
+const archDay = k => { const e = load('hmw-hist', {})[k]; if (!e) return null; const n = Math.max(0, ...Object.values(e).filter(x => typeof x === 'number')); return n + '/9'; };
+function openArchive() { view = 'archive'; query = ''; typing = false; render(); window.scrollTo(0, 0); }
+function playArchive(k) {
+  if (archDay(k)) { toast('You played this board on its day.'); return; }
+  const a = load('hmw-arch', {}); D = noLives(a[k] || { diff: DAILY_LV, date: k, num: archNum(k, DAILY_FIRST), qs: dailyBoard(k), sel: 0, over: false, arch: true });
+  query = ''; typing = false; view = 'daily'; dailySave(); render(); window.scrollTo(0, 0);
+}
+const archSq = G => `<span class="dsq" aria-hidden="true">${G.qs.map(q => `<i class="${q.st === 'right' ? (q.tries.length ? 'mid' : 'on') : q.st === 'wrong' ? 'bad' : ''}"></i>`).join('')}</span>`;
+const archiveView = () => header('Monu<span>ments</span>', 'Archive') + archiveHTML({
+  first: DAILY_FIRST, label: 'Board', num: k => archNum(k, DAILY_FIRST),
+  played: archDay, saved: k => load('hmw-arch', {})[k] || null, done: g => [rightOf(g) + '/9', archSq(g)]
+});
+
+function boardHTML(G) {
+  const sel = G.over ? -1 : G.sel;
+  return `<div class="board9" role="group" aria-label="Today's nine silhouettes">${G.qs.map((q, i) => {
+    const cls = [i === sel ? 'sel' : '', q.st === 'right' ? 'right' : q.st === 'wrong' ? 'wrong' : ''].join(' ');
+    return `<button data-tile="${i}" class="${cls}" aria-label="Monument ${i + 1}${q.st === 'play' ? '' : ': ' + esc(byCode[q.c].n)}">${silSVG(q.c)}<span class="n">${i + 1}</span>${q.st !== 'play' ? `<span class="nm">${esc(byCode[q.c].n)}</span>` : ''}</button>`;
+  }).join('')}</div>`;
+}
+function dailyPlayHTML(G, tkt) {
+  const q = G.qs[G.sel], last = G.justDone != null ? G.qs[G.justDone] : null; G.justDone = null;
+  let h = boardHTML(G);
+  if (last && last.st !== 'play') h += revealHTML(last);
+  if (!G.over && q) h += (tkt ? '' : `<span class="label">Monument ${G.sel + 1} of 9 · ${rightOf(G)} right so far</span>`) + triesHTML(q, tkt, livesLeft(G.qs)) + answerBoxHTML(q) + giveUpHTML();
+  return `<div class="play">${h}</div>`;
+}
+function dailyResultHTML(G) {
+  const r = rightOf(G);
+  if (G.arch) return `${Histomingo.archTicket({ id: 'monuments', num: G.num, day: G.date, state: G, score: r + ' of 9', body: `<section class="panel play">${boardHTML(G)}</section>` })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  return `${Histomingo.doneTicket('monuments', G.num, r + ' of 9', 'next in ' + nextIn(), `<section class="panel play">${boardHTML(G)}</section>`)}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns">${nextGameBtn('monuments')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
+}
+const rankingHTML = () => Histomingo.account.rankingHTML('mon-' + DAILY_LV, { what: 'board', score: r => [EU(Histomingo.rowKm('monuments', r, todayKey())) + ' yrs', r.s + '/9' + (r.s >= 9 && !r.m ? ' +20' : '')] });
+Histomingo.account.onChange((why, t) => { if (why === 'adopt' && D && !D.arch && D.date === todayKey()) D = dailyGame(); if (!t && !roomCode && (view === 'home' || view === 'daily' && D && D.over)) render(); });
+function openDaily() { D = dailyGame(); query = ''; view = 'daily'; render(); window.scrollTo(0, 0); }
+function dailyHTML() {
+  let h = header('Monu<span>ments</span>', (D.arch ? 'Archive ' : 'Daily ') + Histomingo.archNo(D.num));
+  if (D.over) h += D.arch ? dailyResultHTML(D) : dailyResultHTML(D) + rankingHTML();
+  else h += Histomingo.ticket(dailyMood(), tk('Traveller', esc(Histomingo.traveller()), 'tk-name') + tk('Named', rightOf(D) + '/' + D.qs.length) + (D.arch ? tk('Class', DIFF_NAME[DAILY_LV], 'tk-pts') : tk('yrs', Histomingo.KM.sil(rightOf(D), D.qs.reduce((n, q) => n + q.tries.length, 0)), 'tk-pts')) + tk('Lives', livesHTML(livesLeft(D.qs), LIVES), 'tk-gs'), { mode: D.arch ? 'archive' : 'daily', num: D.num }) + `<section class="panel">${dailyPlayHTML(D, true)}</section>` + quickRules('<button type="button" class="qhelp">How to play</button>');
+  return h;
+}
+function dailyMood() {
+  const started = D.qs.some(q => q.st !== 'play');
+  return moodHTML(silKey(), started ? 'think' : 'pass', started ? 'Keep going: ' + rightOf(D) + ' of 9 so far.' : '9 stamps to win.', started ? 'Tap any monument to jump to it.' : 'Name every landmark. ' + LIVES + ' lives for the whole board.');
+}
+function silAverage(h) {
+  const days = Object.keys(h), best = days.map(k => Math.max(0, ...Object.values(h[k]).filter(x => typeof x === 'number'))), tot = best.reduce((x, v) => x + v, 0);
+  return days.length ? EU(tot / days.length, 1) + '/9' : '–';
+}
+function myStatsHTML() {
+  const h = load('hmw-hist', {}), days = Object.keys(h), tr = load('hmw-train', {}), fr = friendsOf('hmw-friends');
+  const lv = ['easy', 'normal', 'hard'].map(v => tr[v] || { n: 0, ok: 0, best: 0 }), n = lv.reduce((a, s) => a + s.n, 0), ok = lv.reduce((a, s) => a + s.ok, 0), run = Math.max(0, ...lv.map(s => s.best || 0));
+  return statsPageHTML({
+    game: 'Monuments', hist: h, unit: 'board', avg: silAverage(h), num: k => 'Board #' + dayNum(k, DAILY_FIRST),
+    lbs: () => ['easy', 'normal', 'hard'].map(v => ({ path: 'lb/mon-' + v, dates: days.filter(k => h[k] && h[k][v] != null) })),
+    solo: { n, unit: 'monument', medal: run, stats: [[run, 'best game'], [n ? Math.round(ok / n * 100) + '%' : '–', 'right'], [ok, 'named']] },
+    friends: Object.assign(fr, { third: [fr.best, 'best'] })
+  });
+}
+const quickRules = extra => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Name each historic monument from its architectural silhouette. ${LIVES} lives for the whole 3×3 board. 10 ${view === 'train' ? 'points' : 'yrs'} per monument.${extra || ''}</p></section>`;
+function rulesHTML() {
+  return `<h3>The idea</h3><ul>
+  <li>Each silhouette shows an iconic world monument, temple, tower, bridge, or archaeological wonder.</li>
+  <li>All nine monuments fill a 3×3 board and can be answered in any order.</li></ul>
+  <h3>How to play</h3><ul>
+  <li>Tap a tile, start typing the monument name, and choose it from the list.</li>
+  <li><b>${LIVES} lives</b> are shared across all nine silhouettes.</li></ul>
+  <h3>Points</h3><ul>
+  <li>10 yrs for every silhouette you name (all nine: +10 bonus = 100 yrs). <b>Perfect game</b> (no wrong answer): +20 bonus.</li></ul>`;
+}
+function creditsHTML() { return '<p class="hint">Custom geometric architectural silhouettes designed for Histomingo. Architectural dates and locations verified from UNESCO World Heritage &amp; standard architectural history references.</p>' + DATA_CREDITS; }
+
+/* ---- Online With friends (turns) ---- */
+const FB_OK = () => typeof firebase !== 'undefined' && typeof firebase.database === 'function' && !!(window.FIREBASE_CONFIG && /^https:\/\//.test(FIREBASE_CONFIG.databaseURL || ''));
+const ROOM_V = 'hmw-2026120501', MAXP = 6, ROUNDS = 10, REVEAL_MS = 3000, TURN_S = 30;
+let db = null, room = null, roomRef = null, roomCode = null, joining = false, offset = 0, tick = null, O = null;
+const now = () => Date.now() + offset;
+let ME = load('hmw-pid', ''); if (!ME) { ME = 'p' + Math.random().toString(36).slice(2, 10); store('hmw-pid', ME); }
+const setup = { fname: '', ...load('hmw-setup', {}) };
+function initFB() { if (db) return true; if (!FB_OK()) return false; try { if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG); db = firebase.database(); db.ref('.info/serverTimeOffset').on('value', s => { offset = s.val() || 0; }); } catch (e) { console.error(e); return false; } return true; }
+const TS = () => firebase.database.ServerValue.TIMESTAMP;
+const LET = 'ABCDEFGHJKLMNPQRSTUVWXYZ', randRoom = () => [...Array(4)].map(() => LET[Math.floor(Math.random() * LET.length)]).join('');
+const pinStyle = i => `background:var(--p${i % 6})`;
+const lobbyOrder = r => Object.entries(r.players || {}).sort((a, b) => (a[1].t || 0) - (b[1].t || 0)).map(x => x[0]);
+const dealShapes = () => shuffled(MONUMENTS.map(m => m.c), Math.random).slice(0, ROUNDS).map(c => ({ c, d: 'normal' }));
+const tHere = r => (r.order || []).filter(pid => (r.players[pid] || {}).on !== false);
+const tNext = (r, from) => { const o = r.order || []; for (let k = 1; k <= o.length; k++) { const j = (from + k) % o.length, p = r.players[o[j]]; if (p && p.on !== false) return j; } return (from + 1) % Math.max(1, o.length); };
+function turnTry(r, pid, code, t) {
+  const k = r.round, a = (((r.ans || {})[k] || {})[pid]) || {}; a.tries = a.tries || [];
+  const right = !!code && code === r.qs[k].c;
+  if (right) { a.ok = true; a.ms = Math.max(0, t - r.start); a.pts = 10; } else a.tries.push(code || '-');
+  r.ans = r.ans || {}; r.ans[k] = r.ans[k] || {}; r.ans[k][pid] = a; r.ev = { p: pid, c: code || '-', ok: right ? 1 : 0, k };
+  r.tc = (r.tc || 0) + 1; r.mc = (r.mc || 0) + 1;
+  if (right || r.tc >= 2 * tHere(r).length) { r.status = 'reveal'; r.revealEnd = t + REVEAL_MS; }
+  else { r.turn = tNext(r, r.turn || 0); r.tEnd = t + TURN_S * 1000; r.end = r.tEnd; }
+  return r;
+}
+function saveSetup() { const el = $('fname'); if (el) setup.fname = el.value.trim().slice(0, 16); store('hmw-setup', { fname: setup.fname }); }
+const ACN = () => { const a = window.Histomingo && Histomingo.account; return a && a.user && a.name ? String(a.name).trim().slice(0, 16) : (Histomingo.party && Histomingo.party.name()) || ''; };
+function needName() { saveSetup(); const an = ACN(); if (an) { setup.fname = an; return false; } if (setup.fname) return false; toast("Type your name so your friends know who's playing.", 'bad'); return true; }
+const SIGNED = () => !!(window.Histomingo && Histomingo.account && Histomingo.account.user);
+async function createRoom() {
+  if (!SIGNED() && !(Histomingo.party && Histomingo.party.on())) { Histomingo.account.signIn(); return; }
+  if (needName() || !initFB()) { toast('Online play is not configured yet.', 'bad'); return; }
+  try {
+    let code = ''; for (let i = 0; i < 8; i++) { code = randRoom(); const ex = await db.ref('rooms/' + code).get(); if (!ex.exists()) break; }
+    await db.ref('rooms/' + code).set({ game: 'monuments', v: ROOM_V, host: ME, created: TS(), status: 'lobby', players: { [ME]: { name: setup.fname, t: TS(), on: true } } });
+    listenRoom(code);
+  } catch (e) { toast('Could not create the room.', 'bad'); }
+}
+async function joinRoom(raw) {
+  const code = (raw || '').toUpperCase().replace(/[^A-Z]/g, '');
+  if (code.length !== 4 || needName() || !initFB() || joining) return; joining = true;
+  try {
+    await db.ref('rooms/' + code).transaction(r => {
+      if (!r || r.game !== 'monuments') return;
+      const p = r.players || {};
+      if (!p[ME]) { if (r.status !== 'lobby' || Object.keys(p).length >= MAXP) return; p[ME] = { name: setup.fname, t: TS(), on: true }; r.players = p; }
+      else { p[ME].on = true; p[ME].name = setup.fname; }
+      return r;
+    });
+    listenRoom(code);
+  } catch (e) { toast('Could not join room.', 'bad'); }
+  finally { joining = false; }
+}
+function listenRoom(code) {
+  unlisten(); roomCode = code; Histomingo.room.remember('hmw-room', code);
+  roomRef = db.ref('rooms/' + code);
+  db.ref('rooms/' + code + '/players/' + ME + '/on').onDisconnect().set(false);
+  roomRef.on('value', s => { const r = s.val(); if (!r) { cleanRoom(); render(); return; } room = r; syncOnline(r); });
+}
+function unlisten() { clearInterval(tick); tick = null; if (roomRef) { try { db.ref('rooms/' + roomCode + '/players/' + ME + '/on').onDisconnect().cancel(); roomRef.off(); } catch (e) {} } roomRef = null; room = null; roomCode = null; }
+function cleanRoom() { unlisten(); Histomingo.room.forget('hmw-room'); O = null; query = ''; }
+async function leaveRoom() {
+  const ref = roomRef, host = room && room.host === ME;
+  if (ref) try { await ref.transaction(r => { if (!r || !r.players || !r.players[ME]) return r; if (r.status === 'lobby') { delete r.players[ME]; if (!Object.keys(r.players).length) return null; if (host) r.host = lobbyOrder(r)[0]; } else { r.players[ME].on = false; } return r; }); } catch (e) {}
+  cleanRoom(); view = 'friends'; render();
+}
+function syncOnline(r) {
+  if (r.status === 'lobby' || !r.qs) { O = null; render(); return; }
+  const order = r.order || lobbyOrder(r), ans = r.ans || {};
+  const players = order.map((pid, i) => {
+    const p = r.players[pid] || { name: '?', on: false }; let total = 0, ms = 0;
+    for (let k = 0; k < r.qs.length; k++) { const a = (ans[k] || {})[pid]; if (a && a.ok) { total += a.pts || 0; ms += a.ms || 0; } }
+    return { pid, name: p.name, on: p.on !== false, total, ms, i, cur: (ans[r.round] || {})[pid] || {} };
+  });
+  const k = Math.min(r.round || 0, r.qs.length - 1), spec = r.qs[k], cur = order[r.turn || 0];
+  const st = r.status === 'reveal' ? (players.some(p => p.cur.ok) ? 'right' : 'wrong') : 'play';
+  O = { status: r.status, host: r.host === ME, round: k, n: r.qs.length, start: r.start, end: r.end, revealEnd: r.revealEnd, turns: !!r.turns, cur, myTurn: cur === ME, tEnd: r.tEnd || 0, ev: r.ev || null, players, winner: (players.find(p => p.cur.ok) || {}).pid || null, q: { c: spec.c, tries: [], st } };
+  clearInterval(tick); if (O.status === 'round' || O.status === 'reveal') tick = setInterval(onTick, 250);
+  render();
+}
+async function onlinePick(code) {
+  if (!roomRef || !O || O.status !== 'round' || !O.myTurn || now() < O.start) return;
+  try { await roomRef.transaction(r => { if (!r || r.status !== 'round' || r.order[r.turn || 0] !== ME) return; return turnTry(r, ME, code, now()); }); } catch (e) {}
+  query = ''; typing = false;
+}
+async function moveOn() {
+  if (!roomRef || moveOn.busy) return; moveOn.busy = true;
+  try {
+    await roomRef.transaction(r => {
+      if (!r) return r; const t = now();
+      if (r.status === 'round' && r.turns && t >= r.tEnd) return turnTry(r, r.order[r.turn || 0], null, t);
+      if (r.status === 'reveal' && t >= r.revealEnd) {
+        if (r.round + 1 < r.qs.length) { r.round++; r.status = 'round'; r.start = t; r.turn = tNext(r, r.turn || 0); r.tc = 0; r.ev = null; r.tEnd = r.start + TURN_S * 1000; r.end = r.tEnd; }
+        else r.status = 'over';
+        return r;
+      }
+    });
+  } catch (e) {}
+  moveOn.busy = false;
+}
+function onTick() {
+  if (!O) { clearInterval(tick); return; }
+  const t = now();
+  if (O.status === 'round') {
+    const left = O.tEnd - t, bar = document.querySelector('.tk-track .tbar'), sub = $('tleft'), wait = O.start - t;
+    if (wait > 0) { if (sub) sub.textContent = Histomingo.mmss(TURN_S * 1000); }
+    else { if (document.querySelector('.ready')) render(); if (bar) bar.style.width = Math.max(0, Math.min(100, left / (TURN_S * 1000) * 100)) + '%'; if (sub) sub.textContent = Histomingo.mmss(Math.min(left, TURN_S * 1000)); }
+    if (left <= (O.myTurn ? -300 : -2500)) moveOn();
+  } else if (O.status === 'reveal') {
+    const left = O.revealEnd - t, sub = $('tleft'); if (sub) sub.textContent = Histomingo.mmss(Math.max(0, left));
+    if (left <= (O.host ? 0 : -2500)) moveOn();
+  }
+}
+async function onlineAct(kind) {
+  try {
+    await roomRef.transaction(r => {
+      if (!r) return r;
+      if (kind === 'start' || kind === 'rematch') {
+        if (r.host !== ME) return;
+        const order = (kind === 'start' ? lobbyOrder(r) : (r.order || lobbyOrder(r))).filter(pid => r.players[pid]);
+        if (order.length < 2) return;
+        r.order = order; r.v = ROOM_V; r.qs = dealShapes(); r.ans = null; r.round = 0; r.status = 'round'; r.start = now() + 2500;
+        r.turns = 1; r.turn = Math.floor(Math.random() * order.length); r.tc = 0; r.mc = 0; r.ev = null; r.tEnd = r.start + TURN_S * 1000; r.end = r.tEnd; r.revealEnd = 0;
+        return r;
+      }
+      if (kind === 'end' && r.host === ME) { r.status = 'over'; return r; }
+      if (kind === 'lobby' && r.host === ME) { r.status = 'lobby'; r.order = null; r.qs = null; r.ans = null; r.round = 0; r.turns = null; return r; }
+    });
+  } catch (e) {}
+}
+const ranked = () => [...O.players].sort((a, b) => b.total - a.total || a.ms - b.ms || a.i - b.i);
+if (Histomingo.party) Histomingo.party.game({ stats: (pos, p) => room && room.qs && logFriends('hmw-friends', roomCode + ':' + room.qs.map(q => q.c).join(''), pos, p), turns: () => room && room.mc || 0, points: () => O ? ranked().map(p => ({ n: p.name, p: p.total || 0 })) : [], room: () => roomCode, host: () => !!room && room.host === ME, lobby: () => !!room && room.status === 'lobby', count: () => room ? lobbyOrder(room).length : 0, names: () => room ? lobbyOrder(room).map(k => room.players[k].name) : [], create: createRoom, join: joinRoom, start: () => onlineAct('start') });
+function friendsHTML() { return header('Monu<span>ments</span>', ''); }
+function lobbyHTML() { return header('Monu<span>ments</span>', ''); }
+function onlineHTML() {
+  const q = O.q, t = now(), ready = O.status === 'round' && t < O.start;
+  let h = header('Monu<span>ments</span>', 'room ' + roomCode);
+  if (O.status === 'over') {
+    const rk = ranked(), best = rk[0];
+    if (Histomingo.party) Histomingo.party.result(rk.map(p => ({ n: p.name, p: p.total })));
+    return h + `<section class="panel"><span class="label">Room ${roomCode}</span><p class="big">${esc(best.name)} wins</p><table class="sttab rank"><tr><th>#</th><th>Player</th><th>Total</th></tr>${rk.map((p, k) => `<tr><td>${k + 1}</td><td>${esc(p.name)}</td><td>${p.total}</td></tr>`).join('')}</table>${O.host ? `<div class="row-btns"><button class="primary" id="orematch" style="flex:1">Rematch</button><button class="ghost" id="olobby" style="flex:1">Back to room</button></div>` : ''}</section><div class="row-btns"><button class="ghost" id="leave" style="flex:1">Leave room</button></div>`;
+  }
+  const curName = (O.players.find(p => p.pid === O.cur) || {}).name || 'Someone';
+  const stub = O.players.map(p => `<div class="tk-c pl${p.pid === O.cur && O.status === 'round' ? ' on' : ''}"><i><span class="pin" style="${pinStyle(p.i)}"></span>${esc(p.name)}</i><b>${p.total}</b></div>`).join('') + tk('Time', `<span id="tleft">${Histomingo.mmss(ready ? TURN_S * 1000 : Math.max(0, O.tEnd - t))}</span>`);
+  h += Histomingo.ticket(Histomingo.hello('think', O.myTurn ? 'Your turn' : curName + "'s turn", `Monument ${O.round + 1} of ${O.n}`), stub, { timer: 30, mode: 'friends' });
+  h += `<section class="panel play">${ready ? `<div class="silbox ready"><p class="big" style="margin:auto">Get ready</p></div>` : `<div class="silbox ${q.st}">${silSVG(q.c)}</div>${O.status === 'round' && O.myTurn ? answerBoxHTML(q) : revealHTML(q)}`}</section><div class="row-btns"><button class="ghost" id="leave" style="flex:1">Leave room</button></div>`;
+  return h;
+}
+
+let view = 'home';
+try { if (new URLSearchParams(location.search).has('solo')) { view = 'solo'; history.replaceState(null, '', location.pathname); } } catch (e) {}
+const toHub = () => { if (typeof roomCode !== 'undefined' && roomCode) { goHome(); return; } location.href = Histomingo.HOME; };
+function goHome() { view = 'home'; toastMsg = null; drawToast(); query = ''; typing = false; render(); window.scrollTo(0, 0); }
+function render() {
+  if (view === 'home') { openDaily(); return; }
+  if (!TESTDAY && !roomCode && (view === 'home' || view === 'daily' && D && !D.arch)) { const g = dailyGame(); if (!g.over) Histomingo.clock.start('monuments', todayKey()); }
+  if (D && D.ended) { delete D.ended; dailySave(); }
+  if (D && !roomCode) watchResult('hmw:' + D.date + ':' + D.diff, D.over);
+  if (roomCode && room) app.innerHTML = O ? onlineHTML() : lobbyHTML();
+  else if (view === 'friends') app.innerHTML = friendsHTML();
+  else if (view === 'train') app.innerHTML = trainHTML();
+  else if (view === 'solo') { openTrain(); return; }
+  else if (view === 'archive') app.innerHTML = archiveView();
+  else app.innerHTML = dailyHTML();
+  bind();
+}
+function bind() {
+  Histomingo.where(roomCode || view === 'friends' ? 'friends' : view === 'solo' || view === 'train' ? 'solo' : '');
+  if (!$('askbtn')) closeSheet();
+  if (view === 'train') bindGiveUp(() => { if (!T || T.over) return; query = ''; typing = false; trainEnd(); render(); window.scrollTo(0, 0); });
+  else bindGiveUp(() => { if (!D || D.over) return; D.qs.forEach(q => { if (q.st === 'play') q.st = 'wrong'; }); D.over = true; query = ''; typing = false; dailySave(); render(); window.scrollTo(0, 0); });
+  if ($('home')) $('home').onclick = toHub;
+  if ($('playsolo')) $('playsolo').onclick = openSolo;
+  if ($('soloback')) $('soloback').onclick = openSolo;
+  if ($('archback')) $('archback').onclick = toArchive;
+  app.querySelectorAll('[data-arch]').forEach(b => b.onclick = () => playArchive(b.dataset.arch));
+  if (roomCode || view === 'friends') {
+    if ($('leave')) $('leave').onclick = () => leaveRoom();
+    if ($('orematch')) $('orematch').onclick = () => onlineAct('rematch');
+    if ($('olobby')) $('olobby').onclick = () => onlineAct('lobby');
+    if (O && O.status === 'round' && O.myTurn && now() >= O.start) bindAnswer(O.q, onlinePick);
+    return;
+  }
+  if ($('daily')) $('daily').onclick = () => openDaily();
+  if ($('copy')) $('copy').onclick = () => share(view === 'train' && T ? soloShare() : dailyShare(D));
+  const TG = view === 'train' ? T : D;
+  app.querySelectorAll('[data-tile]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.tile;
+    if (TG.over || TG.qs[i].st !== 'play') { toast(byCode[TG.qs[i].c].n + ' · ' + byCode[TG.qs[i].c].loc); return; }
+    TG.sel = i; query = ''; typing = true; if (TG === D) dailySave(); render();
+  });
+  if (view === 'archive') return;
+  if (view === 'train') { if ($('tagain')) $('tagain').onclick = openTrain; if (!T.over) bindAnswer(T.qs[T.sel], trainPick); }
+  else if (view === 'daily' && D && !D.over) bindAnswer(D.qs[D.sel], dailyPick);
+}
+(() => { const ak = Histomingo.askedDay(DAILY_FIRST); if (ak) { openDay(ak); return; } render(); })();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || roomCode) return;
+  if (view === 'daily' && D && !D.arch && D.date !== todayKey()) { D = null; openDaily(); }
+});
+</script>
+</body>
+</html>

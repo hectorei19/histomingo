@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Events · Histomingo</title>
+<meta name="description" content="Fill the 4×4 grid with landmark historical events matching each row and column. Daily world history games from Histomingo.">
+<meta name="theme-color" content="#151E30">
+<link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<link rel="manifest" href="../brand/site.webmanifest?v=1">
+<script src="../brand/firebase-config.js?v=2026120501"></script>
+<script src="../brand/mingo.js?v=2026120501"></script>
+<script src="../brand/account.js?v=2026120501"></script>
+<script src="../brand/party.js?v=2026120501"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../grid/grid.css?v=2026120501">
+<style>
+.brand{cursor:pointer;font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,7.2vw,2.1rem);white-space:nowrap;letter-spacing:.02em;line-height:1;text-transform:uppercase;margin:0}
+.sugg .co{margin-left:auto;font-size:.82rem;color:var(--ink-2)}
+.cell.flag{cursor:pointer}
+.cell.flag .gm-stamp.wf{background:#0b1220;padding:clamp(14px,4.6vw,19px) 3px}
+.gm-stamp.wf .sn{position:relative;color:#fff;line-height:1.05}
+.cell.flag .gm-stamp.wf .pts,.cell.flag .gm-stamp.wf .cc{position:absolute;z-index:1;background:#0F1626;color:#fff;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(.62rem,2.6vw,.8rem);letter-spacing:0;line-height:1.15;white-space:nowrap}
+.cell.flag .gm-stamp.wf .pts{top:0;right:0;padding:1px 4px 2px 5px;border-radius:0 0 0 7px}
+.cell.flag .gm-stamp.wf .cc{left:0;bottom:0;padding:2px 5px 1px 4px;border-radius:0 7px 0 0;color:var(--gold)}
+</style>
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
+<div id="layer"></div>
+
+<script src="../data/history.js?v=2026120501"></script>
+<script src="daily.js?v=2026120501"></script>
+<script>
+const C = EVENTS;
+const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+C.forEach((c, i) => {
+  c.i = i;
+  c.k = N(c.n);
+  c.ak = (c.al || []).map(N);
+  c.wk = c.n.trim().split(/\s+/).slice(1).map(N);
+});
+const byCode = Object.fromEntries(C.map(c => [c.c, c]));
+
+const CATS = [];
+const add = (fam, label, test) => CATS.push({ id: CATS.length, fam, label, test });
+
+add('era', 'Before 500 CE', c => c.y < 500);
+add('era', 'Middle Ages (500–1499)', c => c.y >= 500 && c.y < 1500);
+add('era', 'Early Modern (1500–1799)', c => c.y >= 1500 && c.y < 1800);
+add('era', '19th Century (1800–1899)', c => c.y >= 1800 && c.y < 1900);
+add('era', '1900–1949', c => c.y >= 1900 && c.y < 1950);
+add('era', '1950–Present', c => c.y >= 1950);
+
+add('time', 'Occurred BCE', c => c.y < 0);
+add('time', 'Before 1500 CE', c => c.y < 1500);
+add('time', '1800 or later', c => c.y >= 1800);
+add('time', '20th Century (1901–2000)', c => c.y >= 1901 && c.y <= 2000);
+
+add('region', 'In Europe', c => c.r === 'EU');
+add('region', 'In Asia', c => c.r === 'AS');
+add('region', 'In Middle East & Africa', c => c.r === 'ME' || c.r === 'AF');
+add('region', 'In the Americas', c => c.r === 'AM');
+add('region', 'Global / Multi-region', c => c.r === 'GL');
+
+add('type', 'War or battle', c => c.type.includes('war'));
+add('type', 'Politics & law', c => c.type.includes('politics'));
+add('type', 'Science & discovery', c => c.type.includes('science'));
+add('type', 'Culture & monument', c => c.type.includes('culture'));
+add('type', 'Exploration', c => c.type.includes('exploration'));
+add('type', 'Crisis or disaster', c => c.type.includes('crisis'));
+
+add('trait', 'Revolution or uprising', c => c.tags.includes('revolution'));
+add('trait', 'Treaty or charter', c => c.tags.includes('treaty'));
+add('trait', 'Invention or breakthrough', c => c.tags.includes('invention'));
+add('trait', 'Empire milestone', c => c.tags.includes('empire'));
+add('trait', 'Monument or landmark', c => c.tags.includes('monument'));
+
+add('name', 'Name of 1–2 words', c => c.n.trim().split(/\s+/).length <= 2);
+add('name', 'Name of 3+ words', c => c.n.trim().split(/\s+/).length >= 3);
+add('alpha', 'Starts with A–L', c => /^[a-l]/.test(c.k));
+add('alpha', 'Starts with M–Z', c => /^[m-z]/.test(c.k));
+add('geo', 'Old World (Europe, Asia, Africa)', c => c.r === 'EU' || c.r === 'AS' || c.r === 'ME' || c.r === 'AF');
+add('geo', 'Europe or Americas', c => c.r === 'EU' || c.r === 'AM');
+add('span', 'Before 1800 CE', c => c.y < 1800);
+add('span', '1500–1949 CE', c => c.y >= 1500 && c.y <= 1949);
+
+CATS.forEach(k => { k.set = C.map(c => !!k.test(c)); k.count = k.set.filter(Boolean).length; });
+const setMode = () => 'set';
+
+function describe(k) {
+  const D = {
+    'Before 500 CE': 'Occurred prior to the year 500 CE (Ancient World or Classical Antiquity).',
+    'Middle Ages (500–1499)': 'Occurred between 500 and 1499 CE.',
+    'Early Modern (1500–1799)': 'Occurred between 1500 and 1799.',
+    '19th Century (1800–1899)': 'Occurred in the 1800s.',
+    '1900–1949': 'Occurred between 1900 and 1949.',
+    '1950–Present': 'Occurred in 1950 or later.',
+    'Occurred BCE': 'Occurred before the year 1 CE.',
+    'Before 1500 CE': 'Occurred prior to the year 1500.',
+    '1800 or later': 'Occurred in 1800 or later.',
+    '20th Century (1901–2000)': 'Occurred between 1901 and 2000.',
+    'Before 1800 CE': 'Occurred before the year 1800 CE.',
+    '1500–1949 CE': 'Occurred between 1500 and 1949 CE.',
+    'In Europe': 'Primarily took place in Europe.',
+    'In Asia': 'Primarily took place in Asia.',
+    'In Middle East & Africa': 'Primarily took place in the Middle East or Africa.',
+    'In the Americas': 'Primarily took place in North, Central, or South America.',
+    'Global / Multi-region': 'Cross-regional, oceanic, or global milestone.',
+    'Old World (Europe, Asia, Africa)': 'Took place in Europe, Asia, the Middle East, or Africa.',
+    'Europe or Americas': 'Primarily took place in Europe or the Americas.',
+    'War or battle': 'Armed conflict, siege, or decisive military battle.',
+    'Politics & law': 'Treaties, revolutions, independence, governance, or constitutional milestones.',
+    'Science & discovery': 'Scientific breakthroughs, inventions, medicine, or spaceflight.',
+    'Culture & monument': 'Architectural wonders, literature, art, religion, or cultural landmarks.',
+    'Exploration': 'Voyages, expeditions, canals, or geographic/space exploration.',
+    'Crisis or disaster': 'Plagues, collapses, shipwrecks, crashes, or major disasters.',
+    'Revolution or uprising': 'Major political, social, or religious revolution.',
+    'Treaty or charter': 'Formal treaty, declaration, charter, or international accord.',
+    'Invention or breakthrough': 'Pivotal technological invention or medical breakthrough.',
+    'Empire milestone': 'Rise, peak, or fall of an empire.',
+    'Monument or landmark': 'Construction of an enduring monument or engineering landmark.',
+    'Name of 1–2 words': 'Event title in this game has one or two words.',
+    'Name of 3+ words': 'Event title in this game has three or more words.',
+    'Starts with A–L': 'Title starts with letters A through L.',
+    'Starts with M–Z': 'Title starts with letters M through Z.'
+  };
+  return D[k.label] || k.label + '.';
+}
+const SHORT = {
+  'Middle Ages (500–1499)': '500–1499',
+  'Early Modern (1500–1799)': '1500–1799',
+  '19th Century (1800–1899)': '1800–1899',
+  '20th Century (1901–2000)': '20th Century',
+  'In Middle East & Africa': 'MENA & Africa',
+  'Global / Multi-region': 'Global / Multi',
+  'Old World (Europe, Asia, Africa)': 'Old World',
+  'Europe or Americas': 'Europe / Americas',
+  'Science & discovery': 'Science & Tech',
+  'Culture & monument': 'Culture & Art',
+  'Revolution or uprising': 'Revolution',
+  'Invention or breakthrough': 'Invention',
+  'Monument or landmark': 'Monument',
+  'Name of 1–2 words': '1–2 word title',
+  'Name of 3+ words': '3+ word title'
+};
+CATS.forEach(k => { k.desc = EUT(describe(k)); k.short = EUT(SHORT[k.label] || k.label); });
+const POOL = CATS.filter(k => k.count >= 4);
+
+function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+const inter = (a, b) => { const A = a.set, B = b.set, o = []; for (let i = 0; i < C.length; i++) if (A[i] && B[i]) o.push(i); return o; };
+function canBlock(ans, c) {
+  const A = ans[c], own = new Map();
+  const tryC = (x, seen) => {
+    for (let d = 0; d < ans.length; d++) {
+      if (d === c || seen.has(d) || !ans[d].includes(x)) continue;
+      seen.add(d); if (!own.has(d) || tryC(own.get(d), seen)) { own.set(d, x); return true; }
+    } return false;
+  };
+  for (const x of A) if (!tryC(x, new Set())) return false; return true;
+}
+const isSafe = ans => ans.every((_, c) => !canBlock(ans, c));
+const GIVEAWAY = 0.92;
+function evalGrid(rows, cols) {
+  const answers = []; let bad = 0;
+  for (const rk of rows) for (const ck of cols) {
+    const a = inter(rk, ck); answers.push(a);
+    if (a.length < 2) bad += 10; if (a.length > C.length * 0.5) bad += 10;
+    if (a.length >= GIVEAWAY * Math.min(rk.count, ck.count)) bad += 10;
+  }
+  if (bad) return { answers, score: bad + 100 };
+  let u = 0; for (let c = 0; c < answers.length; c++) if (canBlock(answers, c)) u++;
+  return { answers, score: u };
+}
+function famOK(list) { const f = {}; for (const k of list) { f[k.fam] = (f[k.fam] || 0) + 1; if (f[k.fam] > 1) return false; } return true; }
+let AVOID = null, FAMS = null;
+function famsFor() { if (!FAMS) { const pool = POOL; const f = {}; pool.forEach(k => (f[k.fam] = f[k.fam] || []).push(k)); FAMS = { pool, fams: Object.values(f), rare: [] }; } return FAMS; }
+const catWeight = k => AVOID && AVOID.has(k.label) ? 0 : 1;
+function pickCat(r) { const P = famsFor().pool; let t = 0; for (const k of P) t += catWeight(k); let x = r() * t; for (const k of P) { x -= catWeight(k); if (x < 0) return k; } return P[P.length - 1]; }
+function searchGrid(n, r, restarts) {
+  for (let rs = 0; rs < restarts; rs++) {
+    const cand = [], seen = new Set(); for (let i = 0; i < 400 && cand.length < 4 * n; i++) { const k = pickCat(r); if (!seen.has(k)) { seen.add(k); cand.push(k); } }
+    let rows = [], cols = [];
+    for (const k of cand) { if (rows.length < n && famOK([...rows, k])) rows.push(k); else if (cols.length < n && !rows.includes(k) && famOK([...cols, k])) cols.push(k); if (rows.length === n && cols.length === n) break; }
+    for (let g = 0; g < 1000 && (rows.length < n || cols.length < n); g++) { const k = pickCat(r); if (rows.includes(k) || cols.includes(k)) continue; if (rows.length < n && famOK([...rows, k])) rows.push(k); else if (famOK([...cols, k])) cols.push(k); }
+    if (rows.length < n || cols.length < n) continue;
+    let cur = evalGrid(rows, cols);
+    for (let it = 0; it < 1500 && cur.score > 0; it++) {
+      const axis = r() < .5 ? 'r' : 'c', arr = axis === 'r' ? rows : cols, i = Math.floor(r() * n);
+      const k = pickCat(r); if (rows.includes(k) || cols.includes(k)) continue;
+      const na = arr.slice(); na[i] = k; if (!famOK(na)) continue;
+      const nr = axis === 'r' ? na : rows, nc = axis === 'c' ? na : cols, nx = evalGrid(nr, nc);
+      if (nx.score <= cur.score || r() < 0.03) { rows = nr; cols = nc; cur = nx; }
+    }
+    if (cur.score === 0) return { rows: rows.map(k => k.id), cols: cols.map(k => k.id), answers: cur.answers };
+  }
+  return null;
+}
+function generate(n, seed) { return searchGrid(n, rngFrom(seed), 120); }
+
+const stampCell = (c, cell, cls) => {
+  const pts = (cell.p || 0) + (cell.sb || 0);
+  return Histomingo.stampHTML(c.n, '', (cls || '') + ' wf').replace(/<\/span>$/, '<span class="pts">+' + pts + '</span><span class="cc">' + fmtYear(c.y) + '</span></span>');
+};
+function matches(q) {
+  const k = N(q); if (k.length < 2) return [];
+  const starts = [], words = [];
+  for (const c of C) {
+    if (c.ak.some(a => a.startsWith(k)) || c.k.startsWith(k)) starts.push(c);
+    else if (c.wk.some(w => w.startsWith(k))) words.push(c);
+  }
+  return [...starts, ...words].slice(0, 8);
+}
+
+const GRID = {
+  id: 'events', name: 'Events', key: 'he-', userKeys: ['he-user', 'hf-user'], dailyFirst: '2026-12-05', appVersion: '2026120501',
+  seed: 'histo-events-', fb: '/events', lb: 'lb/events', profiles: 'hprofiles/events/', room: 'events',
+  one: 'historical event', many: 'historical events', items: C, code: c => c.c, onlineStamp: false,
+  answer: c => `<span>${esc(c.n)}</span>`,
+  tag: c => `<span class="co">${esc(fmtYear(c.y))}</span>`,
+  credits: () => `<div class="infoscrim" id="credscrim"></div><div class="infobox helpbox credits" role="dialog" aria-modal="true" aria-labelledby="credt"><div class="dlg-head"><h2 id="credt">Credits</h2><button class="dlg-x" id="credok">Close</button></div><p>Events is part of Histomingo, daily world history games.</p></div>`,
+  help() {
+    const ks = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 17, 20, 25, 32, 45], ev = plainValues(ks.map(k => Array(k).fill(0)), true);
+    return `<div class="infoscrim" id="helpscrim"></div><div class="infobox helpbox" role="dialog" aria-modal="true" aria-labelledby="helpt">
+      <div class="dlg-head"><h2 id="helpt">How to play</h2><button class="dlg-x" id="helpok">Close</button></div>
+      <h3>The idea</h3><ul>
+      <li>Every row and column has a category (time period, region, event type, or title).</li>
+      <li>Fill each of the 16 squares with a landmark event that matches <b>both</b> its row and column.</li>
+      <li>Each event can only be used once per grid. Tap any category's <span class="ib">i</span> for its rule.</li></ul>
+      <h3>Years</h3><ul>
+      <li>The 16 squares share 100 yrs; rarer intersections earn more (e.g. ${ev[0]} yrs for 2 matches vs ${ev[15]} yrs for 45).</li>
+      <li><b>Perfect grid</b> (all 16, no life lost): +20 yrs.</li></ul></div>`;
+  }
+};
+</script>
+<script src="../grid/engine.js?v=2026120501"></script>
+</body>
+</html>

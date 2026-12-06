@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Figures · Histomingo</title>
+<meta name="description" content="Fill the 4×4 grid with historical figures matching each row and column. Daily world history games from Histomingo.">
+<meta name="theme-color" content="#151E30">
+<link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<link rel="manifest" href="../brand/site.webmanifest?v=1">
+<script src="../brand/firebase-config.js?v=2026120501"></script>
+<script src="../brand/mingo.js?v=2026120501"></script>
+<script src="../brand/account.js?v=2026120501"></script>
+<script src="../brand/party.js?v=2026120501"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../grid/grid.css?v=2026120501">
+<style>
+.brand{cursor:pointer;font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,7.2vw,2.1rem);white-space:nowrap;letter-spacing:.02em;line-height:1;text-transform:uppercase;margin:0}
+.sugg .co{margin-left:auto;font-size:.82rem;color:var(--ink-2)}
+.cell.flag{cursor:pointer}
+.cell.flag .gm-stamp.wf{background:#0b1220;padding:clamp(14px,4.6vw,19px) 3px}
+.gm-stamp.wf .sn{position:relative;color:#fff;line-height:1.05}
+.cell.flag .gm-stamp.wf .pts,.cell.flag .gm-stamp.wf .cc{position:absolute;z-index:1;background:#0F1626;color:#fff;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(.62rem,2.6vw,.8rem);letter-spacing:0;line-height:1.15;white-space:nowrap}
+.cell.flag .gm-stamp.wf .pts{top:0;right:0;padding:1px 4px 2px 5px;border-radius:0 0 0 7px}
+.cell.flag .gm-stamp.wf .cc{left:0;bottom:0;padding:2px 5px 1px 4px;border-radius:0 7px 0 0;color:var(--gold)}
+</style>
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
+<div id="layer"></div>
+
+<script src="../data/history.js?v=2026120501"></script>
+<script src="daily.js?v=2026120501"></script>
+<script>
+const C = FIGURES;
+const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+C.forEach((c, i) => {
+  c.i = i;
+  c.k = N(c.n);
+  c.ak = (c.al || []).map(N);
+  c.wk = c.n.trim().split(/\s+/).slice(1).map(N);
+  c.life = (c.died != null && c.born != null) ? (c.died - c.born) : null;
+});
+const byCode = Object.fromEntries(C.map(c => [c.c, c]));
+
+/* ---- categories ---- */
+const CATS = [];
+const add = (fam, label, test) => CATS.push({ id: CATS.length, fam, label, test });
+
+add('era', 'Ancient or Classical (pre-500 CE)', c => c.era === 'ANC' || c.era === 'CLA');
+add('era', 'Middle Ages (500–1499)', c => c.era === 'MED');
+add('era', 'Early Modern (1500–1799)', c => c.era === 'EAR');
+add('era', 'Modern Era (1800–1945)', c => c.era === 'MOD');
+add('era', 'Contemporary (1945+)', c => c.era === 'CON');
+add('time', 'Born BCE', c => c.born < 0);
+add('time', 'Died before 1800', c => c.died < 1800);
+add('time', 'Lived into the 1900s', c => c.died >= 1900);
+
+add('region', 'From Europe', c => c.r === 'EU');
+add('region', 'From Asia', c => c.r === 'AS');
+add('region', 'From Middle East & N. Africa', c => c.r === 'ME');
+add('region', 'From the Americas', c => c.r === 'AM');
+add('region', 'From Africa (Sub-Saharan) or MENA', c => c.r === 'AF' || c.r === 'ME');
+
+add('role', 'Ruler or head of state', c => c.role.includes('ruler'));
+add('role', 'Military leader', c => c.role.includes('military'));
+add('role', 'Scientist or inventor', c => c.role.includes('science'));
+add('role', 'Artist, writer, or musician', c => c.role.includes('arts'));
+add('role', 'Philosopher or reformer', c => c.role.includes('thought'));
+add('role', 'Explorer or navigator', c => c.role.includes('explorer'));
+
+add('trait', 'Woman in history', c => c.g === 'F');
+add('trait', 'Monarch or emperor', c => c.tags.includes('monarch'));
+add('trait', 'Nobel Prize laureate', c => c.tags.includes('nobel'));
+add('trait', 'Assassinated or executed', c => c.tags.includes('assassinated') || c.tags.includes('executed'));
+add('trait', 'Lived 75+ years', c => c.life != null && c.life >= 75);
+add('trait', 'Died under age 50', c => c.life != null && c.life < 50);
+add('trait', 'Empire builder or ruler', c => c.tags.includes('empire'));
+
+add('name', 'Single-word name', c => !/\s/.test(c.n.trim()));
+add('name', 'Name of 2+ words', c => /\s/.test(c.n.trim()));
+add('name', 'Name has 12+ letters', c => c.k.length >= 12);
+add('name', 'Name starts with A–G', c => /^[a-g]/.test(c.k));
+add('name', 'Name starts with H–Z', c => /^[h-z]/.test(c.k));
+
+CATS.forEach(k => { k.set = C.map(c => !!k.test(c)); k.count = k.set.filter(Boolean).length; });
+const setMode = () => 'set';
+
+function describe(k) {
+  const D = {
+    'Ancient or Classical (pre-500 CE)': 'Primary historical impact before 500 CE (Ancient World or Classical Antiquity).',
+    'Middle Ages (500–1499)': 'Primary historical impact between 500 and 1499 CE.',
+    'Early Modern (1500–1799)': 'Primary historical impact between 1500 and 1799.',
+    'Modern Era (1800–1945)': 'Primary historical impact between 1800 and 1945.',
+    'Contemporary (1945+)': 'Primary historical impact from 1945 onward.',
+    'Born BCE': 'Born before the year 1 CE.',
+    'Died before 1800': 'Died prior to the year 1800.',
+    'Lived into the 1900s': 'Died in 1900 or later.',
+    'From Europe': 'Originated in or primarily active in Europe.',
+    'From Asia': 'Originated in or primarily active in Asia.',
+    'From Middle East & N. Africa': 'Originated in or primarily active in the Middle East or North Africa.',
+    'From the Americas': 'Originated in or primarily active in North, Central, or South America.',
+    'From Africa (Sub-Saharan) or MENA': 'Originated in or primarily active on the African continent or Middle East.',
+    'Ruler or head of state': 'Monarch, emperor, pharaoh, president, prime minister, or sovereign ruler.',
+    'Military leader': 'Commanded armies or major military campaigns.',
+    'Scientist or inventor': 'Mathematician, physicist, chemist, biologist, physician, or inventor.',
+    'Artist, writer, or musician': 'Painter, sculptor, poet, novelist, composer, or playwright.',
+    'Philosopher or reformer': 'Philosopher, theologian, political theorist, or social reformer.',
+    'Explorer or navigator': 'Navigator, traveler, or expedition pioneer.',
+    'Woman in history': 'Female historical figure.',
+    'Monarch or emperor': 'Hereditary or sovereign monarch, emperor, king, queen, sultan, or pharaoh.',
+    'Nobel Prize laureate': 'Awarded a Nobel Prize in any category.',
+    'Assassinated or executed': 'Killed by assassination or state execution.',
+    'Lived 75+ years': 'Lifespan of at least 75 years (death year minus birth year).',
+    'Died under age 50': 'Lifespan shorter than 50 years.',
+    'Empire builder or ruler': 'Founded, expanded, or ruled a major historical empire.',
+    'Single-word name': 'Shown in the game as a single word (e.g. Socrates, Napoleon? — e.g. Cleopatra, Voltaire).',
+    'Name of 2+ words': 'Shown in the game as two or more words.',
+    'Name has 12+ letters': 'At least 12 letters in the English name shown (ignoring spaces and punctuation).',
+    'Name starts with A–G': 'First letter of the displayed name is A through G.',
+    'Name starts with H–Z': 'First letter of the displayed name is H through Z.'
+  };
+  return D[k.label] || k.label + '.';
+}
+const SHORT = {
+  'Ancient or Classical (pre-500 CE)': 'Pre-500 CE',
+  'Middle Ages (500–1499)': 'Medieval (500–1499)',
+  'Early Modern (1500–1799)': 'Early Mod. (1500–1799)',
+  'Modern Era (1800–1945)': 'Modern (1800–1945)',
+  'Contemporary (1945+)': 'Contemp. (1945+)',
+  'From Middle East & N. Africa': 'Middle East & N. Africa',
+  'From Africa (Sub-Saharan) or MENA': 'Africa & Middle East',
+  'Scientist or inventor': 'Scientist / Inventor',
+  'Artist, writer, or musician': 'Arts & Literature',
+  'Philosopher or reformer': 'Thinker / Reformer',
+  'Explorer or navigator': 'Explorer / Pioneer',
+  'Assassinated or executed': 'Assassinated / Executed',
+  'Empire builder or ruler': 'Empire Ruler',
+  'Name has 12+ letters': '12+ letters',
+  'Name starts with A–G': 'Starts A–G',
+  'Name starts with H–Z': 'Starts H–Z'
+};
+CATS.forEach(k => { k.desc = EUT(describe(k)); k.short = EUT(SHORT[k.label] || k.label); });
+const POOL = CATS.filter(k => k.count >= 4);
+
+function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+const inter = (a, b) => { const A = a.set, B = b.set, o = []; for (let i = 0; i < C.length; i++) if (A[i] && B[i]) o.push(i); return o; };
+function canBlock(ans, c) {
+  const A = ans[c], own = new Map();
+  const tryC = (x, seen) => {
+    for (let d = 0; d < ans.length; d++) {
+      if (d === c || seen.has(d) || !ans[d].includes(x)) continue;
+      seen.add(d); if (!own.has(d) || tryC(own.get(d), seen)) { own.set(d, x); return true; }
+    } return false;
+  };
+  for (const x of A) if (!tryC(x, new Set())) return false; return true;
+}
+const isSafe = ans => ans.every((_, c) => !canBlock(ans, c));
+const GIVEAWAY = 0.92;
+function evalGrid(rows, cols) {
+  const answers = []; let bad = 0;
+  for (const rk of rows) for (const ck of cols) {
+    const a = inter(rk, ck); answers.push(a);
+    if (a.length < 2) bad += 10; if (a.length > C.length * 0.5) bad += 10;
+    if (a.length >= GIVEAWAY * Math.min(rk.count, ck.count)) bad += 10;
+  }
+  if (bad) return { answers, score: bad + 100 };
+  let u = 0; for (let c = 0; c < answers.length; c++) if (canBlock(answers, c)) u++;
+  return { answers, score: u };
+}
+function famOK(list) { const f = {}; for (const k of list) { f[k.fam] = (f[k.fam] || 0) + 1; if (f[k.fam] > 1) return false; } return true; }
+const RARE = new Set(['trait', 'role']);
+let AVOID = null, FAMS = null;
+function famsFor() { if (!FAMS) { const pool = POOL; const f = {}; pool.forEach(k => (f[k.fam] = f[k.fam] || []).push(k)); FAMS = { pool, fams: Object.values(f), rare: pool.filter(k => RARE.has(k.fam)) }; } return FAMS; }
+const catWeight = k => AVOID && AVOID.has(k.label) ? 0 : 1;
+function pickCat(r) { const P = famsFor().pool; let t = 0; for (const k of P) t += catWeight(k); let x = r() * t; for (const k of P) { x -= catWeight(k); if (x < 0) return k; } return P[P.length - 1]; }
+function searchGrid(n, r, restarts) {
+  for (let rs = 0; rs < restarts; rs++) {
+    const cand = [], seen = new Set(); for (let i = 0; i < 400 && cand.length < 4 * n; i++) { const k = pickCat(r); if (!seen.has(k)) { seen.add(k); cand.push(k); } }
+    let rows = [], cols = [];
+    for (const k of cand) { if (rows.length < n && famOK([...rows, k])) rows.push(k); else if (cols.length < n && !rows.includes(k) && famOK([...cols, k])) cols.push(k); if (rows.length === n && cols.length === n) break; }
+    for (let g = 0; g < 1000 && (rows.length < n || cols.length < n); g++) { const k = pickCat(r); if (rows.includes(k) || cols.includes(k)) continue; if (rows.length < n && famOK([...rows, k])) rows.push(k); else if (famOK([...cols, k])) cols.push(k); }
+    if (rows.length < n || cols.length < n) continue;
+    let cur = evalGrid(rows, cols);
+    for (let it = 0; it < 1500 && cur.score > 0; it++) {
+      const axis = r() < .5 ? 'r' : 'c', arr = axis === 'r' ? rows : cols, i = Math.floor(r() * n);
+      const k = pickCat(r); if (rows.includes(k) || cols.includes(k)) continue;
+      const na = arr.slice(); na[i] = k; if (!famOK(na)) continue;
+      const nr = axis === 'r' ? na : rows, nc = axis === 'c' ? na : cols, nx = evalGrid(nr, nc);
+      if (nx.score <= cur.score || r() < 0.03) { rows = nr; cols = nc; cur = nx; }
+    }
+    if (cur.score === 0) return { rows: rows.map(k => k.id), cols: cols.map(k => k.id), answers: cur.answers };
+  }
+  return null;
+}
+function generate(n, seed) { return searchGrid(n, rngFrom(seed), 120); }
+
+const stampCell = (c, cell, cls) => {
+  const pts = (cell.p || 0) + (cell.sb || 0);
+  return Histomingo.stampHTML(c.n, '', (cls || '') + ' wf').replace(/<\/span>$/, '<span class="pts">+' + pts + '</span><span class="cc">' + c.era + '</span></span>');
+};
+function matches(q) {
+  const k = N(q); if (k.length < 2) return [];
+  const starts = [], words = [];
+  for (const c of C) {
+    if (c.ak.some(a => a.startsWith(k)) || c.k.startsWith(k)) starts.push(c);
+    else if (c.wk.some(w => w.startsWith(k))) words.push(c);
+  }
+  return [...starts, ...words].slice(0, 8);
+}
+
+const GRID = {
+  id: 'figures', name: 'Figures', key: 'hf-', userKeys: ['hf-user', 'he-user'], dailyFirst: '2026-12-05', appVersion: '2026120501',
+  seed: 'histo-figures-', fb: '/figures', lb: 'lb/figures', profiles: 'hprofiles/figures/', room: 'figures',
+  one: 'historical figure', many: 'historical figures', items: C, code: c => c.c, onlineStamp: false,
+  answer: c => `<span>${esc(c.n)}</span>`,
+  tag: c => `<span class="co">${esc(c.era)} · ${esc(fmtYear(c.born))}–${esc(fmtYear(c.died))}</span>`,
+  credits: () => `<div class="infoscrim" id="credscrim"></div><div class="infobox helpbox credits" role="dialog" aria-modal="true" aria-labelledby="credt"><div class="dlg-head"><h2 id="credt">Credits</h2><button class="dlg-x" id="credok">Close</button></div><p>Figures is part of Histomingo, daily world history games.</p></div>`,
+  help() {
+    const ks = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 17, 20, 25, 32, 45], ev = plainValues(ks.map(k => Array(k).fill(0)), true);
+    return `<div class="infoscrim" id="helpscrim"></div><div class="infobox helpbox" role="dialog" aria-modal="true" aria-labelledby="helpt">
+      <div class="dlg-head"><h2 id="helpt">How to play</h2><button class="dlg-x" id="helpok">Close</button></div>
+      <h3>The idea</h3><ul>
+      <li>Every row and column has a historical category (era, region, role, trait, or name).</li>
+      <li>Fill each of the 16 squares with a historical figure that matches <b>both</b> its row and column.</li>
+      <li>Each figure can only be used once per grid. Tap any category's <span class="ib">i</span> for its exact definition.</li></ul>
+      <h3>Years</h3><ul>
+      <li>The 16 squares share 100 yrs; rarer intersections earn more (e.g. ${ev[0]} yrs for 2 matches vs ${ev[15]} yrs for 45).</li>
+      <li><b>Perfect grid</b> (all 16, no life lost): +20 yrs.</li></ul></div>`;
+  }
+};
+</script>
+<script src="../grid/engine.js?v=2026120501"></script>
+</body>
+</html>

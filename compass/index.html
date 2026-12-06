@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-game="compass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Time Compass · Histomingo</title>
+<meta name="description" content="A mystery historical event sits at the center of a chronological compass; clue events appear around it showing years earlier or later. Daily world history games from Histomingo.">
+<meta name="theme-color" content="#151E30">
+<link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<link rel="manifest" href="../brand/site.webmanifest?v=1">
+<script src="../brand/mingo.js?v=2026120501"></script>
+<script src="../brand/account.js?v=2026120501"></script>
+<script src="../brand/party.js?v=2026120501"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<style>
+.play{display:flex;flex-direction:column;gap:12px;width:100%}
+.cmpcard{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--sheet);border:2px solid var(--gold);border-radius:16px;padding:10px 6px 12px}
+.cmp{position:relative;width:min(100%,350px);aspect-ratio:1;container-type:inline-size}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:600px){.cmp{width:min(100%,280px)}}
+.cmp .lab{position:absolute;transform:translate(-50%,-50%);box-sizing:border-box;background:var(--guil);border:1.5px solid var(--gold);border-radius:8px;padding:2px 6px;text-align:center;line-height:1.1;white-space:nowrap;font-size:max(10.5px,3.3cqw);max-width:34cqw;overflow:hidden;text-overflow:ellipsis}
+.cmp .lab b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.cmp .lab span{font-family:var(--mono);font-weight:700;color:var(--gold);font-size:.86em}
+.cmp .lab.bad{border-color:var(--bad)}.cmp .lab.bad span{color:var(--bad)}
+.cmp .lab.new{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 40%,transparent)}
+.cmp .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22cqw;height:22cqw;border-radius:50%;background:var(--bg);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:var(--display);font-weight:900;font-size:10cqw;color:var(--gold)}
+.cmp .ctr.ok{width:32cqw;height:32cqw;border-color:var(--good);font-size:max(10px,3.4cqw);color:var(--ink);gap:2px;text-align:center;line-height:1.08;padding:0 5px}
+.cmp .ctr.miss{border-color:var(--bad)}
+.cmp .ctr small{font-family:var(--mono);font-size:.8em;color:var(--gold)}
+.cline{margin:0;text-align:center;font-size:.95rem;color:var(--ink-2);padding:0 8px}
+.cline b{color:var(--ink)}.cline.bad b.w{color:var(--bad)}
+.locked{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink-2);font-size:.92rem}
+.locked .linkbtn{margin-left:auto}
+.ans{display:flex;flex-direction:column;gap:6px}
+.ans input{width:100%;border:1.5px solid var(--ink);border-radius:5px;padding:12px;font-size:1.1rem;background:var(--paper)}
+.ans .sugg{max-height:none}
+.reveal{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:2px solid var(--good);border-radius:16px;padding:12px 8px 16px;background:var(--sheet)}
+.reveal.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.reveal .ln{font-family:var(--display);font-weight:700;font-size:1.75rem;line-height:1.1;overflow-wrap:anywhere}
+.reveal .lst{font-family:var(--type,var(--mono));letter-spacing:.15em;font-weight:700;color:var(--good);border:2px solid currentColor;padding:2px 10px;border-radius:4px;transform:rotate(-3deg)}
+.reveal.wrong .lst{color:var(--bad)}
+.reveal .ls{color:var(--ink-2);font-size:.92rem}
+.reveal .primary{width:100%;margin-top:6px}
+.dsq{grid-template-columns:repeat(5,1fr);width:100px}
+.dsq i.mid{background:var(--p2)}
+.dsq i.bad{background:var(--bad)}
+.arch .dsq{width:64px}
+.desk{display:flex;flex-wrap:wrap;gap:6px;width:100%}.desk>button{flex:0 0 calc((100% - 24px) / 5)!important}
+.desk button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;background:var(--sheet);border:2px dashed var(--line);border-radius:10px;color:var(--ink-2);font:inherit;font-size:.72rem;letter-spacing:.04em;cursor:default}
+.desk button b{font-family:var(--mono);font-size:.95rem;color:var(--ink)}
+.desk button .ebadge{font-family:var(--mono);font-size:.66rem;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--sea-soft);color:var(--sea)}
+.desk button.right,.desk button.wrong{padding:6px 2px;cursor:pointer}
+.desk button.sel{border:2px solid var(--flamingo);background:var(--flamingo);color:var(--on-flamingo);font-weight:700;letter-spacing:.06em}
+.desk button.sel b{font-size:1.1rem;color:var(--on-flamingo)}
+.desk button.right{border-style:solid;border-color:var(--good);background:var(--p4-soft)}
+.desk button.wrong{border-style:solid;border-color:var(--bad);background:var(--p0-soft)}
+.flist{display:flex;flex-direction:column;gap:8px}
+.frow{display:flex;align-items:center;gap:12px;background:var(--sheet);border:2px solid var(--good);border-radius:14px;padding:10px 12px}
+.frow.wrong{border-color:var(--bad)}
+.frow .ebadge{font-family:var(--mono);font-size:.72rem;font-weight:700;padding:4px 7px;border-radius:6px;background:var(--sea-soft);color:var(--sea);flex:none}
+.frow .rn{display:flex;flex-direction:column;min-width:0}
+.frow .rn b{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.1}
+.frow .rn small{color:var(--ink-2);font-size:.85rem}
+.frow .rpts{margin-left:auto;font-family:var(--mono);color:var(--gold);white-space:nowrap}
+</style>
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
+<div id="layer"></div>
+
+<script src="../data/history.js?v=2026120501"></script>
+<script src="../shared/games.js?v=2026120501"></script>
+<script src="../shared/minigames.js?v=2026120501"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="../brand/firebase-config.js?v=2026120501"></script>
+<script src="../shared/race.js?v=2026120501"></script>
+<script>
+const CLUES = 5, PER = 5, FIRST = '2026-12-05';
+const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+EVENTS.forEach(e => {
+  e.k = N(e.n);
+  e.ak = (e.al || []).map(N);
+  e.wk = e.n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i, a) => a.slice(i).join('')).slice(1);
+});
+const evByCode = Object.fromEntries(EVENTS.map(e => [e.c, e]));
+
+function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// Deterministic 5-clue progression for each event (far -> close in chronological years)
+const CK = {};
+function cluesFor(t, pre = [], skip = [], v = 0) {
+  const used = new Set([t.c, ...pre, ...skip]);
+  const r = rngFrom(seedOf('htc-cl-' + t.c + '-' + v));
+  const cand = EVENTS.filter(e => !used.has(e.c)).map(e => ({
+    e, diff: e.y - t.y, abs: Math.abs(e.y - t.y), tie: r()
+  }));
+  // 5 distance brackets from far -> near
+  const bands = [[500, 99999], [180, 499], [60, 179], [20, 59], [1, 19]];
+  const out = [...pre.map(c => ({ c, d: evByCode[c].y - t.y }))];
+  const want = Math.max(0, 5 - out.length);
+  for (let i = out.length; i < 5; i++) {
+    const [lo, hi] = bands[i];
+    let pool = cand.filter(x => !used.has(x.e.c) && x.abs >= lo && x.abs <= hi);
+    if (!pool.length) {
+      pool = cand.filter(x => !used.has(x.e.c)).sort((a, b) => (i < 2 ? b.abs - a.abs : a.abs - b.abs));
+      pool = pool.slice(0, 6);
+    } else {
+      pool.sort((a, b) => a.tie - b.tie);
+    }
+    if (!pool.length) break;
+    // Prefer alternating past/future sides relative to previous clue when possible
+    const prevD = out.length ? out[out.length - 1].d : 0;
+    const alt = pool.find(x => prevD === 0 || (x.diff < 0) !== (prevD < 0)) || pool[0];
+    used.add(alt.e.c);
+    out.push({ c: alt.e.c, d: alt.diff });
+  }
+  return out.slice(0, 5);
+}
+const cluesOf = (c, v = 0) => CK[c + '|' + v] || (CK[c + '|' + v] = cluesFor(evByCode[c], [], [], v));
+const shown = q => q.cl || cluesOf(q.c, q.v || 0).slice(0, q.k);
+function nextOf(q) {
+  const t = evByCode[q.c], have = shown(q), pre = have.map(x => x.c);
+  const full = cluesFor(t, pre, q.tries, q.v || 0);
+  if (full[have.length]) return full[have.length];
+  const used = new Set([t.c, ...pre, ...q.tries]);
+  const rem = EVENTS.filter(e => !used.has(e.c)).map(e => ({ c: e.c, d: e.y - t.y })).sort((a, b) => Math.abs(a.d) - Math.abs(b.d));
+  return rem[0] || null;
+}
+
+const left = q => CLUES + 1 - q.k - q.tries.length;
+const worth = q => { const l = left(q); return l > 0 ? Histomingo.CL3[CLUES - l] || 0 : 0; };
+const lv = q => CLUES - Histomingo.CL3.indexOf(q.p);
+const isNew = () => true;
+const ptsOf = q => q.st === 'right' ? (q.p || 0) : 0;
+const show = x => x;
+const newQ = (c, v = 0) => ({ c, k: 1, tries: [], st: 'play', p: 0, x3: 1, v });
+const newGame = (codes, o) => Object.assign({ qs: codes.map(c => newQ(c)), sel: 0, over: false, left: null }, o || {});
+const yrsTxt = d => { const a = Math.abs(d); return EU(a) + ' yr' + (a === 1 ? '' : 's') + (d < 0 ? ' earlier' : ' later'); };
+const seen = (q, c) => ({ c, d: evByCode[c].y - evByCode[q.c].y });
+let query = '', typing = false;
+
+const RIM = 30, LAB = 41;
+function dialBearing(diff, idx) {
+  // Left hemisphere (210..330) for Earlier (<0), Right hemisphere (30..150) for Later (>0)
+  const slotsL = [270, 225, 315, 248, 292, 205, 335, 258, 282];
+  const slotsR = [90, 45, 135, 68, 112, 25, 155, 78, 102];
+  const arr = diff < 0 ? slotsL : slotsR;
+  return arr[idx % arr.length];
+}
+
+function compassHTML(q, o) {
+  o = o || {};
+  const clRaw = shown(q), badRaw = q.tries.map(c => seen(q, c));
+  const cl = clRaw.map((x, idx) => ({ ...x, b: dialBearing(x.d, idx) }));
+  const bad = badRaw.map((x, idx) => ({ ...x, b: dialBearing(x.d, clRaw.length + idx) }));
+  const badCol = x => q.by && q.by[x.c] != null ? `var(--p${q.by[x.c] % 6})` : 'var(--bad)';
+  const pt = (a, r) => [50 + Math.sin(a * Math.PI / 180) * r, 50 - Math.cos(a * Math.PI / 180) * r];
+  let s = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${RIM}" fill="#0C1220" stroke="var(--gold)" stroke-width=".7"/>`;
+  s += `<line x1="50" y1="${50 - RIM}" x2="50" y2="${50 + RIM}" stroke="#2b3854" stroke-width=".45" stroke-dasharray="1.5 1.5"/>`;
+  for (let a = 0; a < 360; a += 15) {
+    const L = a % 90 === 0 ? 3.2 : a % 45 === 0 ? 2 : 1, [x1, y1] = pt(a, RIM), [x2, y2] = pt(a, RIM - L);
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9AA6B6" stroke-width="${a % 90 ? .3 : .6}"/>`;
+  }
+  s += `<text x="${50 - RIM + 6}" y="51.6" fill="#7aa4d6" font-family="Archivo,sans-serif" font-weight="900" font-size="3.6" text-anchor="start">◀ PAST</text>`;
+  s += `<text x="${50 + RIM - 6}" y="51.6" fill="#F07884" font-family="Archivo,sans-serif" font-weight="900" font-size="3.6" text-anchor="end">FUTURE ▶</text>`;
+
+  const all = cl.map((x, i) => ({ x, bad: false, i })).concat(bad.map((x, i) => ({ x, bad: true, i })));
+  all.forEach(({ x, bad: isBad }) => {
+    const [x1, y1] = pt(x.b, 12), [x2, y2] = pt(x.b, RIM), col = isBad ? badCol(x) : 'var(--gold)';
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width=".6" stroke-dasharray="1.3 1.3" opacity=".85"/><circle cx="${x2}" cy="${y2}" r="1.7" fill="${col}"/>`;
+  });
+
+  const BX = Math.min(window.innerWidth <= 600 ? 280 : 350, Math.max(200, window.innerWidth - 64)), F = Math.max(10.5, BX * .033);
+  const L = all.map(({ x, bad: isBad, i }) => {
+    const nm = evByCode[x.c].n, yt = yrsTxt(x.d), [px, py] = pt(x.b, LAB), [dx, dy] = pt(x.b, RIM);
+    return { x, bad: isBad, i, nm, yt, px, py, dx, dy, w: Math.min(34, Math.max(nm.length * .55, yt.length * .5) * F / BX * 100 + 12 / BX * 100), h: (2.2 * F + 8) / BX * 100 };
+  });
+  const rad = a => a * Math.PI / 180, XL = -6, XR = 106;
+  const out = l => RIM + 2.5 + Math.abs(Math.sin(rad(l.a))) * l.w / 2 + Math.abs(Math.cos(rad(l.a))) * l.h / 2;
+  const place = l => { [l.px, l.py] = pt(l.a, out(l)); l.px = Math.min(XR - l.w / 2, Math.max(XL + l.w / 2, l.px)); l.py = Math.min(100 - l.h / 2, Math.max(l.h / 2, l.py)); };
+  const need = (A, B) => {
+    const m = rad(A.a + (((B.a - A.a) % 360 + 360) % 360) / 2), tx = Math.abs(Math.cos(m)) || .001, ty = Math.abs(Math.sin(m)) || .001;
+    const t = Math.min(((A.w + B.w) / 2 + 2.5) / tx, ((A.h + B.h) / 2 + 2) / ty), r = (out(A) + out(B)) / 2;
+    return t / r * 180 / Math.PI;
+  };
+  L.forEach(l => l.a = l.x.b); L.sort((A, B) => A.a - B.a);
+  if (L.length > 1) for (let it = 0; it < 400; it++) {
+    let moved = false;
+    for (let i = 0; i < L.length; i++) {
+      const A = L[i], B = L[(i + 1) % L.length], gap = (((B.a - A.a) % 360) + 360) % 360, n = need(A, B);
+      if (L.length === 2 && i === 1) break;
+      if (gap < n - .05) { const d = (n - gap) / 2 + .05; A.a -= d; B.a += d; moved = true; }
+    }
+    if (!moved) break;
+  }
+  L.forEach(place);
+  L.forEach(l => {
+    const col = l.bad ? badCol(l.x) : 'var(--gold)';
+    if (Math.hypot(l.px - l.dx, l.py - l.dy) > l.h / 2 + 1.5) s += `<line x1="${l.dx}" y1="${l.dy}" x2="${l.px}" y2="${l.py}" stroke="${col}" stroke-width=".55"/>`;
+  });
+  s += '</svg>';
+  let h = '';
+  L.forEach(l => {
+    const isNewLab = !l.bad && l.i === cl.length - 1 && !o.done && q.k > 1;
+    h += `<div class="lab${l.bad ? ' bad' : ''}${isNewLab ? ' new' : ''}" style="left:${l.px}%;top:${l.py}%${l.bad && q.by && q.by[l.x.c] != null ? ';--bad:' + badCol(l.x) : ''}"><b>${esc(l.nm)}</b><span>${esc(l.yt)}</span></div>`;
+  });
+  const t = evByCode[q.c];
+  const mid = o.done ? `<div class="ctr ${q.st === 'right' ? 'ok' : 'ok miss'}"><small>${esc(fmtYear(t.y))}</small>${esc(t.n)}</div>` : '<div class="ctr">?</div>';
+  return `<div class="cmp" role="img" aria-label="Time compass">${s}${h}${mid}</div>`;
+}
+
+function showAsk() { const b = $('askbtn') || $('q'); if (!b) return; const r = b.getBoundingClientRect(), gap = window.innerHeight - r.bottom - 16; if (gap < 0) window.scrollBy({ top: -gap, behavior: 'smooth' }); }
+function newsHTML(q, last) {
+  const cl = shown(q);
+  if (last && last.bad) {
+    const x = seen(q, last.c);
+    return `<p class="cline bad"><b class="w">✗ Not ${esc(evByCode[x.c].n)}.</b> It occurred <b>${esc(yrsTxt(x.d))}</b> than the mystery event.</p>`;
+  }
+  const x = cl[cl.length - 1];
+  return `<p class="cline"><b>${esc(evByCode[x.c].n)}</b> occurred <b>${esc(yrsTxt(x.d))}</b> than the mystery event.</p>`;
+}
+
+const onCompass = (q, c) => q.tries.includes(c) || shown(q).some(x => x.c === c);
+function matches(t) {
+  const k = N(t); if (k.length < 2) return [];
+  const ex = [], st = [], wd = [], ins = [];
+  for (const e of EVENTS) {
+    if (e.k === k || e.ak.includes(k)) ex.push(e);
+    else if (e.k.startsWith(k) || e.ak.some(a => a.startsWith(k))) st.push(e);
+    else if (e.wk.some(w => w.startsWith(k))) wd.push(e);
+    else if (k.length >= 3 && (e.k.includes(k) || e.ak.some(a => a.includes(k)))) ins.push(e);
+  }
+  return [...ex, ...st, ...wd, ...ins].slice(0, 6);
+}
+function suggHTML(q) {
+  if (query.trim().length < 2) return SHEETS ? '<li class="hint" style="padding:8px 2px">Start typing, then tap the event.</li>' : '';
+  const res = matches(query);
+  if (!res.length) return `<li class="hint" style="padding:8px 2px">No event matches “${esc(query)}”.</li>`;
+  return res.map(e => { const t = onCompass(q, e.c); return `<li><button data-g="${e.c}" ${t ? 'disabled' : ''}>${esc(e.n)} <small style="opacity:.7">· ${esc(e.era)}</small>${t ? '<span class="tag">on the dial</span>' : ''}</button></li>`; }).join('');
+}
+function answerBoxHTML(q) {
+  if (SHEETS) return askBtnHTML('Type a historical event…');
+  return `<div class="ans"><input id="q" placeholder="Type a historical event…" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(query)}" aria-label="Type a historical event"><ul class="sugg" id="sugg">${suggHTML(q)}</ul></div>`;
+}
+function bindAnswer(G, onPick) {
+  const q = G.qs[G.sel];
+  if (SHEETS) {
+    bindAsk($('askbtn') ? {
+      key: q.c + ':' + q.k + ':' + q.tries.length + ':' + view + ':' + G.sel, back: 'Back to the dial', ph: 'Type a historical event…',
+      head: `<span>Which event is at the center? <i>${worth(q)} ${view === 'daily' && D ? 'yrs' : 'points'}</i></span>`,
+      sugg: t => { query = t; return suggHTML(q); }, first: t => { const m = matches(t).filter(e => !onCompass(q, e.c)); return m[0] && m[0].c; }, pick: onPick
+    } : null); return;
+  }
+  const box = $('q'); if (!box) return;
+  const draw = () => { const u = $('sugg'); if (u) { u.innerHTML = suggHTML(q); u.querySelectorAll('[data-g]').forEach(b => b.onclick = () => onPick(b.dataset.g)); } };
+  box.oninput = e => { query = e.target.value; draw(); };
+  box.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const m = matches(query).filter(x => !onCompass(q, x.c)); if (m[0]) onPick(m[0].c); } };
+  draw(); if (query || typing) setTimeout(() => { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }, 0);
+}
+function answer(q, code) {
+  Histomingo.stat('start');
+  if (code === q.c) { q.p = worth(q); q.st = 'right'; return 'right'; }
+  if (onCompass(q, code)) return 'same';
+  q.tries.push(code); q.last = { bad: 1, c: code };
+  if (left(q) <= 0) { q.st = 'wrong'; return 'out'; }
+  return 'wrong';
+}
+function nextClue(q) {
+  if (q.st !== 'play') return;
+  if (q.k < CLUES && left(q) > 1) {
+    const n = nextOf(q); if (!n) { q.st = 'wrong'; return; }
+    q.cl = shown(q).concat(n); q.k++; q.last = null;
+  } else q.st = 'wrong';
+}
+function feedback(q, res) { if (res === 'right') Histomingo.stamp('compass', evByCode[q.c].n, '+' + q.p, q.c); }
+const tk = Histomingo.tk;
+const unit = (G, n) => G && (G.mode === 'daily' || G.mode === 'archive') ? 'yrs' : 'point' + (n === 1 ? '' : 's');
+const rawOf = G => G.qs.reduce((n, q) => n + ptsOf(q), 0), pointsOf = G => Histomingo.KM.cl3(rightOf(G), rawOf(G), G.date, isNew(G), PER);
+const rightOf = G => G.qs.filter(q => q.st === 'right').length;
+const wrongOf = G => G.qs.reduce((n, q) => n + q.tries.length, 0);
+const firstOf = G => G.qs.filter(q => q.st === 'right' && lv(q) === CLUES).length;
+
+const deskHTML = G => `<div class="desk" role="group" aria-label="The five events">${G.qs.map((q, i) => {
+  const cur = i === G.sel && !G.over && G.left == null, cls = [cur ? 'sel' : '', q.st === 'right' ? 'right' : q.st === 'wrong' ? 'wrong' : ''].join(' ');
+  return `<button data-tv="${i}" class="${cls}" aria-label="Event ${i + 1}${q.st === 'play' ? '' : ': ' + esc(evByCode[q.c].n)}"${cur ? ' aria-current="step"' : ''}${G.mode === 'online' && RACE.turns() ? RACE.winStyle(i) : ''}>${q.st !== 'play' ? `<span class="ebadge">${esc(fmtYear(evByCode[q.c].y))}</span><b>${q.st === 'right' ? '+' + q.p : '0'}</b>` : cur ? `NOW<b>${i + 1}</b>` : `#${i + 1}<b>–</b>`}</button>`;
+}).join('')}</div>`;
+const cluesText = q => q.k + ' clue' + (q.k === 1 ? '' : 's') + (q.tries.length ? ', ' + q.tries.length + ' wrong' : '');
+function leftHTML(G, i) {
+  const q = G.qs[i], t = evByCode[q.c], ok = q.st === 'right';
+  return `<div class="reveal${ok ? '' : ' wrong'}"><span class="label">Event ${i + 1} of ${G.qs.length}</span>${compassHTML(q, { done: 1 })}<b class="ln">${esc(t.n)}</b><span class="ls">${esc(fmtYear(t.y))} · ${esc(t.where)}</span><span class="lst">${ok ? 'STAMPED' : 'MISSED'}</span>
+    <span class="ls">${ok ? '+' + q.p + ' ' + unit(G, 2) + ' · ' + cluesText(q) : '0 ' + unit(G, 0) + (q.tries.length ? (G.mode === 'online' ? ' · tried ' : ' · you said ') + q.tries.map(x => esc(evByCode[x].n)).join(', ') : '')}</span>
+    <button class="primary" id="nexttv">${G.over ? 'See your result' : 'Next event →'}</button></div>`;
+}
+function playHTML(G) {
+  let h = deskHTML(G);
+  if (G.left != null) return `<div class="play">${h}${leftHTML(G, G.left)}</div>`;
+  if (G.over) return `<div class="play">${h}</div>`;
+  const q = G.qs[G.sel], l = left(q), more = CLUES - shown(q).length, can = more > 0 && l > 1;
+  return `<div class="play">${h}<div class="cmpcard">${compassHTML(q)}${newsHTML(q, q.last)}</div>
+    <div class="locked">${can ? '🔒 ' + more + ' more clue' + (more === 1 ? '' : 's') + ' locked' : l === 1 ? 'Last chance: one more try' : 'All five clues are open'}<button class="linkbtn" id="nextclue">${can ? 'Next clue' : "I don't know"}</button></div>
+    ${answerBoxHTML(q)}${giveUpHTML()}</div>`;
+}
+function advance(G) { if (G.qs[G.sel].st === 'play') return; G.left = G.sel; const n = G.qs.findIndex(q => q.st === 'play'); if (n < 0) G.over = true; else G.sel = n; }
+function nextCity(G, saveFn) { const end = G.over; G.left = null; if (saveFn) saveFn(); render(); if (end) { window.scrollTo(0, 0); return; } const d = document.querySelector('.desk'); if (d) window.scrollTo(0, Math.max(0, d.getBoundingClientRect().top + window.scrollY - 90)); }
+function showLeft() { const d = document.querySelector('.desk'); if (d && d.getBoundingClientRect().top < 0) window.scrollTo(0, Math.max(0, d.getBoundingClientRect().top + window.scrollY - 90)); }
+const summaryHTML = G => `<section class="panel"><span class="label">The five events</span><div class="flist">${G.qs.map(q => {
+  const t = evByCode[q.c], ok = q.st === 'right';
+  return `<div class="frow${ok ? '' : ' wrong'}"><span class="ebadge">${esc(fmtYear(t.y))}</span><span class="rn"><b>${esc(t.n)}</b><small>${esc(t.where)} · ${ok ? 'right with ' + cluesText(q) : 'missed'}</small></span><span class="rpts">${ok ? '+' + q.p : '0'}</span></div>`;
+}).join('')}</div></section>`;
+const sq = q => q.st === 'right' ? (lv(q) >= 4 ? '🟩' : lv(q) >= 2 ? '🟨' : '🟧') : '🟥';
+const sqClass = q => q.st === 'right' ? (lv(q) >= 4 ? 'on' : 'mid') : q.st === 'wrong' ? 'bad' : '';
+const squaresHTML = G => `<span class="dsq" aria-hidden="true">${G.qs.map(q => `<i class="${sqClass(q)}"></i>`).join('')}</span>`;
+
+function dailyCodes(key) {
+  const n = dayNum(key, FIRST) - 1, codes = EVENTS.map(e => e.c).sort(), days = Math.floor(codes.length / PER);
+  const cyc = Math.floor(n / days), i = ((n % days) + days) % days;
+  return shuffle(codes, rngFrom(seedOf('htc-cycle-' + cyc))).slice(i * PER, (i + 1) * PER);
+}
+function dailyNew(key, o) {
+  const n = dayNum(key, FIRST) - 1, days = Math.floor(EVENTS.length / PER), cyc = Math.max(0, Math.floor(n / days));
+  const G = newGame(dailyCodes(key), o);
+  if (cyc) G.qs.forEach(q => q.v = cyc);
+  return G;
+}
+let D = null;
+const isGame = S => S && Array.isArray(S.qs);
+const dailySaved = () => { const d = load('htc-daily', null); return d && d.date === todayKey() && isGame(d.S) ? d : null; };
+function dailyGame() {
+  const d = dailySaved(); if (d) { if (d.S && d.S.over) d.S.left = null; return d.S; }
+  return dailyNew(todayKey(), { mode: 'daily', date: todayKey(), num: dayNum(todayKey(), FIRST) });
+}
+function dailySave() {
+  if (!D) return;
+  if (D.mode === 'archive') { const a = load('htc-arch', {}); if (D.over && !D.pd) D.pd = Histomingo.dayKey(); a[D.date] = D; store('htc-arch', a); if (D.over) logHist(D); return; }
+  store('htc-daily', { date: D.date, over: D.over, S: D });
+  if (D.over && logHist(D) && !TESTDAY) { Histomingo.clock.stop('compass', D.date, rightOf(D) / PER); Histomingo.account.done('compass'); }
+}
+function logHist(G) { if (G.mode !== 'daily') return false; const h = load('htc-hist', {}); if (h[G.date]) return false; h[G.date] = { p: rawOf(G), r: rightOf(G), a: firstOf(G), m: wrongOf(G), x3: 1 }; store('htc-hist', h); return true; }
+function dailyPick(code) { const q = D && D.qs[D.sel]; if (!q || q.st !== 'play' || D.over) return; const res = answer(q, code); if (res === 'same') return; query = ''; typing = res === 'wrong'; feedback(q, res); advance(D); dailySave(); render(); if (res !== 'wrong') showLeft(); else showAsk(); }
+function dailyNextClue() { const q = D && D.qs[D.sel]; if (!q || q.st !== 'play' || D.over) return; nextClue(q); advance(D); dailySave(); render(); if (q.st !== 'play') showLeft(); else showAsk(); }
+function dailyShareText(G) { return `${Histomingo.share('Time Compass')} ${Histomingo.archNo(G.num)}${G.mode === 'archive' ? ' (archive)' : ''} — ${pointsOf(G)} ${unit(G, 2)}\n${G.qs.map(sq).join('')}`; }
+const dailyShare = G => dailyShareText(G) + "\n\nPlay today's Time Compass: " + pageLink();
+const soloShare = G => `${Histomingo.share('Time Compass')} (practice) — ${pointsOf(G)} points\n${G.qs.map(sq).join('')}\n\nPlay Time Compass: ` + pageLink();
+const cmAverage = () => { const v = Object.entries(load('htc-hist', {})); return v.length ? EU(v.reduce((a, [d, e]) => a + Histomingo.KM.cl3(e.r, e.p, d, e.x3, PER), 0) / v.length, 1) : '–'; };
+function resultHTML(G) {
+  const p = pointsOf(G);
+  if (G.mode === 'archive') return `${Histomingo.archTicket({ id: 'compass', num: G.num, day: G.date, state: G, score: p + ' yrs', detail: rightOf(G) + ' of 5 found', body: summaryHTML(G) })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  return `${Histomingo.doneTicket('compass', G.num, p + ' yrs', 'next in ' + nextIn(), summaryHTML(G))}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns">${nextGameBtn('compass')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
+}
+const rankingHTML = () => Histomingo.account.rankingHTML('compass', { what: 'game', score: r => [EU(Histomingo.rowKm('compass', r, todayKey())) + ' yrs', (r.r || 0) + '/5' + ((+r.s || 0) >= 100 ? ' +20' : '')] });
+Histomingo.account.onChange((why, t) => { if (why === 'adopt' && D && D.mode === 'daily' && D.date === todayKey()) D = dailyGame(); if (!t && (view === 'home' || view === 'daily' && D && D.over)) render(); });
+function openDaily() { D = dailyGame(); query = ''; view = 'daily'; render(); window.scrollTo(0, 0); }
+function ticketHTML(G, md) {
+  const lf = G.left != null, i = lf ? G.left : G.sel, q = G.qs[i];
+  const m = lf ? (q.st === 'right' ? ['happy', 'Stamped.', 'Tap Next event when you are ready.'] : ['sad', 'Not this one.', 'Tap Next event when you are ready.'])
+    : q.last && q.last.bad ? ['think', 'Not that one.', 'It is plotted on the dial in red. Every miss lowers the ' + (md === 'daily' || md === 'archive' ? 'yrs' : 'points') + '.']
+    : q.k > 1 ? ['think', 'Another milestone on the dial.', 'Every clue lowers the ' + (md === 'daily' || md === 'archive' ? 'yrs' : 'points') + '. Which event sits in the center?']
+    : ['pass', 'When did this happen?', 'The mystery event sits at the center. The dial shows whether clues happened earlier (left) or later (right), and by how many years.'];
+  return Histomingo.ticket(Histomingo.hello(m[0], m[1], m[2]),
+    tk('Traveller', esc(md === 'online' ? RACE.me() : Histomingo.traveller()), 'tk-name') + tk('Event', (i + 1) + '/' + G.qs.length) + tk(md === 'daily' || md === 'archive' ? 'yrs' : 'Points', pointsOf(G), 'tk-pts') + tk('Worth', lf ? (q.st === 'right' ? '+' + q.p : '0') : '+' + worth(q), 'tk-pts'), { mode: md, num: G.num });
+}
+function dailyHTML() {
+  const arch = D.mode === 'archive';
+  let h = header('Time <span>Compass</span>', (arch ? 'Archive ' : 'Daily ') + Histomingo.archNo(D.num));
+  if (D.over && D.left == null) return h + resultHTML(D) + (D.mode === 'archive' ? '' : rankingHTML());
+  return h + ticketHTML(D, arch ? 'archive' : 'daily') + `<section class="panel">${playHTML(D)}</section>` + quickRules();
+}
+const archDay = k => { const e = load('htc-hist', {})[k]; return e ? Histomingo.KM.cl3(e.r, e.p, k, e.x3, PER) + ' yrs' : null; };
+function openArchive() { view = 'archive'; query = ''; typing = false; render(); window.scrollTo(0, 0); }
+function playArchive(k) {
+  if (archDay(k)) { toast('You played this day already.'); return; }
+  const a = load('htc-arch', {}); D = isGame(a[k]) ? a[k] : dailyNew(k, { mode: 'archive', date: k, num: archNum(k, FIRST) });
+  query = ''; typing = false; view = 'daily'; dailySave(); render(); window.scrollTo(0, 0);
+}
+const archiveView = () => header('Time <span>Compass</span>', 'Archive') + archiveHTML({ first: FIRST, label: 'Day', num: k => archNum(k, FIRST), played: archDay, saved: k => { const g = load('htc-arch', {})[k]; return isGame(g) ? g : null; }, done: g => [pointsOf(g) + ' yrs', squaresHTML(g)] });
+
+let T = null;
+function openSolo() { openTrain(); }
+function openTrain() { T = newGame(shuffle(EVENTS.map(e => e.c), Math.random).slice(0, PER), { mode: 'solo' }); view = 'train'; query = ''; typing = false; render(); window.scrollTo(0, 0); }
+function trainEnd() { if (view === 'room' || T.logged) return; T.logged = 1; logSolo('htc-solo', { p: pointsOf(T), best: pointsOf(T), r: rightOf(T) }); }
+function trainPick(code) { const q = T && T.qs[T.sel]; if (!q || q.st !== 'play' || T.over) return; const res = answer(q, code); if (res === 'same') return; query = ''; typing = res === 'wrong'; feedback(q, res); advance(T); if (T.over) trainEnd(); render(); if (res !== 'wrong') showLeft(); else showAsk(); }
+function trainNextClue() { const q = T && T.qs[T.sel]; if (!q || q.st !== 'play' || T.over) return; nextClue(q); advance(T); if (T.over) trainEnd(); render(); if (q.st !== 'play') showLeft(); else showAsk(); }
+function trainHTML() {
+  let h = header('Time <span>Compass</span>', '', 0, true);
+  if (T.over && T.left == null) {
+    const p = pointsOf(T), s = load('htc-solo', null) || {};
+    return h + Histomingo.soloTicket({ id: 'compass', what: '', score: p + ' points', best: 'Best: ' + Math.max(s.best || 0, p) + ' points', detail: rightOf(T) + ' of 5 found', body: summaryHTML(T) }) + `<div class="gm-done-btns gm-solo-btns"><button class="primary" id="tagain" style="flex:1">New game</button>${SHARE_BTN.replace('Share result', 'Share')}</div>`;
+  }
+  return h + ticketHTML(T, 'practice') + `<section class="panel">${playHTML(T)}</section>` + quickRules();
+}
+function myStatsHTML() {
+  const h = load('htc-hist', {}), so = load('htc-solo', null) || { n: 0 };
+  return statsPageHTML({
+    game: 'Time Compass', hist: h, unit: 'day', avg: cmAverage(), lbs: d => [{ path: 'lb/compass', dates: d }], num: k => 'Time Compass #' + dayNum(k, FIRST),
+    solo: { n: so.n, unit: 'game', medal: so.best || 0, stats: [[so.best || 0, 'best'], [so.n ? EU(so.p / so.n, 1) : 0, 'average'], [so.r || 0, 'found']] },
+    friends: (fr => Object.assign(fr, { third: [fr.best || 0, 'best'] }))(friendsOf('htc-friends'))
+  });
+}
+const quickRules = () => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Triangulate the mystery event in the center. Clue events appear on the left (earlier) or right (later) with exact year distance. Scoring: 20, 15, 10, 5, 3 ${view === 'train' ? 'points' : 'yrs'}.<button type="button" class="qhelp">How to play</button></p></section>`;
+function rulesHTML() {
+  return `<h3>The idea</h3><ul>
+  <li>Five mystery events, one at a time, sitting at the center (<b>?</b>) of a Time Compass.</li>
+  <li>Other historical events appear around the dial: <b>◀ PAST</b> (left side) means that clue occurred earlier than the mystery event; <b>FUTURE ▶</b> (right side) means later, along with the exact year offset.</li></ul>
+  <h3>How to play</h3><ul>
+  <li>Start with a distant benchmark event; <b>Next clue</b> brings a closer milestone, while wrong guesses plot in red to narrow your window.</li>
+  <li>1st clue: <b>20</b> · Each extra clue or wrong guess steps down: 15, 10, 5, 3, then 0. All five on 1st clue: +20 bonus.</li></ul>`;
+}
+function creditsHTML() { return DATA_CREDITS; }
+
+let view = 'home';
+try { if (new URLSearchParams(location.search).has('solo')) { view = 'solo'; history.replaceState(null, '', location.pathname); } } catch (e) {}
+const toHub = () => { if (typeof roomCode !== 'undefined' && roomCode) { goHome(); return; } location.href = Histomingo.HOME; };
+function goHome() { view = 'home'; toastMsg = null; drawToast(); query = ''; typing = false; render(); window.scrollTo(0, 0); }
+
+const FR = 10;
+const RACE = GeoRace({
+  game: 'compass', key: 'htc', name: 'Time Compass', total: FR, what: 'the same ten events', hold: 2500, items: 'events',
+  itemName: i => 'Event ' + (i + 1), thumb: (G, i) => `<span class="ebadge">${esc(fmtYear(evByCode[G.qs[i].c].y))}</span>`,
+  deal: seed => newGame(shuffle(EVENTS.map(e => e.c).sort(), rngFrom(seed)).slice(0, FR)),
+  points: pointsOf, right: rightOf, shareLine: G => G.qs.map(sq).join(''), header, render: () => render(),
+  move: (G, a) => { const q = G.qs[G.sel]; let res = 'pass'; if (a) res = answer(q, a); else if (shown(q).length < CLUES) nextClue(q); else { q.k++; if (left(q) <= 0) q.st = 'wrong'; } if (res === 'same') return { res: 'again' }; const pts = res === 'right' ? worth(q) : 0; advance(G); return { res, pts }; },
+  ansName: c => evByCode[c].n, item: G => 'Event ' + (G.sel + 1) + ' of ' + G.qs.length, sol: (G, i) => G.qs[i].c, worth: G => worth(G.qs[G.sel])
+});
+function roomPick(code) { const r = RACE.play(code); if (!r) return; query = ''; typing = false; if (r.res === 'right') feedback(r.q, 'right'); }
+function roomPass() { RACE.play(null); }
+function roomHTML() {
+  if (!RACE.inGame()) return RACE.lobbyHTML();
+  let h = header('Time <span>Compass</span>', 'Room ' + RACE.code) + RACE.backHTML() + RACE.scoresHTML();
+  const hd = RACE.turns() && RACE.holding();
+  if (hd) { const L = T.left; T.left = hd.i; const body = playHTML(T).replace(/<button class="primary" id="nexttv">[\s\S]*?<\/button>/, ''); T.left = L; return h + RACE.turnTicket() + `<section class="panel turns">${body}</section>${hd.ok ? `<div class="bigpts" style="--pc:var(--p${hd.k})"><b>+${hd.pts}</b><span>${esc(hd.n)}</span></div>` : ''}`; }
+  if (T.over && T.left == null) return h + RACE.resultHTML() + (RACE.turns() ? '' : summaryHTML(T));
+  if (RACE.turns()) return h + RACE.turnTicket() + `<section class="panel turns${RACE.myTurn() ? '' : ' turnwait'}">${playHTML(T).replace(giveUpHTML(), '')}</section>`;
+  return h + ticketHTML(T, 'online') + `<section class="panel">${playHTML(T)}</section>`;
+}
+function render() {
+  const rv = RACE.view();
+  if (rv === 'friends') { view = 'friends'; app.innerHTML = RACE.friendsHTML(); bind(); return; }
+  if (rv === 'room') { view = 'room'; if (RACE.inGame()) { T = RACE.G; RACE.save(); } app.innerHTML = roomHTML(); bind(); return; }
+  if (view === 'room' || view === 'friends') view = 'home';
+  if (view === 'home') { openDaily(); return; }
+  if (!TESTDAY && view === 'daily' && D && D.mode === 'daily') { const g = dailyGame(); if (!g.over) Histomingo.clock.start('compass', todayKey()); }
+  if (D && D.mode === 'daily') watchResult('htc:' + D.date, D.over && D.left == null);
+  if (view === 'train') app.innerHTML = trainHTML();
+  else if (view === 'solo') { openTrain(); return; }
+  else if (view === 'archive') app.innerHTML = archiveView();
+  else app.innerHTML = dailyHTML();
+  bind();
+}
+function bind() {
+  Histomingo.where(view === 'solo' || view === 'train' ? 'solo' : view === 'friends' || view === 'room' ? 'friends' : '');
+  RACE.bind(); const TV = view === 'train' || view === 'room' && RACE.inGame();
+  if (!$('askbtn')) closeSheet();
+  if (TV) bindGiveUp(() => { if (!T || T.over) return; T.qs.forEach(q => { if (q.st === 'play') q.st = 'wrong'; }); T.over = true; T.left = null; trainEnd(); render(); window.scrollTo(0, 0); });
+  else bindGiveUp(() => { if (!D || D.over) return; D.qs.forEach(q => { if (q.st === 'play') q.st = 'wrong'; }); D.over = true; D.left = null; query = ''; typing = false; dailySave(); render(); window.scrollTo(0, 0); });
+  if ($('home')) $('home').onclick = toHub;
+  if ($('playsolo')) $('playsolo').onclick = openSolo;
+  if ($('soloback')) $('soloback').onclick = openSolo;
+  if ($('archback')) $('archback').onclick = toArchive;
+  if ($('tagain')) $('tagain').onclick = openTrain;
+  if ($('copy') && view !== 'room') $('copy').onclick = () => share(view === 'train' && T ? soloShare(T) : dailyShare(D));
+  app.querySelectorAll('[data-arch]').forEach(b => b.onclick = () => playArchive(b.dataset.arch));
+  const G = TV ? T : view === 'daily' ? D : null;
+  app.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => { const q = G && G.qs[+b.dataset.tv]; if (q && q.st !== 'play') toast(evByCode[q.c].n + (q.st === 'right' ? ' · +' + q.p : '')); });
+  const TURNS = view === 'room' && RACE.turns();
+  if ($('nextclue')) $('nextclue').onclick = TURNS ? roomPass : TV ? trainNextClue : dailyNextClue;
+  if ($('nexttv')) $('nexttv').onclick = () => TV ? nextCity(T) : nextCity(D, dailySave);
+  if (TV && T && !T.over) bindAnswer(T, TURNS ? roomPick : trainPick);
+  else if (view === 'daily' && D && !D.over) bindAnswer(D, dailyPick);
+}
+RACE.boot();
+{ const ak = Histomingo.askedDay(FIRST); if (ak) openDay(ak); else render(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (view === 'daily' && D && D.mode === 'daily' && D.date !== todayKey()) { D = null; openDaily(); } });
+</script>
+</body>
+</html>

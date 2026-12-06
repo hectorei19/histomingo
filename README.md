@@ -1,0 +1,37 @@
+# Histomingo
+
+**Nine daily world history games** starring **Mingo**, the time-traveling pink flamingo.
+
+All games run as static HTML, CSS, and vanilla JavaScript with zero build step — ready to deploy on GitHub Pages.
+
+## The 9 Games
+
+| Game | Folder | Summary |
+| --- | --- | --- |
+| **Figures** | `figures/` | 4×4 matrix grid of 171 historical figures across eras, roles, and regions |
+| **Events** | `events/` | 4×4 matrix grid of 103 landmark historical events |
+| **Connections** | `connections/` | Group 16 historical figures into 4 hidden themes |
+| **Top 10** | `top10/` | Name the top 10 empires, monarchs, figures, or events for each prompt (5 lives) |
+| **Monuments** | `monuments/` | Identify 9 iconic world wonders & landmarks from their architectural silhouettes |
+| **Time Desk** | `customs/` | 5 progressive clues (Era Stamp -> Signature Moment) per historical visitor |
+| **Chronicle** | `chronicle/` | Identify landmark events from a radial Era Dial & 4 progressive clues |
+| **Impostor** | `impostor/` | 5 rounds of 6 historical figures: 5 true facts vs. 1 plausible myth |
+| **Time Compass** | `compass/` | Chronometer dial plotting earlier (left) and later (right) events by exact year offset |
+
+## ChronoPass & Almanac
+
+Every daily game awards **yrs** (*years travelled*), progression ranks (`Observer` → `Immortal`), a daily streak tracker, and a 60-entry **Time Almanac** spanning six historical eras (`ANC`, `CLA`, `MED`, `EAR`, `MOD`, `CON`).
+
+## Hosting on GitHub Pages
+
+Push the repository to GitHub and enable **Settings → Pages → Deploy from main branch (`/ (root)`)**. Every path in `histomingo` is relative, so it works seamlessly under `https://<username>.github.io/<repo>/`.
+
+## Optional Online Features (Firebase)
+
+Daily, Practice, Archive, and ChronoPass work completely locally out of the box. To enable global accounts, daily leaderboards, and live multiplayer rooms (*With friends*), create a Firebase project with Realtime Database + Google Auth and paste its config into `brand/firebase-config.js`.
+
+## Verification
+
+```bash
+node tools/check.js
+```

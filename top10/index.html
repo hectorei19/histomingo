@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-game="top10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.hcard.soon{opacity:.55;box-shadow:none}
+.hcard.play:hover{background:var(--sheet);border-color:var(--sea)}
+.field #fname{width:100%;border:1.5px solid var(--ink);border-radius:5px;padding:12px;font-size:1.05rem;background:var(--paper)}
+.dplay{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.t10list li.by{box-shadow:inset 6px 0 0 var(--pc)}
+.t10list li.by .rk{padding-left:4px}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:5px;margin-top:6px}
+.wl .w{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:center;padding:4px 8px;border:1.5px solid var(--line);border-left:5px solid var(--pc,var(--line));border-radius:6px;font-size:.84rem;line-height:1.25;min-width:0;overflow:hidden}
+.wl .w .wn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wl .w small{grid-column:2;opacity:.7;font-size:.74rem;min-width:0;white-space:normal}
+.wl .w .wr{grid-row:span 2;font-weight:800;color:var(--ink);min-width:1.4em}
+.t10list .nm .pin{flex:none}
+</style>
+<title>Top 10 · Histomingo</title>
+<meta name="description" content="Name the 10 historical figures, events, or empires in a ranking with 5 lives. A new list every day. Daily world history games from Histomingo.">
+<meta name="theme-color" content="#151E30">
+<link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<link rel="manifest" href="../brand/site.webmanifest?v=1">
+<script src="../brand/mingo.js?v=2026120501"></script>
+<script src="../brand/account.js?v=2026120501"></script>
+<script src="../brand/party.js?v=2026120501"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<style>
+.t10q{font-family:var(--display);font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(1.1rem,5vw,1.5rem);line-height:1.15;margin:0}
+.t10q .t10i{cursor:pointer;margin-left:.25em;width:18px;height:18px;vertical-align:-3px}
+.t10list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows,5),auto);grid-auto-flow:column;background:var(--sheet);border:0;border-top:2px dashed var(--line);border-radius:0;overflow:hidden}
+.t10list li{display:grid;grid-template-columns:26px 1fr;grid-template-rows:auto auto;align-content:center;column-gap:6px;min-height:46px;padding:4px 8px 4px 10px;border-top:2px dashed var(--line);min-width:0}
+.t10list li:first-child,.t10list li.c2top{border-top:0}
+.t10list li.c2{border-left:2px dashed var(--line)}
+.t10list .rk{grid-row:1/3;font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--flamingo-text);align-self:center}
+.t10list .nm{flex:1;font-weight:700;font-size:.86rem;line-height:1.15;min-width:0;display:flex;align-items:center;gap:6px;overflow-wrap:anywhere}
+.t10list .val{grid-column:2;font-family:var(--body);font-weight:700;font-size:.72rem;line-height:1.1;color:var(--ink-2);white-space:nowrap}
+.t10list li.on{background:var(--lagoon-soft)}
+.t10list li.on.new{animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+.t10list li.miss .nm{color:var(--ink-2);font-weight:500}
+.ebadge{flex:none;font-family:var(--mono);font-size:.66rem;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--sea-soft);color:var(--sea);letter-spacing:.03em}
+.t10in{display:flex;flex-direction:column;gap:6px}
+.t10in input{width:100%;border:1.5px solid var(--ink);border-radius:5px;padding:12px;font-size:1.1rem;background:var(--paper)}
+.t10in .sugg{max-height:none}
+.lives{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink-2)}
+.lives i{width:12px;height:12px;border-radius:50%;background:var(--flamingo)}
+.lives i.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.lives .cnt{margin-left:auto;font-family:var(--body);font-weight:800;font-size:.8rem}
+.wrongs{margin:22px 0 0;font-size:.92rem;color:var(--ink-2)}
+.modes{max-width:320px;width:100%;align-self:center}
+.hcard .t10q{display:block;margin:6px 0 2px}
+.t10meta{display:block;margin-top:10px;font-family:var(--type);font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.t10card{background:var(--sheet);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.t10cq{padding:16px;display:flex;flex-direction:column;gap:8px}
+.t10list li[data-ask]{cursor:pointer}
+body.kbon .kbgu{display:flex;flex-direction:column;align-items:center;gap:14px}
+body.kbon .kbgu #src{align-self:center!important}
+</style>
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
+<div id="layer"></div>
+
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script defer src="../brand/firebase-config.js?v=2026120501"></script>
+<script src="../data/history.js?v=2026120501"></script>
+<script src="lists.js?v=2026120501"></script>
+<script src="../shared/games.js?v=2026120501"></script>
+<script src="../shared/minigames.js?v=2026120501"></script>
+<script>
+const T10_FIRST = '2026-12-05', LIVES = 5;
+const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+const POOLS = {
+  figures: FIGURES.map(f => ({
+    c: f.c, n: f.n, al: f.al || [], r: f.r, era: f.era, b: f.born, d: f.died, role: f.role || [], tags: f.tags || [],
+    letters: f.letters || N(f.n), badge: f.era,
+    k: N(f.n), ak: (f.al || []).map(N)
+  })),
+  events: EVENTS.map(e => ({
+    c: e.c, n: e.n, al: e.al || [], r: e.r, era: e.era, y: e.y, type: e.type, tags: e.tags,
+    letters: N(e.n), badge: fmtYear(e.y),
+    k: N(e.n), ak: (e.al || []).map(N)
+  })),
+  empires: EMPIRES.map(e => ({
+    ...e, letters: N(e.n), k: N(e.n), ak: (e.al || []).map(N)
+  })),
+  monarchs: MONARCHS.map(m => ({
+    ...m, letters: N(m.n), k: N(m.n), ak: (m.al || []).map(N)
+  }))
+};
+
+const itemByCode = Object.fromEntries(
+  Object.values(POOLS).flat().map(x => [x.c, x])
+);
+
+const L = (id, kind, title, get, dir, fmt, explain, src) => ({ id, kind, title, get, dir, fmt, explain, src });
+const yrFmt = v => fmtYear(v);
+const ageFmt = v => v + ' yrs';
+const areaFmt = v => v.toFixed(1).replace(/\.0$/, '') + ' M km²';
+const reignFmt = v => v.toFixed(1) + ' yrs';
+
+const LIST_DEFS = [
+  // Empires
+  L('emp-area-hi', 'empires', 'The 10 largest empires in history (by peak area)', e => e.area, -1, areaFmt,
+    'Ranked by peak contiguous or colonial territorial extent in millions of km² (Taagepera / Turchin scholarly estimates).',
+    'Estimates from Rein Taagepera, Peter Turchin, and standard historical atlases.'),
+  L('emp-ancient-hi', 'empires', 'The 10 largest ancient empires (founded before 500 CE)', e => e.y < 500 ? e.area : undefined, -1, areaFmt,
+    'Only empires founded before 500 CE count, ranked by peak land area.',
+    'Taagepera & standard classical empire estimates.'),
+  L('emp-old-lo', 'empires', 'The 10 earliest great empires & dynasties (by founding year)', e => e.y, 1, yrFmt,
+    'Ranked chronologically by earliest conventional founding or imperial unification date.',
+    'Standard historical chronology.'),
+  L('emp-med-hi', 'empires', 'The 10 largest medieval & early modern empires (500–1799)', e => e.y >= 500 && e.y < 1800 ? e.area : undefined, -1, areaFmt,
+    'Empires founded between 500 and 1799 CE, ranked by peak land area.',
+    'Taagepera & Turchin historical empire area estimates.'),
+  // Monarchs
+  L('mon-reign-hi', 'monarchs', 'The 10 longest-reigning monarchs in history', m => m.yrs, -1, reignFmt,
+    'Sovereign monarchs with documented reigns, ranked by total length of reign in years.',
+    'Verified royal regnal lists.'),
+  L('mon-old-lo', 'monarchs', 'The 10 earliest-reigning monarchs (by accession year)', m => m.y, 1, yrFmt,
+    'Monarchs in our sovereign dataset ranked from earliest accession year.',
+    'Histomingo sovereign database.'),
+  // Historical Figures
+  L('fig-old-lo', 'figures', 'The 10 earliest-born figures in our archive', f => f.b, 1, yrFmt,
+    'Figures from the Histomingo archive ranked by birth year, earliest first.',
+    'Histomingo Universal History archive.'),
+  L('fig-exp-old', 'figures', 'The 10 earliest-born explorers & navigators', f => f.role.includes('explorer') ? f.b : undefined, 1, yrFmt,
+    'Explorers, navigators, and travelers ranked chronologically by birth year.',
+    'Histomingo Universal History archive.'),
+  L('fig-short-hi', 'figures', 'The 10 shortest-lived historical figures', f => f.d != null ? f.d - f.b : undefined, 1, ageFmt,
+    'Figures with recorded birth and death years, ranked from youngest at death upwards.',
+    'Histomingo Universal History archive.'),
+  L('fig-sci-old', 'figures', 'The 10 earliest-born scientists & mathematicians', f => f.role.includes('science') ? f.b : undefined, 1, yrFmt,
+    'Scientists, astronomers, physicists, mathematicians, and inventors ranked by birth year.',
+    'Histomingo Universal History archive.'),
+  L('fig-art-old', 'figures', 'The 10 earliest-born writers, artists & composers', f => f.role.includes('arts') ? f.b : undefined, 1, yrFmt,
+    'Writers, poets, painters, sculptors, and composers ranked by birth year.',
+    'Histomingo Universal History archive.'),
+  L('fig-rul-old', 'figures', 'The 10 earliest-born rulers & state leaders', f => f.role.includes('ruler') ? f.b : undefined, 1, yrFmt,
+    'Emperors, monarchs, pharaohs, and rulers ranked by birth year.',
+    'Histomingo Universal History archive.'),
+  L('fig-thk-old', 'figures', 'The 10 earliest-born philosophers & thinkers', f => f.role.includes('thought') ? f.b : undefined, 1, yrFmt,
+    'Philosophers, scholars, theologians, and thinkers ranked by birth year.',
+    'Histomingo Universal History archive.'),
+  L('fig-eu-old', 'figures', 'The 10 earliest-born European historical figures', f => f.r === 'EU' ? f.b : undefined, 1, yrFmt,
+    'Historical figures primarily associated with Europe, ranked by birth year.',
+    'Histomingo Universal History archive.'),
+  L('fig-as-old', 'figures', 'The 10 earliest-born Asian historical figures', f => f.r === 'AS' ? f.b : undefined, 1, yrFmt,
+    'Historical figures primarily associated with Asia, ranked by birth year.',
+    'Histomingo Universal History archive.'),
+  L('fig-me-old', 'figures', 'The 10 earliest-born Middle East & North Africa figures', f => f.r === 'ME' || f.r === 'AF' ? f.b : undefined, 1, yrFmt,
+    'Historical figures primarily associated with the Middle East or Africa, ranked by birth year.',
+    'Histomingo Universal History archive.'),
+  L('fig-rec-hi', 'figures', 'The 10 most recently born historical figures', f => f.b, -1, yrFmt,
+    'Figures from the Histomingo archive ranked by birth year, most recent first.',
+    'Histomingo Universal History archive.'),
+  L('fig-sci-long', 'figures', 'The 10 longest-lived scientists & inventors', f => f.role.includes('science') && f.d != null ? f.d - f.b : undefined, -1, ageFmt,
+    'Scientists and inventors with recorded birth and death dates, longest lived first.',
+    'Histomingo Universal History archive.'),
+  // Historical Events
+  L('ev-old-lo', 'events', 'The 10 earliest landmark events in recorded history', e => e.y, 1, yrFmt,
+    'Events in the Histomingo chronicle ranked chronologically, earliest first.',
+    'Histomingo Universal History archive.'),
+  L('ev-new-hi', 'events', 'The 10 most recent landmark events (in our chronicle)', e => e.y, -1, yrFmt,
+    'Events in the Histomingo chronicle ranked chronologically, latest first.',
+    'Histomingo Universal History archive.'),
+  L('ev-war-old', 'events', 'The 10 earliest famous battles & military conflicts', e => e.type.includes('war') ? e.y : undefined, 1, yrFmt,
+    'Battles, sieges, and wars in the archive ranked from earliest to latest.',
+    'Histomingo Universal History archive.'),
+  L('ev-sci-old', 'events', 'The 10 earliest scientific & technological breakthroughs', e => e.type.includes('science') ? e.y : undefined, 1, yrFmt,
+    'Scientific and technological milestones ranked from earliest to latest.',
+    'Histomingo Universal History archive.'),
+  L('ev-pol-old', 'events', 'The 10 earliest political treaties, charters & laws', e => e.type.includes('politics') ? e.y : undefined, 1, yrFmt,
+    'Treaties, charters, revolutions, and political milestones ranked from earliest.',
+    'Histomingo Universal History archive.'),
+  L('ev-cul-old', 'events', 'The 10 earliest cultural & architectural milestones', e => e.type.includes('culture') ? e.y : undefined, 1, yrFmt,
+    'Monuments, literature, and cultural landmarks ranked from earliest.',
+    'Histomingo Universal History archive.'),
+  L('ev-exp-old', 'events', 'The 10 earliest voyages & exploration milestones', e => e.type.includes('exploration') ? e.y : undefined, 1, yrFmt,
+    'Voyages, canals, expeditions, and space exploration ranked from earliest.',
+    'Histomingo Universal History archive.'),
+  L('ev-eu-old', 'events', 'The 10 earliest European events in the chronicle', e => e.r === 'EU' ? e.y : undefined, 1, yrFmt,
+    'Events in Europe ranked chronologically, earliest first.',
+    'Histomingo Universal History archive.'),
+  L('ev-am-old', 'events', 'The 10 earliest events in the Americas', e => e.r === 'AM' ? e.y : undefined, 1, yrFmt,
+    'Events in North, Central, or South America ranked earliest first.',
+    'Histomingo Universal History archive.'),
+  L('ev-19c-old', 'events', 'The 10 earliest 19th-century events (1800–1899)', e => e.y >= 1800 && e.y < 1900 ? e.y : undefined, 1, yrFmt,
+    'Landmark events between 1800 and 1899 CE, earliest first.',
+    'Histomingo Universal History archive.'),
+  L('ev-20c-old', 'events', 'The 10 earliest 20th-century events (1900–1999)', e => e.y >= 1900 && e.y < 2000 ? e.y : undefined, 1, yrFmt,
+    'Landmark events between 1900 and 1999 CE, earliest first.',
+    'Histomingo Universal History archive.'),
+  L('ev-war-new', 'events', 'The 10 most recent wars & battles (up to 2000)', e => e.type.includes('war') ? e.y : undefined, -1, yrFmt,
+    'Wars and decisive battles in our archive ranked from most recent backwards.',
+    'Histomingo Universal History archive.')
+];
+
+function ranking(l) {
+  return POOLS[l.kind]
+    .map(c => ({ c: c.c, v: l.get(c) }))
+    .filter(x => x.v !== undefined)
+    .sort((a, b) => l.dir * (a.v - b.v) || (a.c < b.c ? -1 : 1));
+}
+function topCodes(l) {
+  const r = ranking(l), cut = r[9].v;
+  return r.filter(x => l.dir * (x.v - cut) <= 0).map(x => x.c);
+}
+function placeOf(l, code) {
+  const r = ranking(l), x = r.find(y => y.c === code);
+  return x ? r.findIndex(y => y.v === x.v) + 1 : 0;
+}
+function tail(l, top) {
+  const p = placeOf(l, top[top.length - 1]), g = top.filter(c => placeOf(l, c) === p);
+  return { g, p, n: 10 - (top.length - g.length) };
+}
+function tailFull(l, top, found, code) {
+  const t = tail(l, top);
+  return t.g.includes(code) && found.filter(c => t.g.includes(c)).length >= t.n;
+}
+
+const LISTS = LIST_DEFS.filter(l => {
+  const r = ranking(l);
+  return r.length >= 12 && topCodes(l).length <= 12;
+});
+const listById = id => LISTS.find(l => l.id === id);
+
+function creditsHTML() {
+  let own = '';
+  try {
+    const l = S && S.list ? listById(S.list) : null;
+    if (l && l.src) own = `<p><b>${esc(l.title)}</b><br>${esc(l.src)}</p>`;
+  } catch (e) {}
+  return own + DATA_CREDITS;
+}
+function explainHTML(l) {
+  return `<p>${esc(l.explain || '')}</p><p class="hint">Pool: ${esc(l.kind)} (${POOLS[l.kind].length} entries in the archive).</p>`;
+}
+
+function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function dailyList(key) {
+  const n = dayNum(key, T10_FIRST) - 1;
+  const len = LISTS.length, cyc = Math.max(0, Math.floor(n / len));
+  return shuffle(LISTS, rngFrom(seedOf('htop10-cycle-' + cyc)))[((n % len) + len) % len];
+}
+
+function soloList() {
+  const seen = new Set(load('ht10-seen', [])), cur = S && S.list, today = (dailyList(todayKey()) || {}).id;
+  let o = LISTS.filter(x => !seen.has(x.id) && x.id !== cur && x.id !== today);
+  if (!o.length) { store('ht10-seen', []); o = LISTS.filter(x => x.id !== cur && x.id !== today); }
+  return o[Math.floor(Math.random() * o.length)];
+}
+function markSeen(id) { const s = load('ht10-seen', []); if (!s.includes(id)) { s.push(id); store('ht10-seen', s); } }
+function newGame(mode, l, day) {
+  const st = { mode, list: l.id, top: topCodes(l), found: [], wrong: [], lives: LIVES, over: false, won: false };
+  if (mode === 'daily' || mode === 'archive') { st.date = day || todayKey(); st.num = archNum(st.date, T10_FIRST); }
+  else if (mode === 'free' && !Histomingo.lives()) st.nolives = 1;
+  return st;
+}
+
+let S = null, mode = 'daily', view = 'home', query = '', fresh = null, typing = false;
+try { if (new URLSearchParams(location.search).has('solo')) { view = 'solo'; history.replaceState(null, '', location.pathname); } } catch (e) {}
+const toHub = () => { if (typeof roomCode !== 'undefined' && roomCode) { goHome(); return; } location.href = Histomingo.HOME; };
+const dailySaved = () => { const d = load('ht10-daily', null); return d && d.date === todayKey() ? d.S : null; };
+function save() {
+  if (!S || S.mode === 'online') return;
+  if (S.mode === 'daily') {
+    store('ht10-daily', { date: S.date, over: S.over, S });
+    if (S.over) {
+      const h = load('ht10-hist', {});
+      if (!h[S.date]) { h[S.date] = { f: S.found.length, l: S.lives }; store('ht10-hist', h); if (!TESTDAY) { Histomingo.clock.stop('top10', S.date, S.found.length / 10); Histomingo.account.done('top10'); } }
+    }
+  } else if (S.mode === 'archive') {
+    const a = load('ht10-arch', {}); if (S.over && !S.pd) S.pd = Histomingo.dayKey(); a[S.date] = S; store('ht10-arch', a);
+  } else {
+    if (S.over && !S.logged) { S.logged = 1; logSolo('ht10-solo', { p: S.found.length >= 10 ? 1 : 0, f: S.found.length, best: S.found.length }); }
+    store('ht10-free', S);
+  }
+}
+function dailyGame() { const d = dailySaved(); return d && d.date === todayKey() ? d : newGame('daily', dailyList(todayKey())); }
+function openDaily() { view = 'game'; mode = 'daily'; S = dailyGame(); query = ''; render(); window.scrollTo(0, 0); }
+function openFree(id, isFresh) {
+  view = 'game'; mode = 'free'; const f = load('ht10-free', null);
+  if (!id && !isFresh && f && !f.over && listById(f.list)) S = f;
+  else { const l = id && listById(id) || soloList(); S = newGame('free', l); markSeen(l.id); }
+  query = ''; save(); render(); window.scrollTo(0, 0);
+}
+function openSolo() { const f = load('ht10-free', null); openFree(null, !(f && !f.over && !f.nolives === Histomingo.lives())); }
+const archDay = k => { const e = load('ht10-hist', {})[k]; return e ? e.f + '/10' : null; };
+function openArchive() { view = 'archive'; query = ''; render(); window.scrollTo(0, 0); }
+function playArchive(k) {
+  if (archDay(k)) { toast('You played this list on its day.'); return; }
+  const a = load('ht10-arch', {}); view = 'game'; mode = 'archive';
+  S = a[k] && listById(a[k].list) ? a[k] : newGame('archive', dailyList(k), k); query = ''; save(); render(); window.scrollTo(0, 0);
+}
+const archiveView = () => header('Top <span>10</span>', 'Archive') + archiveHTML({
+  first: T10_FIRST, label: 'List', num: k => archNum(k, T10_FIRST),
+  played: archDay, saved: k => load('ht10-arch', {})[k] || null,
+  done: g => [g.found.length + '/10', `<span class="dsq" style="grid-template-columns:repeat(5,1fr)" aria-hidden="true">${tiles(g).map(on => `<i class="${on ? 'on' : ''}"></i>`).join('')}</span>`]
+});
+
+const wordKeys = c => c.wk || (c.wk = c.n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i, a) => a.slice(i).join('')).slice(1));
+const hit = (c, k) => c.k.startsWith(k) || c.ak.some(a => a.startsWith(k)) || (k.length >= 2 && wordKeys(c).some(w => w.startsWith(k)));
+function matches(q) {
+  const k = N(q), l = listById(S.list);
+  if (k.length < 2 || !l) return [];
+  const pool = POOLS[l.kind];
+  const ex = [], st = [], wd = [];
+  for (const c of pool) {
+    if (c.k === k || c.ak.includes(k)) ex.push(c);
+    else if (c.k.startsWith(k) || c.ak.some(a => a.startsWith(k))) st.push(c);
+    else if (wordKeys(c).some(w => w.startsWith(k))) wd.push(c);
+  }
+  return [...ex, ...st, ...wd].slice(0, 8);
+}
+function suggHTML() {
+  const l = listById(S.list);
+  if (query.trim().length < 2) return KB ? `<li class="hint">Type the name of ${l.kind === 'figures' ? 'a historical figure' : l.kind === 'events' ? 'a historical event' : l.kind === 'monarchs' ? 'a monarch' : 'an empire'}, then tap it here.</li>` : '';
+  const res = matches(query);
+  if (!res.length) return `<li class="hint" style="padding:8px 2px">No entry matches “${esc(query)}”.</li>`;
+  return res.map(c => {
+    const f = S.found.includes(c.c), w = S.wrong.includes(c.c);
+    return `<li><button data-g="${c.c}" ${f || w ? 'disabled' : ''}>${esc(c.n)} <small style="opacity:.65">(${esc(c.badge)})</small>${f ? '<span class="tag">found</span>' : w ? '<span class="tag">not in it</span>' : ''}</button></li>`;
+  }).join('');
+}
+
+const tKey = () => S ? S.mode + ':' + (S.date || '') + ':' + S.list + ':' + (roomCode || '') : '';
+const livesTxt = () => S.nolives ? 'Mistakes: ' + S.wrong.length + '.' : S.lives + ' li' + (S.lives === 1 ? 'fe' : 'ves') + ' left.';
+function guess(code) {
+  if (!S || S.over) return;
+  Histomingo.stat('start');
+  const c = itemByCode[code];
+  if (S.found.includes(code) || S.wrong.includes(code)) { say(tKey(), 'think', 'Hold on.', c.n + ' is already recorded.'); render(); return; }
+  query = ''; typing = true;
+  if (S.mode === 'online') { onlineGuess(code); return; }
+  const l = listById(S.list), i = S.top.indexOf(code);
+  if (i >= 0 && tailFull(l, S.top, S.found, code)) {
+    const t = tail(l, S.top);
+    say(tKey(), 'think', 'Hold on.', `${c.n} is #${t.p} too, but ${t.n > 1 ? 'those slots are' : 'that slot is'} already filled. No life lost.`);
+    render(); return;
+  }
+  if (i < 0 && unmeasured(l, code)) {
+    say(tKey(), 'think', 'Outside scope.', `${c.n} does not qualify for this filter, so no life lost. Try another. ` + livesTxt());
+    render(); return;
+  }
+  if (i >= 0) {
+    S.found.push(code); fresh = code;
+    Histomingo.stamp('top10', c.n, '#' + placeOf(l, code), c.era || 'MED');
+    if (S.found.length >= 10) { S.over = true; S.won = true; }
+  } else {
+    S.wrong.push(code);
+    if (!S.nolives) { S.lives--; if (S.lives <= 0) S.over = true; }
+  }
+  save(); render();
+  if (S.over) window.scrollTo(0, 0);
+  if (i >= 0) { if (!S.over) { say(tKey(), 'happy', 'Stamped: ' + c.n + ', #' + placeOf(l, code) + '.', (10 - S.found.length) + ' to go.'); render(); } return; }
+  const r = placeOf(l, code) - 1;
+  if (!S.over) { say(tKey(), 'sad', 'Denied entry.', `${c.n} is not in the top 10${r >= 0 ? ` (it is #${r + 1})` : ` (${noFigure(l, code)})`}. ` + livesTxt()); render(); }
+}
+
+const tiles = st => st.top.length > 10 ? Array.from({ length: 10 }, (_, i) => i < st.found.length) : st.top.map(c => st.found.includes(c));
+function shareText() {
+  const l = listById(S.list);
+  const sq = tiles(S).map(on => on ? '🟩' : '⬜').join(''), hearts = S.nolives ? '' : '❤️'.repeat(S.lives) + '🖤'.repeat(LIVES - S.lives);
+  return `${Histomingo.share('Top 10') + (S.mode === 'daily' ? ' #' + S.num : S.mode === 'archive' ? ' ' + Histomingo.archNo(S.num) + ' (archive)' : (S.nolives ? ' (practice, unlimited)' : ' (practice)'))} — ${S.found.length}/10\n${l.title}\n${sq}${hearts ? ' ' + hearts : ''}`;
+}
+const shareLink = () => S.mode === 'free' ? pageLink('?l=' + S.list) : pageLink();
+const shareMessage = () => shareText() + '\n\n' + (S.mode === 'free' ? 'Play this list: ' : "Play today's Top 10: ") + shareLink();
+
+const FB_OK = () => typeof firebase !== 'undefined' && typeof firebase.database === 'function' && !!(window.FIREBASE_CONFIG && /^https:\/\//.test(FIREBASE_CONFIG.databaseURL || ''));
+const ROOM_V = 'ht10-2026120501', MAXP = 6, TIMERS = [0, 30];
+let db = null, room = null, roomRef = null, roomCode = null, seenEv = null, firstSync = true, joining = false, offset = 0, tick = null;
+const now = () => Date.now() + offset;
+let ME = load('ht10-pid', ''); if (!ME) { ME = 'p' + Math.random().toString(36).slice(2, 10); store('ht10-pid', ME); }
+const setup = { fname: '', timer: 0, join: '', ...load('ht10-setup', {}) };
+if (!TIMERS.includes(setup.timer)) setup.timer = 0;
+function initFB() { if (db) return true; if (!FB_OK()) return false; try { if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG); db = firebase.database(); db.ref('.info/serverTimeOffset').on('value', s => { offset = s.val() || 0; }); } catch (e) { console.error(e); return false; } return true; }
+const TS = () => firebase.database.ServerValue.TIMESTAMP;
+const LET = 'ABCDEFGHJKLMNPQRSTUVWXYZ', randRoom = () => [...Array(4)].map(() => LET[Math.floor(Math.random() * LET.length)]).join('');
+const evId = () => Math.random().toString(36).slice(2, 9);
+const pinStyle = i => `background:var(--p${i % 6})`;
+const lobbyOrder = r => Object.entries(r.players || {}).sort((a, b) => (a[1].t || 0) - (b[1].t || 0)).map(x => x[0]);
+const topOf = id => topCodes(listById(id));
+const randomList = not => { const o = LISTS.filter(x => x.id !== not); return o[Math.floor(Math.random() * o.length)].id; };
+function saveSetup() { const el = $('fname'); if (el) setup.fname = el.value.trim().slice(0, 16); store('ht10-setup', { fname: setup.fname, timer: setup.timer }); }
+const ACN = () => { const a = window.Histomingo && Histomingo.account; return a && a.user && a.name ? String(a.name).trim().slice(0, 16) : (Histomingo.party && Histomingo.party.name()) || ''; };
+function needName() { saveSetup(); const an = ACN(); if (an) { setup.fname = an; return false; } if (setup.fname) return false; toast("Type your name so your friends know who's playing.", 'bad'); const el = $('fname'); if (el) el.focus(); return true; }
+const SIGNED = () => !!(window.Histomingo && Histomingo.account && Histomingo.account.user);
+async function createRoom() {
+  if (!SIGNED() && !(Histomingo.party && Histomingo.party.on())) { Histomingo.account.signIn(); return; }
+  if (needName()) return;
+  if (!initFB()) { toast('Online play is not configured yet.', 'bad'); return; }
+  try {
+    let code = ''; for (let i = 0; i < 8; i++) { code = randRoom(); const ex = await db.ref('rooms/' + code).get(); if (!ex.exists()) break; }
+    await db.ref('rooms/' + code).set({ game: 'top10', v: ROOM_V, host: ME, created: TS(), cfg: { timer: 30 }, status: 'lobby', players: { [ME]: { name: setup.fname, t: TS(), on: true } } });
+    listenRoom(code);
+  } catch (e) { console.error(e); toast('Could not create the room.', 'bad'); }
+}
+async function joinRoom(raw) {
+  const code = (raw || '').toUpperCase().replace(/[^A-Z]/g, '');
+  if (code.length !== 4) { toast('Room codes have 4 letters.', 'bad'); return; }
+  if (needName()) return;
+  if (!initFB()) { toast('Online play is not configured yet.', 'bad'); return; }
+  if (joining) return; joining = true;
+  try {
+    let why = '';
+    const res = await db.ref('rooms/' + code).transaction(r => {
+      if (!r) return r;
+      if (r.game !== 'top10') { why = 'other'; return; }
+      const p = r.players || {};
+      if (!p[ME]) {
+        if (r.status !== 'lobby') { why = 'started'; return; }
+        if (Object.keys(p).length >= MAXP) { why = 'full'; return; }
+        p[ME] = { name: setup.fname, t: TS(), on: true }; r.players = p;
+      } else { p[ME].on = true; p[ME].name = setup.fname; }
+      return r;
+    });
+    if (!res.snapshot.exists()) toast('No room with that code.', 'bad');
+    else if (!res.committed) toast(why === 'other' ? 'Room belongs to another game.' : why === 'started' ? 'That game already started.' : 'Room is full.', 'bad');
+    else listenRoom(code);
+  } catch (e) { console.error(e); toast('Could not join the room.', 'bad'); }
+  finally { joining = false; }
+}
+function listenRoom(code) {
+  unlisten(); roomCode = code; seenEv = null; firstSync = true; Histomingo.room.remember('ht10-room', code);
+  roomRef = db.ref('rooms/' + code);
+  db.ref('rooms/' + code + '/players/' + ME + '/on').onDisconnect().set(false);
+  roomRef.on('value', s => {
+    const r = s.val();
+    if (!r) { toast('The room closed.'); cleanRoom(); render(); return; }
+    room = r; syncOnline(r);
+  });
+}
+function unlisten() { clearInterval(tick); tick = null; if (roomRef) { try { db.ref('rooms/' + roomCode + '/players/' + ME + '/on').onDisconnect().cancel(); roomRef.off(); } catch (e) {} } roomRef = null; room = null; roomCode = null; }
+function cleanRoom() { unlisten(); Histomingo.room.forget('ht10-room'); query = ''; S = null; }
+async function leaveRoom() {
+  const ref = roomRef, host = room && room.host === ME;
+  if (ref) try { await ref.transaction(r => { if (!r || !r.players || !r.players[ME]) return r; if (r.status === 'lobby') { delete r.players[ME]; const rest = Object.keys(r.players); if (!rest.length) return null; if (host) r.host = lobbyOrder(r)[0]; } else { r.players[ME].on = false; const on = Object.values(r.players).some(p => p.on !== false); if (!on) return null; } return r; }); } catch (e) {}
+  cleanRoom(); view = 'friends'; render();
+}
+function syncOnline(r) {
+  if (r.status === 'lobby' || !r.list) { S = null; render(); return; }
+  const order = r.order || lobbyOrder(r), fd = r.found || {}, wr = r.wrong || {};
+  const byK = m => Object.entries(m).sort((a, b) => (a[1].k || 0) - (b[1].k || 0)).map(x => x[0]);
+  const players = order.map((pid, i) => {
+    const p = r.players[pid] || { name: '?', on: false }, sc = Object.values(fd).filter(x => x.o === i).length * 10, miss = Object.values(wr).filter(x => x.o === i).length;
+    return { pid, name: p.name, on: p.on !== false, score: sc, miss };
+  });
+  const me = order.indexOf(ME);
+  S = { mode: 'online', list: r.list, top: topOf(r.list), found: byK(fd), wrong: byK(wr), by: Object.fromEntries([...Object.entries(fd), ...Object.entries(wr)].map(([c, x]) => [c, x.o])), players, turn: r.turn || 0, timer: r.cfg.timer || 0, deadline: r.deadline || 0, over: r.status === 'over', me, host: r.host === ME };
+  S.won = S.found.length >= 10;
+  if (r.ev && r.ev.id !== seenEv) { if (!firstSync) { toast(r.ev.text, r.ev.kind); if (r.ev.kind === 'good' && r.ev.c) fresh = r.ev.c; } seenEv = r.ev.id; }
+  firstSync = false;
+  if (S.over || S.turn !== S.me) query = '';
+  clearInterval(tick); if (S.timer && !S.over) tick = setInterval(onTick, 250);
+  render();
+}
+function advance(r) {
+  const order = r.order, len = order.length; r.mc = (r.mc || 0) + 1;
+  if (Object.keys(r.found || {}).length >= 10 || (r.passes || 0) >= len || Object.keys(r.wrong || {}).length >= 5 * len) { r.status = 'over'; r.deadline = 0; return; }
+  const t = r.turn || 0; let next = -1;
+  for (let s = 1; s <= len && next < 0; s++) { const i = (t + s) % len; if ((r.players[order[i]] || {}).on !== false) next = i; }
+  if (next < 0) next = (t + 1) % len;
+  r.turn = next; r.deadline = r.cfg.timer ? now() + r.cfg.timer * 1000 : 0;
+}
+async function onlineGuess(code) {
+  const c = itemByCode[code]; let note = '';
+  if (unmeasured(listById(S.list), code)) { toast(c.n + ' does not qualify for this list: not a miss.'); return; }
+  try {
+    const res = await roomRef.transaction(r => {
+      if (!r) return r;
+      if (r.status !== 'playing') { note = 'over'; return; }
+      if (r.order[r.turn || 0] !== ME) { note = 'turn'; return; }
+      r.found = r.found || {}; r.wrong = r.wrong || {};
+      if (r.found[code] || r.wrong[code]) { note = 'tried'; return; }
+      const nm = (r.players[ME] || {}).name || 'Someone', top = topOf(r.list), i = top.indexOf(code);
+      if (i >= 0 && tailFull(listById(r.list), top, Object.keys(r.found), code)) { note = 'full'; return; }
+      r.k = (r.k || 0) + 1; r.passes = 0;
+      if (i >= 0) { r.found[code] = { o: r.turn || 0, k: r.k }; r.ev = { id: evId(), kind: 'good', c: code, text: `${nm}: ${c.n} is #${placeOf(listById(r.list), code)}.` }; }
+      else {
+        r.wrong[code] = { o: r.turn || 0, k: r.k };
+        const k = placeOf(listById(r.list), code) - 1;
+        r.ev = { id: evId(), kind: 'bad', text: `${nm}: ${c.n} is not in the top 10${k >= 0 ? ` (#${k + 1})` : ''}.` };
+      }
+      advance(r); return r;
+    });
+    if (!res.committed) toast(note === 'turn' ? 'Not your turn any more.' : note === 'tried' ? c.n + ' was already named.' : note === 'full' ? 'That tied slot is already filled.' : 'The game is over.', 'bad');
+  } catch (e) { console.error(e); toast('Answer did not go through.', 'bad'); }
+}
+async function onlineAct(kind) {
+  try {
+    await roomRef.transaction(r => {
+      if (!r) return r;
+      const nm = (r.players[ME] || {}).name || 'Someone', cur = r.order && r.order[r.turn || 0];
+      if (kind === 'pass') { if (r.status !== 'playing' || cur !== ME) return; r.passes = (r.passes || 0) + 1; r.ev = { id: evId(), kind: '', text: nm + ' passed.' }; advance(r); return r; }
+      if (kind === 'skip') { if (r.status !== 'playing' || !cur || (r.players[cur] || {}).on !== false) return; r.passes = (r.passes || 0) + 1; r.ev = { id: evId(), kind: '', text: ((r.players[cur] || {}).name || 'Someone') + ' is offline: turn skipped.' }; advance(r); return r; }
+      if (kind === 'end') { if (r.status !== 'playing' || r.host !== ME) return; r.status = 'over'; r.deadline = 0; r.ev = { id: evId(), kind: '', text: nm + ' ended the game.' }; return r; }
+      if (kind === 'start' || kind === 'rematch') {
+        if (r.host !== ME) return;
+        const order = (kind === 'start' ? lobbyOrder(r) : (r.order || lobbyOrder(r))).filter(pid => r.players[pid] && (kind === 'start' || r.players[pid].on !== false));
+        if (order.length < 2) return;
+        r.order = order; r.list = randomList(r.list); r.v = ROOM_V; r.found = null; r.wrong = null; r.lives = null; r.k = 0; r.passes = 0; r.mc = 0; r.turn = Math.floor(Math.random() * order.length); r.status = 'playing';
+        r.deadline = r.cfg.timer ? now() + r.cfg.timer * 1000 : 0;
+        r.ev = { id: evId(), kind: '', text: (kind === 'start' ? 'Game on. ' : 'Rematch: a new list. ') + r.players[order[r.turn]].name + ' starts.' }; return r;
+      }
+      if (kind === 'lobby') { if (r.host !== ME) return; r.status = 'lobby'; r.order = null; r.list = null; r.found = null; r.wrong = null; r.lives = null; r.deadline = 0; return r; }
+    });
+  } catch (e) { console.error(e); toast('Action did not go through.', 'bad'); }
+}
+async function tryTimeout(turn, deadline) {
+  if (!roomRef || tryTimeout.busy === deadline) return; tryTimeout.busy = deadline;
+  try { await roomRef.transaction(r => { if (!r) return r; if (r.status !== 'playing' || (r.turn || 0) !== turn || r.deadline !== deadline || now() < deadline) return; r.passes = (r.passes || 0) + 1; r.ev = { id: evId(), kind: 'bad', text: "Time's up for " + ((r.players[r.order[turn]] || {}).name || 'someone') + '.' }; advance(r); return r; }); } catch (e) {}
+}
+function onTick() {
+  if (!S || S.mode !== 'online' || S.over || !S.timer) { clearInterval(tick); return; }
+  const left = S.deadline - now(), bar = document.querySelector('.tbar'), sub = $('tleft');
+  if (bar) { bar.style.width = Math.max(0, left / (S.timer * 1000) * 100) + '%'; bar.classList.toggle('low', left <= 5000); }
+  if (sub) sub.textContent = Histomingo.mmss(left);
+  if (left <= -400) tryTimeout(S.turn, S.deadline);
+}
+
+const t10Average = h => { const days = Object.keys(h); return days.length ? EU(days.reduce((x, k) => x + h[k].f, 0) / days.length, 1) + '/10' : '–'; };
+function statsHTML() { const h = load('ht10-hist', {}); return statTiles(Object.keys(h).length, t10Average(h), streakOf(h)); }
+function myStatsHTML() {
+  const h = load('ht10-hist', {}), so = load('ht10-solo', null) || { n: 0 }, fr = friendsOf('ht10-friends');
+  return statsPageHTML({
+    game: 'Top 10', hist: h, unit: 'list', avg: t10Average(h), lbs: d => [{ path: 'lb/top10', dates: d }], num: k => 'List #' + dayNum(k, T10_FIRST),
+    solo: { n: so.n, unit: 'list', medal: (so.best || 0) + '/10', stats: [[(so.best || 0) + '/10', 'best'], [so.p || 0, 'perfect'], [so.n ? EU(so.f / so.n, 1) : 0, 'average']] },
+    friends: Object.assign(fr, { third: [fr.best, 'best'] })
+  });
+}
+const dateLabel = k => new Date(k + 'T12:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+const srcHTML = '';
+function askHTML() {
+  const l = listById(S.list);
+  return `<p class="t10q">${(t => { const i = t.lastIndexOf(' '); return esc(t.slice(0, i + 1)) + '<span style="white-space:nowrap">' + esc(t.slice(i + 1)); })(l.title)}<button class="ib t10i" id="t10info" aria-label="What does this list mean?">i</button></span></p>${S.top.length > 10 ? `<p class="hint" style="margin:0">${(t => `${t.g.length} entries are tied at #${t.p}: ${t.n > 1 ? 'any ' + t.n + ' of them count' : t.g.length > 2 ? 'any one counts' : 'either counts'}.`)(tail(l, S.top))}</p>` : ''}`;
+}
+const phFor = l => l.kind === 'figures' ? 'Type a historical figure…' : l.kind === 'events' ? 'Type a historical event…' : l.kind === 'monarchs' ? 'Type a monarch…' : 'Type an empire…';
+function controlsHTML() {
+  if (S.over) return '';
+  const l = listById(S.list), on = S.mode === 'online', mine = !on || S.turn === S.me;
+  if (KB) return `<div class="kbgu">${mine ? askBtnHTML(phFor(l)) : ''}${on && mine ? '<button class="ghost" id="opass">Pass</button>' : ''}</div>`;
+  if (!mine) return '';
+  return `<section class="panel t10ask"><div class="t10in"><input id="q" placeholder="${phFor(l)}" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(query)}" aria-label="${phFor(l)}"><ul class="sugg" id="sugg">${suggHTML()}</ul></div>${on ? '<button class="ghost" id="opass" style="align-self:flex-start">Pass</button>' : ''}</section>`;
+}
+const KB = SHEETS;
+function listHTML() {
+  const l = listById(S.list), r = ranking(l), val = Object.fromEntries(r.map(x => [x.c, x.v])), on = S.mode === 'online';
+  const who = c => on && S.by[c] != null && S.players[S.by[c]] ? S.players[S.by[c]].name : '', pc = c => `--pc:var(--p${S.by[c] % 6})`;
+  const half = 5, ask = KB && !S.over && (!on || S.turn === S.me), t = tail(l, S.top);
+  const rows = [], more = [];
+  [...new Set(S.top.map(c => placeOf(l, c)))].forEach(p => {
+    const g = S.top.filter(c => placeOf(l, c) === p), gf = S.found.filter(c => g.includes(c)), gm = g.filter(c => !gf.includes(c)), n = p === t.p ? t.n : g.length;
+    for (let k = 0; k < n; k++) rows.push(gf[k] || (S.over ? gm[k - gf.length] : null) || null);
+    if (S.over) more.push(...gm.slice(Math.max(0, n - gf.length)));
+  });
+  let h = `<ol class="t10list" style="--rows:${half}">${rows.map((c, i) => {
+    if (!c) return `<li class="${i >= half ? ' c2' : ''}${i === half ? ' c2top' : ''}"${ask ? ' data-ask' : ''}><span class="rk">${i + 1}</span><span class="nm"></span></li>`;
+    const f = S.found.includes(c), show = f || S.over, co = itemByCode[c];
+    return `<li class="${f ? 'on' : S.over ? 'miss' : ''}${f && on ? ' by' : ''}${fresh === c ? ' new' : ''}${i >= half ? ' c2' : ''}${i === half ? ' c2top' : ''}"${ask && !f ? ' data-ask' : ''}${f && on ? ` style="${pc(c)};background:var(--p${S.by[c] % 6}-soft)" title="${esc(who(c))}"` : ''}><span class="rk">${i + 1}</span><span class="nm">${show ? `<span class="ebadge">${esc(co.badge)}</span>${esc(co.n)}` : ''}</span>${show ? `<span class="val">${esc(l.fmt(val[c]))}</span>` : ''}</li>`;
+  }).join('')}</ol>${more.length ? `<p class="hint" style="margin:8px 0 0;text-align:center">Also #${t.p}: ${more.map(c => esc(itemByCode[c].n)).join(', ')}.</p>` : ''}`;
+  fresh = null; return h;
+}
+function noFigure(l, code) {
+  return 'outside filter';
+}
+const unmeasured = (l, code) => placeOf(l, code) === 0;
+function wrongsHTML() {
+  const l = listById(S.list), r = ranking(l), val = Object.fromEntries(r.map(x => [x.c, x.v])), on = S.mode === 'online';
+  const who = c => on && S.by[c] != null && S.players[S.by[c]] ? S.players[S.by[c]].name : '', pc = c => `--pc:var(--p${S.by[c] % 6})`;
+  let h = '';
+  if (S.wrong.length) {
+    const ws = S.wrong.map(c => ({ c, p: placeOf(l, c) })).sort((a, b) => (a.p || 1e9) - (b.p || 1e9));
+    h += `<div class="wrongs">Not in the top 10:<div class="wl">${ws.map(({ c, p }) => `<span class="w"${on ? ` style="${pc(c)}" title="${esc(who(c))}"` : ''}><b class="wr">${p ? '#' + p : '–'}</b><span class="wn">${esc(itemByCode[c].n)}</span><small>${p ? esc(l.fmt(val[c])) : noFigure(l, c)}</small></span>`).join('')}</div></div>`;
+  }
+  return h;
+}
+const quickRules = extra => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Name the ten historical entries in any order. A wrong pick costs one of your ${LIVES} lives. 10 ${!S || S.mode === 'daily' ? 'yrs' : 'points'} per match.${extra || ''}</p></section>`;
+function homeHTML() {
+  const key = todayKey(), num = dayNum(key, T10_FIRST), d = dailySaved(), h = load('ht10-hist', {}), days = Object.keys(h);
+  let daily;
+  if (d && d.over) daily = `<button class="hcard" id="daily"><span class="hm">Today's list #${num} · done</span><span class="dsum"><span class="dsq" style="grid-template-columns:repeat(5,1fr)" aria-hidden="true">${tiles(d).map(on => `<i class="${on ? 'on' : ''}"></i>`).join('')}</span><span class="dtxt"><span class="ht">${d.found.length} of 10</span><span class="hs">${d.won ? `${d.lives} li${d.lives === 1 ? 'fe' : 'ves'} left` : 'entries found'}</span></span>${dstatsHTML(streakOf(h), days.length, t10Average(h))}</span><span class="hs">Tap to see the full list and share your result.</span><span class="hm">Next list in ${nextIn()}</span></button>`;
+  else {
+    const g = dailyGame(), l = listById(g.list);
+    daily = `<button class="hcard ac" id="daily"><span class="hm">#${num} · ${dateLabel(key)}</span><span class="ht">Today's list</span><span class="hs">${d ? `You started it: ${d.found.length} of 10 found. Tap to continue.` : 'The same ranking for everyone, one try. Tap to start.'}</span><span class="t10q">${esc(l.title)}</span><span class="t10meta">10 places to find · ${LIVES} lives</span></button>`;
+  }
+  const st = Histomingo.streak();
+  const hi = d && d.over ? Histomingo.hello(d.found.length ? 'happy' : 'sad', d.found.length ? 'Stamped for today.' + (st > 1 ? ' ' + st + '-day streak.' : '') : 'Rough jump today.', `Today's list is done. Next one in ${nextIn()}.`)
+    : d ? Histomingo.hello('think', 'Your list is waiting.', 'Tap it to carry on. One try.')
+    : Histomingo.hello('pass', 'ChronoPass ready.', "Tap today's list to start. Every entry in the top 10 is a stamp.");
+  return header('Top <span>10</span>', '', true) + `<section class="home">${hi}${Histomingo.account.userHTML()}${daily}${d && d.over ? rankingHTML() : ''}</section>${quickRules('<button type="button" class="qhelp">How to play</button>')}`;
+}
+function goHome() { if (roomCode) { if (!confirm('Leave the room and go to the home screen?')) return; leaveRoom().then(() => { view = 'home'; render(); }); return; } view = 'home'; toastMsg = null; drawToast(); query = ''; typing = false; render(); window.scrollTo(0, 0); }
+function friendsHTML() { return header('Top <span>10</span>', ''); }
+if (Histomingo.party) Histomingo.party.game({ stats: (pos, p) => S && logFriends('ht10-friends', roomCode + ':' + S.list + ':' + (room && room.created || ''), pos, p), turns: () => room && room.mc || 0, points: () => S && S.mode === 'online' && S.players ? S.players.map(p => ({ n: p.name, p: p.score || 0 })) : [], room: () => roomCode, host: () => !!room && room.host === ME, lobby: () => !!room && room.status === 'lobby', count: () => room ? lobbyOrder(room).length : 0, names: () => room ? lobbyOrder(room).map(k => room.players[k].name) : [], create: createRoom, join: joinRoom, start: () => onlineAct('start') });
+function lobbyHTML() { return header('Top <span>10</span>', ''); }
+function onlineHTML() {
+  const cur = S.players[S.turn] || {};
+  let h = header('Top <span>10</span>', 'room ' + roomCode);
+  if (!S.over) {
+    const cell = Histomingo.tk;
+    const msg = moodHTML(tKey(), 'pass', S.turn === S.me ? 'Your turn' : cur.name + "'s turn", S.found.length + ' of 10 found. Name an entry in the top 10.');
+    const stub = S.players.map((p, i) => `<div class="tk-c pl${i === S.turn ? ' on' : ''}${!p.on ? ' off' : ''}"><i><span class="pin" style="${pinStyle(i)}"></span>${esc(p.name)}</i><b>${p.score}</b></div>`).join('')
+      + (S.timer ? cell('Time', `<span id="tleft">${Histomingo.mmss(S.deadline - now())}</span>`) : '');
+    h += Histomingo.ticket(msg, stub, { timer: S.timer, color: `var(--p${S.turn % 6})`, mode: 'friends' });
+  } else h += `<div class="scores">${S.players.map((p, i) => `<span class="chip ${!p.on ? 'off' : ''}"><span class="pin" style="${pinStyle(i)}"></span>${esc(p.name)} <b>${p.score}</b></span>`).join('')}</div>`;
+  if (S.over) {
+    const l = listById(S.list), mineOf = i => S.found.filter(c => S.by[c] === i);
+    const rk = S.players.map((p, i) => { const f = mineOf(i), fi = S.found.findIndex(c => S.by[c] === i); return { ...p, i, pl: f.reduce((t, c) => t + placeOf(l, c), 0), first: fi < 0 ? 1e9 : fi }; })
+      .sort((a, b) => b.score - a.score || a.miss - b.miss || a.pl - b.pl || a.first - b.first), best = rk[0], nx = rk[1];
+    const tie = !!nx && nx.score === best.score && nx.miss === best.miss && nx.pl === best.pl && nx.first === best.first;
+    if (Histomingo.party) Histomingo.party.result(rk.map(p => ({ n: p.name, p: p.score })));
+    const mine = S.players[S.me]; if (mine) logFriends('ht10-friends', roomCode + ':' + S.list + ':' + (room && room.created || ''), 1 + rk.findIndex(p => p.i === S.me), mine.score);
+    h += `<section class="panel"><span class="label">Room ${roomCode}</span><p class="big">${tie ? "It's a tie" : esc(best.name) + ' wins'}</p><p class="hint">${S.won ? 'All ten found.' : `${S.found.length} of 10 found.`} ${rk.map(p => `${esc(p.name)} ${p.score}`).join(' · ')}</p>${S.host ? `<div class="row-btns"><button class="primary" id="orematch" style="flex:1">Rematch</button><button class="ghost" id="olobby" style="flex:1">Back to room</button></div>` : ''}</section>`;
+  }
+  if (!S.over && !cur.on && S.turn !== S.me) h += `<button class="ghost" id="oskip">${esc(cur.name)} is offline: skip their turn</button>`;
+  h += `<section class="t10card"><div class="t10cq">${askHTML()}</div>${listHTML()}</section>${controlsHTML()}${wrongsHTML()}`;
+  h += `<div class="row-btns">${S.host && !S.over ? '<button class="ghost" id="oend" style="flex:1">End game</button>' : ''}<button class="ghost" id="leave" style="flex:1">Leave room</button></div>`;
+  return h;
+}
+function render() {
+  if (view === 'home') { openDaily(); return; }
+  if (!TESTDAY && !roomCode && (view === 'home' || view === 'game' && S && S.mode === 'daily')) { const d = dailySaved(); if (!(d && d.over)) Histomingo.clock.start('top10', todayKey()); }
+  if (S && S.mode !== 'online') watchResult(tKey(), S.over);
+  if (roomCode && room) { app.innerHTML = S && S.mode === 'online' ? onlineHTML() : lobbyHTML(); bind(); return; }
+  if (view === 'home') { app.innerHTML = homeHTML(); bind(); return; }
+  if (view === 'friends') { app.innerHTML = friendsHTML(); bind(); return; }
+  if (view === 'solo') { openSolo(); return; }
+  if (view === 'archive') { app.innerHTML = archiveView(); bind(); return; }
+  const l = listById(S && S.list);
+  if (!S || !l) { app.innerHTML = header('Top <span>10</span>', '') + `<section class="panel"><p class="hint">Could not load the list. Try again later.</p></section>`; bind(); return; }
+  let h = header('Top <span>10</span>', S.mode === 'daily' ? 'Daily #' + S.num : S.mode === 'archive' ? 'Archive ' + Histomingo.archNo(S.num) : '', 0, S.mode === 'free');
+  const cell = Histomingo.tk, tk = () => Histomingo.ticket(moodHTML(tKey(), 'pass', '10 stamps to win.', S.nolives ? 'In any order. Unlimited: play until you find them all.' : 'In any order. A wrong guess costs a life.'),
+    cell('Traveller', esc(Histomingo.traveller()), 'tk-name') + cell('Found', S.found.length + '/10') + (S.mode === 'daily' ? cell('yrs', Histomingo.YRS.top10(S.found.length, S.wrong.length), 'tk-pts') : cell('Points', Histomingo.YRS.top10(S.found.length, S.wrong.length), 'tk-pts')) + (S.nolives ? cell('Mistakes', S.wrong.length, 'tk-gs') : cell('Lives', livesHTML(S.lives, LIVES), 'tk-gs')), { mode: S.mode === 'free' ? 'practice' : S.mode, num: S.num });
+  const g = $('t10game'), q = $('q');
+  if (!S.over && g && g.dataset.k === tKey() && q) {
+    const y = q.getBoundingClientRect().top;
+    $('t10tk').innerHTML = tk(); $('t10ls').innerHTML = listHTML(); $('t10wr').innerHTML = wrongsHTML();
+    if (q.value !== query) q.value = query; drawSugg();
+    const dy = q.getBoundingClientRect().top - y; if (dy) window.scrollBy(0, dy); return;
+  }
+  const card = `<section class="t10card"><div class="t10cq">${askHTML()}</div><div id="t10ls" style="display:contents">${listHTML()}</div></section>`;
+  if (S.over && (S.mode === 'daily' || S.mode === 'free' || S.mode === 'archive')) {
+    app.innerHTML = h + resultHTML(card + `<div id="t10wr" style="display:contents">${wrongsHTML()}</div>`) + (S.mode === 'daily' ? rankingHTML() : '');
+    bind(); return;
+  }
+  if (S.over) h += resultHTML();
+  else h += `<div id="t10tk" style="display:contents">${tk()}</div>`;
+  h += card + (S.over && S.mode === 'daily' ? rankingHTML() : '') + controlsHTML() + `<div id="t10wr" style="display:contents">${wrongsHTML()}</div>` + (S.over ? '' : '<div class="t10gu" style="display:flex;justify-content:center">' + giveUpHTML() + '</div>');
+  if (!S.over) h += quickRules('<button type="button" class="qhelp">How to play</button>') + `<i id="t10game" data-k="${esc(tKey())}" hidden></i>`;
+  app.innerHTML = h; bind();
+}
+function verdict() {
+  const f = S.found.length;
+  return S.won ? (!S.wrong.length ? { pose: 'happy', t: 'Full page. Perfect ten.', s: S.nolives ? 'Not a single mistake.' : 'Not a single life lost.' } : { pose: 'happy', t: 'Verified. All ten.', s: livesTxt() })
+    : f >= 6 ? { pose: 'think', t: 'So close. ' + f + ' of 10.', s: S.nolives ? 'The full list is below.' : 'No lives left. The full list is below.' } : { pose: 'sad', t: 'Rough jump, this one.', s: f + ' of 10 found. The full list is below.' };
+}
+function resultHTML(body) {
+  if (S.mode === 'daily') return `${Histomingo.doneTicket('top10', S.num, S.found.length + ' of 10', 'next in ' + nextIn(), body)}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns">${nextGameBtn('top10')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
+  if (S.mode === 'archive' && body !== undefined) return `${Histomingo.archTicket({ id: 'top10', num: S.num, day: S.date, state: S, score: S.found.length + ' of 10', detail: S.wrong.length + ' mistake' + (S.wrong.length === 1 ? '' : 's'), body })}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  if (S.mode === 'free') {
+    const st = load('ht10-solo', { n: 0 }), m = S.wrong.length;
+    return `${Histomingo.soloTicket({ id: 'top10', what: S.nolives ? 'Unlimited' : LIVES + ' lives', score: S.found.length + ' of 10', best: 'Best: ' + Math.max(st.best || 0, S.found.length) + ' of 10', detail: m + ' mistake' + (m === 1 ? '' : 's'), body })}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="again" style="flex:1">New list</button>${SHARE_BTN.replace('Share result', 'Share')}</div>`;
+  }
+  return `<section class="panel"><span class="label">Practice</span><p class="big">${S.found.length} of 10</p></section>`;
+}
+const rankingHTML = () => Histomingo.account.rankingHTML('top10', { what: 'list', score: r => [EU(Histomingo.rowYrs('top10', r, todayKey())) + ' yrs', r.s + '/10' + (r.s >= 10 && !r.m ? ' +20' : '')] });
+Histomingo.account.onChange((why, t) => { if (why === 'adopt' && S && S.mode === 'daily') { const d = dailySaved(); if (d) S = d; } if (!t && !roomCode && (view === 'home' || view === 'game' && S && S.over)) render(); });
+function rulesHTML() {
+  return `<h3>The idea</h3><ul>
+  <li>A historical Top 10 ranking — from largest empires and longest-reigning monarchs to earliest scientists, landmark battles, and revolutions.</li>
+  <li>Name all ten in any order. Each one you find fills its ranked place with its value.</li></ul>
+  <h3>How to play</h3><ul>
+  <li>Start typing a historical figure, event, empire, or monarch and select it from the matching list.</li>
+  <li>A wrong answer outside the top 10 costs one of your <b>${LIVES} lives</b> and shows where it ranks.</li></ul>
+  <h3>Points</h3><ul>
+  <li>10 yrs for every entry you find (all ten: 100 yrs). <b>Perfect game</b> (no lives lost): +20 bonus.</li></ul>`;
+}
+function drawSugg() { const u = $('sugg'); if (u) { u.innerHTML = suggHTML(); u.querySelectorAll('[data-g]').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => guess(b.dataset.g); }); } }
+function bind() {
+  Histomingo.where(roomCode || view === 'friends' ? 'friends' : view === 'solo' || view === 'game' && S && S.mode === 'free' ? 'solo' : '');
+  if ($('daily')) $('daily').onclick = openDaily;
+  app.querySelectorAll('[data-go="free"]').forEach(b => b.onclick = openSolo);
+  if ($('playsolo')) $('playsolo').onclick = openSolo;
+  if ($('soloback')) $('soloback').onclick = openSolo;
+  if ($('archback')) $('archback').onclick = toArchive;
+  app.querySelectorAll('[data-arch]').forEach(b => b.onclick = () => playArchive(b.dataset.arch));
+  if ($('home')) $('home').onclick = toHub;
+  if ($('rules')) $('rules').onclick = () => dialog('How to play', rulesHTML());
+  bindGiveUp(() => { if (!S || S.over || S.mode === 'online') return; S.over = true; query = ''; typing = false; if (view === 'home') view = 'game'; save(); render(); window.scrollTo(0, 0); });
+  if ($('t10info')) $('t10info').onclick = () => { const l = listById(S.list); dialog('About this list', explainHTML(l)); };
+  document.body.classList.toggle('kbon', !!(KB && S && !S.over && document.querySelector('.t10list')));
+  bindAsk($('askbtn') && S ? {
+    key: tKey() + ':' + (S.turn || 0),
+    head: `${esc(listById(S.list).title)} <i>${S.found.length} of 10 found</i>`, back: 'Back to list', ph: phFor(listById(S.list)),
+    sugg: t => { query = t; return suggHTML(); }, first: t => { query = t; const m = matches(t).filter(c => !S.found.includes(c.c) && !S.wrong.includes(c.c)); return m[0] && m[0].c; }, pick: guess
+  } : null);
+  const q = $('q');
+  if (q) {
+    q.oninput = e => { query = e.target.value; drawSugg(); };
+    q.onkeydown = e => { if (e.key === 'Enter') { const m = matches(query).filter(c => !S.found.includes(c.c) && !S.wrong.includes(c.c)); if (m[0]) guess(m[0].c); } };
+    drawSugg();
+    if (query || typing || view !== 'home') setTimeout(() => { q.focus({ preventScroll: true }); q.setSelectionRange(q.value.length, q.value.length); }, 0);
+  }
+  if ($('copy')) $('copy').onclick = () => share(shareMessage());
+  if ($('again')) $('again').onclick = () => openFree(null, true);
+  if ($('leave')) $('leave').onclick = () => { if (S && S.mode === 'online' && !S.over && !confirm('Leave the room?')) return; leaveRoom(); };
+  if ($('orematch')) $('orematch').onclick = () => onlineAct('rematch');
+  if ($('olobby')) $('olobby').onclick = () => onlineAct('lobby');
+  if ($('oend')) $('oend').onclick = () => { if (confirm('End the game for everyone?')) onlineAct('end'); };
+  if ($('opass')) $('opass').onclick = () => onlineAct('pass');
+  if ($('oskip')) $('oskip').onclick = () => onlineAct('skip');
+}
+(() => {
+  const ak = Histomingo.askedDay(T10_FIRST); if (ak) { openDay(ak); return; }
+  const id = TESTQ.get('l');
+  if (id && listById(id)) { openFree(id); try { history.replaceState(null, '', location.pathname); } catch (e) {} return; }
+  render();
+})();
+window.addEventListener('DOMContentLoaded', () => {
+  const code = Histomingo.room.saved('ht10-room');
+  if (!code || !(Histomingo.party && Histomingo.party.on()) || !initFB()) return;
+  db.ref('rooms/' + code).once('value').then(s => {
+    const r = s.val();
+    if (r && r.game === 'top10' && r.players && r.players[ME] && !roomCode && Histomingo.room.resume('ht10-room', r.status === 'over')) listenRoom(code);
+    else if (!roomCode) Histomingo.room.forget('ht10-room');
+  }).catch(() => {});
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && roomCode && room && Histomingo.room.stale(room.status === 'over')) { leaveRoom().then(() => { view = 'home'; render(); }); return; }
+  if (document.hidden || roomCode) return;
+  if (view === 'home') render(); else if (mode === 'daily' && S && S.mode === 'daily' && S.date !== todayKey()) openDaily();
+});
+</script>
+</body>
+</html>

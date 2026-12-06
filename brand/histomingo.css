@@ -1,0 +1,754 @@
+/* Geomingo: the brand shared by every game (geomingo.com/<game>/ loads ../brand/geomingo.css).
+   The look is travel paperwork: Mingo travels with a GeoPass and every right answer is a stamp in it.
+   1. tokens (Geomingo is dark only)  2. names the games' own styles already use, pointed at the tokens
+   3. brand components (gm-*)  4. the games' common pieces (panel, buttons, grid, sheet, menu…) in the brand's look.
+   Load it after the game's own styles. Change it here and every game follows. */
+
+/* ---------- 1. tokens ---------- */
+:root{
+  --bg:#0C1220; --page:#151E30; --guil:#1D2840; --ink:#E8ECEF; --muted:#9AA6B6; --line:#2A3650;
+  --cover:#0A1328; --cover-ink:#E9E3CF; --gold:#D4AD4B;
+  --coral:#F07884; --coral-deep:#D85C69; --coral-text:#F5939C; --on-coral:#16202F;
+  --red:#F06A72; --blue:#7FA2F0; --green:#5FC28F; --violet:#A98BE0; --clay:#C99B78;
+  --display:"Archivo","Arial Narrow",Impact,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --type:"Courier Prime","Courier New",ui-monospace,monospace;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 16px 36px -20px rgba(0,0,0,.85);
+  --scrim:rgba(8,12,22,.55);
+  --veil:rgba(4,7,14,.8); /* behind the Menu and every window: dark + blurred so the window stands out (Héctor 2026-11-16) */
+  color-scheme:dark;
+}
+
+/* ---------- 2. the names the games' styles use ---------- */
+:root{
+  --surface:var(--page); --paper:var(--page); --sheet:var(--page); --ink-2:var(--muted); --rule:var(--line);
+  --sea:var(--blue); --sea-soft:color-mix(in srgb,var(--blue) 13%,var(--page)); --good:var(--green); --bad:var(--red);
+  --bad-soft:color-mix(in srgb,var(--red) 13%,var(--page));
+  --ui:var(--body); --mono:var(--type);
+  /* earlier brand names, still used by a few page styles */
+  --flamingo:var(--coral); --flamingo-deep:var(--coral-deep); --flamingo-text:var(--coral-text); --on-flamingo:var(--on-coral);
+  --pink-soft:color-mix(in srgb,var(--coral) 15%,var(--page)); --lagoon:var(--blue); --lagoon-soft:var(--sea-soft); --on-lagoon:var(--page);
+  --leaf:var(--green); --leaf-text:var(--green); --sun:var(--gold); --sky:var(--blue); --sand:var(--page);
+  /* player and group colours: stamp inks */
+  --p0:var(--blue); --p1:var(--gold); --p2:var(--violet); --p3:#4CC3C3; --p4:var(--clay); --p5:#D77BD6;  /* players: never red or green, those mean wrong and right (Héctor 2026-11-22) */
+  --p0-soft:color-mix(in srgb,var(--p0) 18%,var(--page)); --p1-soft:color-mix(in srgb,var(--p1) 18%,var(--page));
+  --p2-soft:color-mix(in srgb,var(--p2) 24%,var(--page)); --p3-soft:color-mix(in srgb,var(--p3) 18%,var(--page));
+  --p4-soft:color-mix(in srgb,var(--p4) 18%,var(--page)); --p5-soft:color-mix(in srgb,var(--p5) 18%,var(--page));
+}
+
+/* ---------- base: a passport page, fine guilloche lines in the corner ---------- */
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background-color:var(--page);background-image:repeating-radial-gradient(circle at 115% -12%,transparent 0 14px,var(--guil) 14px 15px);background-attachment:fixed;background-size:100% 100vh;background-repeat:no-repeat;
+  color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+body::before{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:520px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px;gap:14px}
+.gm-lab{font-family:var(--type);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* Mingo (brand/mingo.js draws him as a Time Traveler; these colour his parts and follow the theme) */
+.mg-body{fill:var(--coral)} .mg-deep{fill:var(--coral-deep)} .mg-neck{stroke:var(--coral);fill:none}
+.mg-leg{stroke:var(--coral-deep);fill:none} .mg-beak{fill:#F6F1E4} .mg-tip{fill:#16202F} .mg-eye{fill:#16202F} .mg-eyel{stroke:#16202F;fill:none}
+.mg-pass{fill:#24365F} .mg-gold{fill:none;stroke:var(--gold)}
+.mg-strap{stroke:#5A3E28;fill:none} .mg-lens{fill:#7FA2F0;stroke:var(--gold)} .mg-brass{fill:var(--gold)}
+svg.mingo{display:block;flex-shrink:0;overflow:visible}
+
+/* ---------- 3. brand components ---------- */
+/* header: "‹ geomingo" back to all the games, the GeoPass, the account; then the game's own bar (name, trip, Menu) */
+.gm-top{display:flex;align-items:center;gap:8px;min-height:44px}
+.gm-spacer{flex:1}
+.gm-home{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 6px 0 2px;margin-left:-4px;border-radius:10px;color:var(--ink);text-decoration:none}
+.gm-home svg{stroke:var(--ink);flex:none}
+.gm-logo{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:-.01em;margin:0;line-height:1;color:var(--ink);white-space:nowrap}
+.gm-logo span{color:var(--coral-text)}
+.gm-home .gm-logo{font-size:22px}
+/* small "BETA" tag next to the logo while the site is in testing */
+.gm-top .gm-beta{flex-shrink:0;align-self:center;margin-left:2px;padding:2px 5px 1px;border:1px solid #F3D98B;border-radius:5px;color:#F3D98B;font:800 10px/1.3 var(--display);letter-spacing:.12em;white-space:nowrap}
+.gm-home .gm-beta{font-size:9px;padding:1px 4px 0}
+.gm-cd{display:flex;align-items:center;gap:10px}
+.gm-cd-l{font-family:var(--type);font-size:10px;line-height:1.35;letter-spacing:.12em;max-width:74px;text-transform:uppercase;color:var(--gold)}
+.gm-cd-b{display:flex;gap:6px;flex:1;min-width:0}
+.gm-cd-b span{line-height:1.25;text-align:center;border:1.5px solid var(--gold);border-radius:8px;padding:3px 4px;flex:1;min-width:0;max-width:56px}
+.gm-cd-b b{display:block;font-family:var(--type);font-size:18px;color:var(--gold);font-variant-numeric:tabular-nums}
+.gm-cd-b i{font-family:var(--type);font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* game headers on phones: logo + BETA + GeoPass + Sign in must fit in one row, so the GeoPass button keeps only its icon and count */
+@media (max-width:480px){.gm-top .gm-home~.gm-pass .gm-pw{display:none}}
+@media (max-width:400px){.gm-home .gm-logo{font-size:19px}.gm-home .gm-beta{font-size:8px;letter-spacing:.08em;padding:1px 3px 0}.gm-top .gm-acct:not(.me){padding:0 8px}.gm-top .gm-acct.me{padding-right:8px}}
+@media (max-width:380px){.gm-top>.gm-logo{font-size:24px!important}}
+@media (max-width:350px){.gm-top>.gm-logo{font-size:21px!important}.gm-home .gm-logo{font-size:17px}.gm-top{gap:6px}}
+.gm-pass{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 8px;border-radius:10px;border:0;background:var(--cover);color:var(--cover-ink);cursor:pointer;
+  font-family:var(--display);font-weight:800;font-stretch:110%;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.gm-pass i{width:18px;height:24px;border-radius:3px;border:1.5px solid var(--gold);display:grid;place-items:center;font-style:normal;color:var(--gold);font-size:9px;letter-spacing:0}
+.gm-pass b{font-family:var(--type);font-weight:700;letter-spacing:0;color:var(--gold);font-size:13px}
+@media (max-width:350px){.gm-pass .gm-pw{display:none}}
+/* game header on phones: the km now say "km" (Héctor 2026-11-17), so the small ✦ box gives way to keep big totals on one line */
+@media (max-width:400px){.gm-top .gm-home~.gm-pass{gap:0;padding:6px 8px}.gm-top .gm-home~.gm-pass i{display:none}.gm-top .gm-home~.gm-pass b{font-size:12px}}
+.gm-bar{display:flex;align-items:center;gap:10px;min-height:44px}
+.gm-title{margin:0;font-family:var(--display);font-weight:900;font-stretch:90%;font-size:28px;line-height:1;text-transform:uppercase;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;min-width:0}
+.gm-title small{font-family:var(--type);font-weight:400;font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;font-stretch:100%;white-space:nowrap}
+/* the game's Menu button: just the ☰ icon, so the game name and its trip line fit on one line */
+/* today's finished daily: "Trip 1 · Daily #31" is in the ticket's gold strip, so not under the game's name */
+body:has(.gm-done) .gm-title small{display:none}
+/* today's game, the archive and Practice: the trip and number are in the ticket's strip, not under the name (Héctor 2026-11-15) */
+body:has(.ticket .tk-mode.daily,.ticket .tk-mode.practice) .gm-title small{display:none}
+.gm-bar #menu{font-size:0;gap:0;padding:0 12px;min-width:46px;justify-content:center}
+
+/* Mingo says something: he appears when something happens */
+.gm-hello{display:flex;align-items:flex-end;gap:6px}
+.gm-bubble{flex:1;min-width:0;margin-bottom:14px;padding:10px 12px;border-radius:12px 12px 12px 3px;background:var(--page);border:1px solid var(--ink);display:flex;flex-direction:column;gap:1px}
+.gm-bubble b{font-family:var(--display);font-weight:800;font-stretch:92%;font-size:17px;text-transform:uppercase;letter-spacing:.02em;line-height:1.15}
+.gm-bubble span{font-size:14px;color:var(--muted)}
+.gm-bubble.good b{color:var(--green)} .gm-bubble.bad b{color:var(--red)}
+.gm-bubble.pop{animation:gm-pop .3s ease}
+/* the in-game ticket (Geomingo.ticket): Mingo's message on top, a tear line, then the stub with the game's numbers */
+/* a lighter navy than the page with a gold edge, so it stands out like a real ticket (dark only) */
+.ticket{background:#1F2B45;border:1.5px solid var(--gold);border-radius:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.ticket .gm-hello{padding:12px 14px 4px;align-items:center;gap:8px}
+.ticket .gm-bubble{margin:0;padding:0;border:0;border-radius:0;background:none}
+.ticket .gm-bubble b{font-size:19px}
+.tk-tear{border-top:2px dashed color-mix(in srgb,var(--gold) 45%,transparent);margin:6px 14px 0;position:relative}
+.tk-tear::before,.tk-tear::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1.5px solid var(--gold)}
+.tk-tear::before{left:-25px}.tk-tear::after{right:-25px}
+/* the mode strip on top of the ticket: gold for the daily (it counts), Mingo pink (coral) for practice and the archive, like the Solo result */
+.tk-mode{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 14px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.tk-mode span{overflow:hidden;text-overflow:ellipsis}
+/* the strip also holds the trip now: a little tighter on narrow phones so it fits on one line */
+@media (max-width:400px){.tk-mode{letter-spacing:.05em;padding:6px 12px}}
+/* today's result: the gold ticket with the score (doneTicket), then Next trip and Share */
+.gm-done-c{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 14px}
+.gm-done-c .big{font-size:30px;margin:0;white-space:nowrap}
+.gm-done-s{margin:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;color:var(--muted);font-size:13px;min-width:0}
+.gm-done-s span{white-space:nowrap}
+.gm-done-f{display:flex;justify-content:space-between;gap:12px;margin:-4px 16px 14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+.gm-done-f span{display:block;font-family:var(--type);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gm-done-f b{display:block;font-family:var(--display);font-weight:800;font-size:20px;color:var(--gold);white-space:nowrap}
+.gm-done-f .r{text-align:right}
+.gm-done-s b{color:var(--gold);font-family:var(--display);font-weight:800;font-size:18px}
+/* the day's answers inside the same ticket, under the tear line: no second box, rows split by thin lines, points green or red */
+.gm-done-a{padding:12px 14px 14px}
+.gm-done-a>section,.gm-done-a .panel{background:none;border:0;box-shadow:none;padding:0;margin:0;border-radius:0}
+.gm-done-a>.panel:not(.play){gap:0}
+.gm-done-a .label{margin:0 0 4px}
+.gm-done-a :is(.frow,.reveal){background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}
+.gm-done-a :is(.frow,.reveal):last-child{border-bottom:0}
+.gm-done-a :is(.frow,.reveal) .rpts{color:var(--green);font-weight:700}
+.gm-done-a :is(.frow,.reveal).wrong .rpts{color:var(--red)}
+.gm-done-a .flist{gap:0}
+.gm-done-btns{display:flex;gap:8px;align-items:stretch}
+.gm-done-btns>.primary{min-height:50px;margin:0}
+.gm-done-btns>.primary:first-child{flex:1}
+.gm-done-btns>.sharebig{width:auto;flex:none;padding:0 14px;gap:8px;font-size:15px}
+/* Next trip (or Back to menu) in gold, like the daily ticket: one colour for today's game */
+.gm-done-btns>.primary:not(.sharebig){background:var(--gold);color:#16202F;box-shadow:none}
+/* a finished Solo game: the same ticket and buttons in Mingo pink (soloTicket) */
+.ticket.tk-pink{border-color:var(--coral)}
+.tk-pink .tk-mode{background:var(--coral);color:#16202F}
+.tk-pink .tk-tear{border-top-color:color-mix(in srgb,var(--coral) 45%,transparent)}
+.tk-pink .tk-tear::before,.tk-pink .tk-tear::after{border-color:var(--coral)}
+.tk-pink .gm-done-s b{color:var(--coral-text)}
+.gm-solo-btns>.primary:not(.sharebig){background:var(--coral);color:var(--on-coral)}
+.gm-solo-btns>.sharebig{border-color:var(--coral);color:var(--coral-text)}
+.tk-mode.daily{background:var(--gold);color:#16202F}
+.tk-mode.practice{background:var(--coral);color:#16202F}
+.ticket.tk-practice{border-color:var(--coral)}
+.ticket.tk-practice .tk-tear{border-top-color:color-mix(in srgb,var(--coral) 45%,transparent)}
+.ticket.tk-practice .tk-tear::before,.ticket.tk-practice .tk-tear::after{border-color:var(--coral)}
+/* With friends: the blue Practice used before (Héctor 2026-11-15) */
+.tk-mode.friends{background:var(--blue);color:#0C1220}
+.ticket.tk-friends{border-color:var(--blue)}
+.ticket.tk-friends .tk-tear{border-top-color:color-mix(in srgb,var(--blue) 50%,transparent)}
+.ticket.tk-friends .tk-tear::before,.ticket.tk-friends .tk-tear::after{border-color:var(--blue)}
+.tk-stub{display:flex;flex-wrap:wrap;gap:6px 4px;padding:8px 6px 10px}
+.tk-c{flex:1 1 auto;min-width:58px;display:flex;flex-direction:column;gap:2px;padding:4px 8px;border-radius:8px;border:1px solid transparent}
+.tk-c.tk-name{flex-grow:1.4;min-width:0;max-width:40%}
+.tk-c i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-2);text-transform:uppercase;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-c b{font-family:var(--display);font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-c.tk-pts b{color:var(--gold)}
+/* the ticket comes alive (idea 3 and 2, set by mingo.js): km going up get a small gold bump; a lost life drops off its dot */
+.tk-c b.gm-bump{display:inline-block;animation:gm-bump .45s ease}
+@keyframes gm-bump{40%{transform:scale(1.3);text-shadow:0 0 12px color-mix(in srgb,var(--gold) 70%,transparent)}}
+.tk-dots i{position:relative}
+.tk-dots i.gm-lose::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--coral);animation:gm-lose .7s .1s cubic-bezier(.5,0,.8,.4) both}
+@keyframes gm-lose{0%{transform:none}30%{transform:scale(1.5);background:var(--red)}100%{transform:translateY(22px) scale(.4);opacity:0}} .tk-c.tk-gs b{color:var(--coral)}
+.tk-c.pl{min-width:72px}
+.tk-c.pl i{text-transform:none;letter-spacing:.02em;font-size:12px}
+.tk-c.pl .pin{width:10px;height:10px}
+.tk-c.pl.on{border-color:var(--ink)} .tk-c.pl.off{opacity:.45}
+/* whose turn it is (With friends, Héctor 2026-11-17, option C1): everything in the blue of With friends, no player colours.
+   One line says whose turn it is with the clock (0:27) on its right, a thin blue line under it runs down with the time,
+   then the players as pills, the one playing with a blue edge. In the last 5 seconds only the clock pulses. */
+.ticket.tk-turn{border:1.5px solid var(--blue);box-shadow:var(--shadow)}
+.tk-sayrow{display:flex;align-items:center;gap:10px;padding-right:16px}
+.tk-sayrow>.gm-hello{flex:1;min-width:0}
+.tk-clock{flex:none;font-family:var(--mono);font-weight:700;font-size:26px;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1}
+.ticket:has(.tbar.low) .tk-clock{animation:tk-low .5s ease-in-out infinite alternate}
+@keyframes tk-low{to{opacity:.45}}
+.tk-track{position:relative;height:2px;margin:2px 14px 0;border-radius:2px;background:var(--line);overflow:hidden}
+.ticket .tk-track .tbar{position:absolute;left:0;top:0;bottom:auto;height:2px;background:var(--blue);border-radius:2px;transition:width .25s linear}
+.ticket.tk-turn .tk-stub{gap:6px;padding:12px 14px 14px}
+.ticket.tk-turn .tk-c.pl{flex:0 1 auto;min-width:0;flex-direction:row;align-items:center;gap:6px;padding:4px 11px;border:1px solid var(--line);border-radius:20px}
+.ticket.tk-turn .tk-c.pl i{font-family:var(--body);font-size:13px;letter-spacing:0;color:var(--ink-2)}
+.ticket.tk-turn .tk-c.pl b{font-size:15px}
+.ticket.tk-turn .tk-c.pl .pin{width:9px;height:9px}
+.ticket.tk-turn .tk-c.pl.on{border-color:var(--blue)}
+.ticket.tk-turn .tk-c.pl.on i{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){.ticket:has(.tbar.low) .tk-clock{animation:none}}
+/* With friends without turns (Silhouette's shared clock): the time bar in blue too */
+.ticket.tk-friends .tbar{background:var(--blue)}
+@keyframes gm-pop{0%{transform:translateY(4px);opacity:.4}100%{transform:none;opacity:1}}
+
+/* section heading (home page) */
+.gm-head{display:flex;flex-direction:column;gap:2px}
+.gm-head h2{margin:0;font-family:var(--display);font-weight:800;font-stretch:85%;font-size:30px;line-height:1;text-transform:uppercase}
+
+/* buttons: navy (main), coral (action), outline */
+.gm-big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 16px;border-radius:10px;border:0;background:var(--cover);color:var(--cover-ink);
+  font-family:var(--display);font-weight:800;font-stretch:95%;font-size:17px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;width:100%;text-decoration:none;text-align:center}
+.gm-big.pink,.gm-big.coral{background:var(--coral);color:var(--on-coral)}
+.gm-big.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.gm-big[disabled]{opacity:.45;cursor:default}
+.gm-note{text-align:center;font-size:12px;color:var(--muted);margin:0}
+.gm-text{background:none;border:0;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:44px;align-self:center}
+
+/* stamps: a right answer, inked on the page */
+.gm-stamp{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px;border:2.5px solid currentColor;border-radius:7px;text-align:center;line-height:1.02;opacity:.9;transform:rotate(var(--r,0deg));min-width:0}
+.gm-stamp b{font-family:var(--display);font-weight:900;font-stretch:80%;font-size:14px;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:manual}
+.gm-stamp small{font-family:var(--type);font-size:10px}
+.gm-stamp.today{animation:gm-thud .3s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes gm-thud{from{transform:scale(1.6) rotate(var(--r,0deg));opacity:0}to{transform:scale(1) rotate(var(--r,0deg));opacity:.9}}
+
+/* dialogs: result card, the GeoPass booklet */
+.gm-scrim{position:fixed;inset:0;background:var(--veil);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:45;display:flex;align-items:flex-end;justify-content:center}
+.gm-scrim.center{align-items:center;padding:16px}
+@keyframes gm-up{from{transform:translateY(12px);opacity:.5}to{transform:none;opacity:1}}
+.gm-res{width:100%;max-width:400px;background:var(--page);border-radius:16px;overflow:hidden;animation:gm-up .2s ease;max-height:100%;overflow-y:auto;box-shadow:var(--shadow)}
+.gm-band{background:var(--cover);color:var(--cover-ink);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.gm-band .gm-bico{color:var(--gold);flex-shrink:0}
+.gm-band b{font-family:var(--display);font-weight:800;font-stretch:115%;letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:var(--gold)}
+.gm-rbody{padding:18px;display:flex;flex-direction:column;gap:12px}
+
+/* the GeoPass (Héctor 2026-11-16): one dark page like the rest of Geomingo. Gold for km and levels, coral for countries,
+   each game's own colour on its visa, the tier colour (bronze, silver, gold, platinum) on its ring */
+.gp{width:100%;max-width:440px;max-height:100%;overflow:auto;border-radius:18px;padding:12px 14px 18px;background:var(--page);border:1px solid var(--line);box-shadow:var(--shadow);animation:gm-up .2s ease;box-sizing:border-box}
+.gp-bar{display:flex;align-items:center;gap:9px;padding:0 0 12px;position:sticky;top:-12px;z-index:2;background:var(--page);margin-top:-12px;padding-top:12px}
+.gp-emb{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:1.4;flex:none}
+.gp-bar b{font-family:var(--display);font-weight:900;font-stretch:118%;letter-spacing:.2em;color:var(--gold);font-size:15px}
+.gp-bar button{margin-left:auto}
+.gp-card{background:var(--guil);border:1px solid var(--line);border-radius:16px;padding:14px}
+.gp-who{display:flex;align-items:center;gap:12px}
+.gp-who b{display:block;font:800 20px var(--display);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gp-who>span{min-width:0}
+.gp-lab{display:block;font:12px var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.gp-lvl{display:block;font:900 12px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#F3D98B}
+.gp-km{margin-top:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.gp-km b{font:900 44px var(--display);color:#F3D98B;line-height:1}
+.gp-km span{font:500 16px var(--body);color:var(--ink)}
+.gp-bar2{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin:12px 0 6px}.gp-bar2 i{display:block;height:100%;background:var(--gold)}
+.gp-lad{display:flex;justify-content:space-between;gap:8px;font:700 11px var(--type);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gp-levels{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.gp-levels li{display:grid;grid-template-columns:22px 1fr auto auto;gap:8px;align-items:center;min-height:30px;padding:0 8px;border-radius:8px;color:var(--muted)}
+.gp-levels i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:900 10px var(--display);font-style:normal;box-sizing:border-box}
+.gp-levels b{font:700 13px var(--display);letter-spacing:.08em;text-transform:uppercase}
+.gp-levels em{font:12px var(--type);font-style:normal;grid-column:4}
+.gp-levels li.ok{color:var(--ink)}.gp-levels li.ok i{background:var(--gold);border-color:var(--gold);color:#16202F}
+.gp-levels li.me{background:color-mix(in srgb,var(--gold) 14%,transparent);color:#F3D98B}
+.gp-levels li.me i{background:var(--gold);border-color:var(--gold);color:#16202F}
+.gp-levels .you{font:700 10px var(--type);letter-spacing:.08em;text-transform:uppercase;border:1px solid #F3D98B;border-radius:6px;padding:1px 5px}
+.gp-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:14px;padding-top:12px;text-align:center}
+.gp-stats div+div{border-left:1px solid var(--line)}
+.gp-stats b{display:block;font:900 24px var(--display);color:var(--ink)}
+.gp-stats span{display:block;font-size:13px;color:var(--muted);line-height:1.2}
+.gp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:22px 2px 10px}
+.gp-h h4{margin:0;font:900 14px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.gp-h span{font:700 11px var(--type);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
+.gp-rule{font-size:14px;color:var(--muted);margin:-4px 2px 10px;line-height:1.4}
+.gp-rule b{color:var(--ink)}.gp-rule b.b{color:var(--blue)}
+.gp-card .gp-rule{margin:12px 0 0;font-size:13px}
+.gp-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.gp-wk span{font:700 10px var(--type);color:var(--muted);text-transform:uppercase}
+.gp-wk i{display:grid;place-items:center;width:30px;height:30px;margin:4px auto 0;border-radius:50%;border:2px solid var(--line);font:900 12px var(--display);font-style:normal;color:var(--muted);box-sizing:border-box}
+.gp-wk i.ok{background:var(--gold);border-color:var(--gold);color:#16202F}
+.gp-wk i.rest{border:2px dashed var(--blue);color:var(--blue)}
+.gp-wk i.tod{border-color:#F3D98B;color:#F3D98B}
+.gp-wk i.miss{border-color:transparent}
+.gp-goal{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.gp-goal:first-child{padding-top:0}.gp-goal:last-child{border:0;padding-bottom:0}
+.gp-goal>span:nth-child(2){min-width:0}
+.gp-ic{width:42px;height:42px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:grid;place-items:center;font:900 12px var(--display);box-sizing:border-box}
+.gp-ic.sm{font-size:9.5px}
+.gp-goal b{display:block;font:700 15px var(--body);color:var(--ink)}
+.gp-goal small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.gp-goal em{font:700 12px var(--type);color:var(--muted);font-style:normal;white-space:nowrap}
+.gp-pb{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.gp-pb i{display:block;height:100%;background:var(--c)}
+.gp-cont>div{display:grid;grid-template-columns:86px 1fr 46px;gap:8px;align-items:center;font-size:14px;color:var(--ink);padding:4px 0}
+.gp-cont i{height:7px;border-radius:4px;background:var(--line);overflow:hidden;display:block;position:relative}
+.gp-cont i u{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--coral) 38%,var(--line))}
+.gp-cont i s{position:absolute;left:0;top:0;bottom:0;background:#B4566A}
+.gp-cont i b{position:absolute;left:0;top:0;bottom:0;background:var(--coral)}
+.gp-cont small{font:12px var(--type);color:var(--muted);text-align:right;white-space:nowrap}
+.gp-key{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.gp-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.gp-key i.v{background:color-mix(in srgb,var(--coral) 38%,var(--line))}.gp-key i.k{background:#B4566A}.gp-key i.m{background:var(--coral)}
+.gp-key .r{margin-left:auto;font:10px var(--type);white-space:nowrap}
+.gp-more{display:block;margin:10px auto 0;background:none;border:0;color:var(--ink);font:700 13px var(--type);text-decoration:underline;min-height:40px;cursor:pointer}
+.gp-allc{display:flex;flex-direction:column;gap:10px}.gp-allc:empty{display:none}
+.gp-info{display:none;font-size:14px;line-height:1.45;color:var(--muted);background:var(--guil);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.gp-info.on{display:block}.gp-info b{color:var(--ink)}
+.gp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.gp-chips::-webkit-scrollbar{display:none}
+.gp-chips button{flex:none;font:700 12px var(--body);padding:0 11px;min-height:32px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.gp-chips button[aria-pressed="true"]{background:var(--line);color:var(--ink)}
+.gp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.gp-c{aspect-ratio:1/1.1;border-radius:10px;border:1px solid var(--line);background:var(--guil);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 3px;cursor:pointer;min-width:0;color:var(--ink)}
+.gp-c svg{width:66%;flex:1;min-height:0}
+.gp-c path{fill:none;stroke:#4A5878;stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.gp-c.half path{fill:color-mix(in srgb,var(--coral) 35%,transparent);stroke:color-mix(in srgb,var(--coral) 60%,transparent);stroke-width:1}
+.gp-c.known path{fill:#B4566A;stroke:#B4566A;stroke-width:1}
+.gp-c.mine path{fill:var(--coral);stroke:var(--coral);stroke-width:1}
+.gp-c small{font:700 8.5px var(--type);text-transform:uppercase;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gp-c.off small{color:#5D6A84}
+.gp-c .dots{display:flex;gap:3px}.gp-c .dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.gp-c .dots i.on{background:var(--coral)}
+.gp-visas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gp-gv,.gp-sv{background:var(--guil);border:1px solid var(--line);border-radius:14px;padding:12px 5px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.gp-gv .md,.gp-sv .md{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 11px var(--display);box-sizing:border-box;margin-bottom:3px}
+.gp-gv .md{border:3px solid var(--t);color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:0 0 0 2px var(--guil),0 0 0 4px var(--t)}
+.gp-gv.lock .md{border:2px dashed #4A5878;box-shadow:none;background:none;color:#6F7C95}
+.gp-gv b,.gp-sv b{font:800 11.5px var(--display);letter-spacing:.02em;text-transform:uppercase;color:var(--ink);line-height:1.15;max-width:100%}
+.gp-gv .tr{font:700 10.5px var(--type);text-transform:uppercase;letter-spacing:.06em;color:var(--t)}
+.gp-gv.lock .tr{color:#6F7C95}
+.gp-gv small,.gp-sv small{font-size:11px;color:var(--muted);line-height:1.25}
+.gp-gv .gp-pb,.gp-sv .gp-pb{width:72%;height:4px;margin-top:2px}.gp-gv .gp-pb i{background:var(--t)}.gp-sv .gp-pb i{background:var(--muted)}
+.gp-gv.lock .gp-pb i{background:#4A5878}
+.gp-sv .md{border:2.5px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);font-size:14px}
+.gp-sv .md.sm{font-size:11px}
+.gp-sv.lock .md{border:2px dashed #4A5878;color:#6F7C95;background:none}
+.gp-sv.lock b{color:var(--muted)}
+.gp-sv small.pt{font:10.5px var(--type)}
+.gp-sv small.nt{font:700 10.5px var(--type);color:var(--c)}
+.gp-gv{position:relative}
+.gp-gv .st{position:absolute;top:6px;right:8px;font:900 13px var(--display);color:#F3D98B;display:flex;align-items:baseline;gap:1px}
+.gp-gv .st small{font:700 10px var(--type);color:#F3D98B}
+.gp-gv .st.off{color:#3E4A66}
+.gp-rule b.g{color:#F3D98B}
+.gp-steps{list-style:none;margin:-4px 2px 8px;padding:0;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.gp-steps li{display:flex;align-items:center;gap:8px}.gp-steps em{margin-left:auto;font:700 13px var(--type);font-style:normal;color:var(--ink)}.gp-steps b{color:var(--ink)}
+.gp-steps i{flex:none;width:10px;height:10px;border-radius:3px}
+.gp-steps i.v{background:color-mix(in srgb,var(--coral) 38%,var(--line))}.gp-steps i.k{background:#B4566A}.gp-steps i.m{background:var(--coral)}
+.gp-steps+.gp-rule{margin-top:0;font-size:13px}
+.gp-how{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.gp-how li{display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:14px;color:var(--muted);line-height:1.4}
+.gp-how b{color:var(--ink)}
+.gp-how .n{font:900 15px var(--display);color:#F3D98B;text-align:center;padding-top:1px}
+.gp-c .era-badge{font:800 11px var(--type);letter-spacing:.04em;color:var(--gold);padding:4px 6px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:6px;margin-bottom:4px;text-transform:uppercase}
+.gp-c.off .era-badge{color:var(--muted);border-color:var(--line)}
+
+/* ---------- 4. the games' common pieces in the brand's look ---------- */
+.panel{background:var(--page);border:1px solid var(--line);border-radius:14px;box-shadow:none;padding:16px;gap:14px}
+.label{font-family:var(--type);font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hint{color:var(--muted);font-size:15px}
+.big{font-family:var(--display);font-weight:900;font-stretch:85%;font-size:40px;line-height:1;text-transform:uppercase;letter-spacing:0}
+.seg{border:1px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--page)}
+.seg button{min-height:44px;border-right:1px solid var(--ink);font-weight:600}
+/* the chosen option: coral outline and text on a soft coral tint */
+.seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--coral) 18%,transparent);color:var(--coral);box-shadow:inset 0 0 0 2px var(--coral);font-weight:800}
+.primary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;background:var(--coral);color:var(--on-coral);border:0;border-radius:10px;padding:12px 16px;
+  font-family:var(--display);font-weight:800;font-stretch:95%;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+a.primary{text-decoration:none;text-align:center}
+.primary:disabled,.primary[disabled]{opacity:.45;cursor:default}
+.ghost{min-height:44px;background:var(--page);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;color:var(--ink)}
+.ghost:hover:not(:disabled){border-color:var(--ink)}
+.linkbtn{min-height:44px;color:var(--muted);font-weight:600;font-size:14px;padding:8px 4px}
+.nameinp,.namecard input,.field #fname,.field input,.t10in input,.ans input,.sheet input{min-height:50px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px 14px;font-family:var(--type);font-size:18px;font-weight:400}
+/* phones: the button that opens the answer sheet looks like the box you type in (see askBtnHTML in shared/minigames.js) */
+.askbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--muted);padding:10px 14px;font-family:var(--type);font-size:18px;font-weight:400;text-align:left;cursor:text;touch-action:manipulation}
+.askbtn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.askbtn:active{border-color:var(--blue)}
+#sheetlayer .sheet .q{gap:8px 10px}
+.backline{min-height:44px}
+.backline .ht,.hcard>.ht,.dtxt .ht{font-family:var(--display);font-weight:800;font-stretch:90%;text-transform:uppercase;letter-spacing:.01em}
+.hcard{background:var(--page);border:1px solid var(--line);border-radius:12px;box-shadow:none;color:var(--ink)}
+.hcard.ac{border:1px solid var(--ink);padding:16px}
+button.hcard:hover,button.hcard:active{border-color:var(--ink);background:var(--page)}
+.hcard>.hm{font-family:var(--type);font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-text)}
+.hcard>.hs{font-size:15px;color:var(--muted)}
+.hrow .hcard>.ht{font-size:22px}
+.hcard.soon{opacity:.6}
+.status{background:var(--page);border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.status .sub,.coord{font-family:var(--type);font-weight:400}
+.tbar{background:var(--coral)}
+.chip{border:1px solid var(--line);background:var(--page);font-weight:600}
+.chip.on{border-color:var(--ink);box-shadow:none}
+.chip b{font-family:var(--type);font-weight:700}
+.pin{border-radius:50%;transform:none}
+.lp{border:0;border-bottom:1px dashed var(--line);border-radius:0;background:none;font-weight:600}
+.lp .tag{font-family:var(--type);font-weight:400}
+.st{border:1px solid var(--line);border-radius:10px;background:var(--page)}
+.st b{font-family:var(--display);font-weight:900;font-stretch:90%;font-size:28px}
+.st span{font-family:var(--type)}
+.sttab td{font-family:var(--type);font-variant-numeric:tabular-nums}
+.sharebox{font-family:var(--type);font-weight:400;font-size:14px;background:var(--bg);border:1px dashed var(--muted);border-radius:8px}
+.place{border:0;border-bottom:1px dashed var(--line);border-radius:0;background:none}
+.place.win{border-bottom:1px dashed var(--line);box-shadow:none}
+.place .rk,.lbl .rk{font-family:var(--type);font-weight:700}
+.place .pt,.lbl .pt,.lbl .sq{font-family:var(--type);font-weight:700}
+.lbl li.me{background:var(--pink-soft);border-radius:6px}
+/* today's ranking: its own card, gold, silver and bronze medals for the first three, your row in gold */
+.panel.lb{background:#1F2B45;border:1.5px solid var(--gold);gap:8px}
+.lb>.label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;letter-spacing:.12em}
+.lb>.label b{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.02em;color:var(--gold);white-space:nowrap}
+/* the curve, in its own card above the ranking: where today's km put you among all players */
+.cvcard{margin:0;background:var(--guil);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.cvcard h3{margin:0 0 8px;font:400 12px var(--type);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* the same plain card as My GeoPass and Your score on the home page (Héctor 2026-12-03) */
+.cv-lb>.label{font:400 12px var(--type);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);align-items:center}
+.cv-lb>.label b{font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:.12em;color:#F3D98B;text-transform:uppercase}
+.crv{margin:0}.crv-t{margin:0 0 8px;font:900 20px var(--display);line-height:1.15}.crv-t b{color:var(--gold)}
+.crv svg{display:block;width:100%;height:auto}.crv-l{fill:none;stroke:#7FA2F0;stroke-width:2.5;stroke-linejoin:round}.crv-a{fill:var(--gold);opacity:.28}
+.cv-lb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}.crv-b{fill:#7FA2F0}.crv-me{fill:var(--gold)}.crv-p{fill:#4FD1A5}.crv-s{fill:#4FD1A5}.crv-y{fill:var(--gold);font:800 11px var(--type)}
+.crv-x{position:relative;height:16px;margin:4px 0 4px;font:600 11px var(--type);color:var(--muted)}.crv-x span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.lb .lbl li{gap:12px;padding:9px 6px;border-bottom:1px solid var(--line)}
+.lb .lbl li:last-child{border-bottom:0}
+.lb .lbl li.me{background:none}
+.lb .lbl li.me .nm{color:#F3D98B}
+.lb .lbl .rk{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font:900 14px var(--display);color:var(--muted);border:1.5px solid var(--line)}
+.lb .lbl li:nth-child(-n+3) .rk{border:0;color:#16202F}
+.lb .lbl li:nth-child(1) .rk{background:var(--gold)}
+.lb .lbl li:nth-child(2) .rk{background:#B9C2CF}
+.lb .lbl li:nth-child(3) .rk{background:#C98B5A}
+.lb .lbl .nm{font-weight:700;font-size:16px}
+.lb .lbl .sq{font-size:12px;color:var(--muted)}
+.lb .lbl .pt{font:900 17px var(--display);min-width:52px;text-align:right}
+.lb .lbl .gap{padding:2px;border-bottom:0}
+.arch button{background:var(--page);border:1px solid var(--line);border-radius:10px;min-height:56px}
+.arch button:hover{border-color:var(--ink)}
+.arch .an{font-family:var(--display);font-weight:900;font-stretch:90%;color:var(--coral-text)}
+/* the result column has one fixed width, so the little grids and the points line up in every row (Héctor 2026-11-16) */
+.arch .as{width:9ch;min-width:9ch;flex:none;text-align:right}
+.arch .dsq{flex:none}
+.gbanner{background:var(--sea-soft);border:1px solid var(--blue);border-radius:10px}
+.dsq i{border-radius:3px;background:none;border:1px dashed var(--muted)}
+.dsq i.on{background:var(--green);border:0}
+.dsq i.mid{background:var(--gold);border:0}
+.dsq i.bad{background:var(--red);border:0;opacity:.8}
+.dstats b,.hrank b{font-family:var(--display);font-weight:900;font-stretch:90%}
+/* daily "done" card: on phones the three stats (streak, played, average) move under the result as a row of
+   three columns, number on top and word below, so nothing can stick out of the card */
+.dsum>.dtxt{min-width:0}
+@media (max-width:560px){
+.dsum{flex-wrap:wrap;row-gap:12px}
+.dsum .dtxt .ht{font-size:1.5rem}
+.dstats{flex-basis:100%;margin-left:0;flex-direction:row;padding:10px 0 0;border-left:0;border-top:1px solid var(--line);gap:8px}
+.dstats>span{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.85rem;line-height:1.2}
+.dstats b{margin-right:0;font-size:1.25rem;line-height:1.1}
+}
+.hrank b{color:var(--coral-text)}
+.testbar{border-radius:8px}
+
+/* the grid (Countries, Capitals): dashed squares; a right answer is a stamp with its flag */
+.board{gap:6px;background:transparent;border:0;border-radius:0;box-shadow:none}
+.board.b5{gap:4px}
+.hd{border:0!important;border-radius:8px;background:none}
+.hd .ref{font-family:var(--type);font-weight:700;color:var(--coral-text);font-size:.7rem}
+.hd .ht{font-family:var(--display);font-weight:800;font-stretch:85%;text-transform:uppercase;letter-spacing:.01em}
+.hd[data-info]:hover{background:var(--guil)}
+/* info icon: drawn (circle + calligraphic i) so the i sits exactly in the centre on every phone; the letter stays for screen readers */
+.ib,.hd .ht .ib{display:inline-block;vertical-align:-.2em;padding:0;border:0;border-radius:50%;color:transparent;overflow:hidden;text-indent:-9em;font-style:normal;text-transform:none;line-height:1;background-color:var(--blue);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.9' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3Ccircle cx='13.35' cy='7.15' r='1.35'/%3E%3Cpath d='M10.6 11.1 Q11.6 10.2 12.5 10.4 L11.2 15.4 Q10.9 16.8 12.1 16.4 Q12.9 16.1 13.6 15.2' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.9' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3Ccircle cx='13.35' cy='7.15' r='1.35'/%3E%3Cpath d='M10.6 11.1 Q11.6 10.2 12.5 10.4 L11.2 15.4 Q10.9 16.8 12.1 16.4 Q12.9 16.1 13.6 15.2' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.ib{font-size:1em;width:1.15em;height:1.15em}
+.t10q .ib{width:24px;height:24px;margin:-5px 0 -5px .2em;vertical-align:middle;position:relative;overflow:visible}.t10q .ib::after{content:'';position:absolute;inset:-10px}
+.hd .ht .ib{width:11px;height:11px;vertical-align:-1px}
+/* "How to play" in the Quick rules box: a real link that opens the full rules */
+/* "How to play" in Quick rules: white like the other links; blue is only for With friends (Héctor 2026-11-16) */
+.qhelp{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+/* How to play: a small gold button in the Quick rules card's top-right corner, on the same line as the label; its tap area
+   reaches 44 px (Héctor 2026-12-05, quick win 6 option B: "que quede bien integrado") */
+.qrules{position:relative}
+.qrules .qhelp{position:absolute;top:8px;right:10px;display:inline-flex;align-items:center;height:30px;padding:0 13px;border:1.5px solid var(--gold);border-radius:15px;color:var(--gold);font-size:13px;text-decoration:none;white-space:nowrap}
+.qrules .qhelp::after{content:'';position:absolute;inset:-9px -4px}
+.qrules .qhelp:hover{background:rgba(212,173,75,.12)}
+.corner{border:0!important;border-radius:8px;background:none;font-family:var(--type);color:var(--muted)}
+.corner.dnum .dl{font-family:var(--type);font-weight:400;letter-spacing:.08em}
+.corner.dnum .dn{font-family:var(--display);font-weight:900;font-stretch:90%;color:var(--coral-text)}
+.corner .mingo{width:auto;height:70%}
+.cbrand{font-family:var(--display);font-weight:900;text-transform:none;letter-spacing:-.01em;line-height:1}
+.cbrand span{color:var(--coral-text)}
+.cell{border:1px dashed var(--muted);border-radius:8px;background:transparent;transition:background .15s ease}
+.b5 .cell{border-radius:6px}
+.cell .plus{width:auto;max-width:none;aspect-ratio:auto;opacity:1}
+.cell .plus::after{display:none}
+.cell .plus::before{content:"+";position:static;transform:none;background:none;width:auto;height:auto;font-family:var(--type);font-size:13px;color:var(--muted)}
+button.cell:not(.taken):not(.miss):hover{background:var(--guil)}
+.cell.sel{background:var(--guil);border:1.5px solid var(--coral-text);box-shadow:none}
+.cell.miss{border-style:solid;border-color:var(--line);background:none;opacity:.6}
+.cell.flag{border:0;padding:0;background:none;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:default}
+/* a right answer on the grid: a straight passport stamp that is the whole square, in an ink colour (in rooms the owner's colour).
+   Countries: the flag fills the stamp and the name, code and points sit on a dark band at the bottom. Capitals: the name, centred. */
+.cell.flag .gm-stamp{position:absolute;inset:0;width:auto;--r:0deg;transform:none;opacity:1;border-radius:8px;padding:3px 2px;gap:2px;justify-content:safe center;overflow:hidden}
+.cell.flag .gm-stamp b{line-height:1}
+.cell.flag .gm-stamp small{font-size:11px;white-space:nowrap;letter-spacing:-.02em}
+.cell.flag .gm-stamp .sn{display:block;max-width:100%;overflow-wrap:normal}
+.gm-stamp .sf{display:block;height:15px;width:auto;max-width:70%;border-radius:2px;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 35%,transparent);margin-bottom:1px}
+.cell.flag .gm-stamp:has(.sf){justify-content:flex-end;padding:0;gap:0}
+.cell.flag .gm-stamp .sf{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;box-shadow:none;margin:0}
+.cell.flag .gm-stamp:has(.sf) .sn,.cell.flag .gm-stamp:has(.sf) small{position:relative;width:100%;background:color-mix(in srgb,var(--bg) 84%,transparent);padding:2px 2px 0}
+.cell.flag .gm-stamp:has(.sf) small{padding:1px 2px 3px}
+.b3 .cell.flag .gm-stamp small{font-size:13px}
+.b5 .cell.flag .gm-stamp{border-width:2px;border-radius:6px}.b5 .cell.flag .gm-stamp small{font-size:8px}
+.gm-stamp.cs{color:var(--coral-deep)}.gm-stamp.c0{color:var(--p0)}.gm-stamp.c1{color:var(--p1)}.gm-stamp.c2{color:var(--p2)}.gm-stamp.c3{color:var(--p3)}.gm-stamp.c4{color:var(--p4)}.gm-stamp.c5{color:var(--p5)}
+/* a right answer (Héctor 2026-11-21, idea 1): the stamp drops onto the square like a rubber stamp, a gold ink ring spreads
+   from it and its points float up and fade. Ring and points stay invisible when motion is reduced. */
+.cell.flag.new{overflow:visible;z-index:2}
+.cell.new .gm-stamp{animation:gm-drop .42s cubic-bezier(.3,1.5,.5,1) var(--el,0s) both}
+@keyframes gm-drop{0%{transform:translateY(-30%) scale(1.45) rotate(-8deg);opacity:0;filter:drop-shadow(0 18px 10px rgba(0,0,0,.6))}60%{transform:scale(.94);opacity:1;filter:none}100%{transform:none;opacity:1}}
+.gm-ring{position:absolute;inset:0;border-radius:8px;border:2px solid var(--gold);opacity:0;pointer-events:none;animation:gm-ring .55s calc(.26s + var(--el,0s)) ease-out forwards}
+@keyframes gm-ring{from{opacity:.9;transform:none}to{opacity:0;transform:scale(1.4)}}
+.gm-fly{position:absolute;left:50%;top:-4px;z-index:3;font-family:var(--display);font-weight:800;font-size:17px;color:var(--gold);white-space:nowrap;opacity:0;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.9);animation:gm-fly 1.1s calc(.3s + var(--el,0s)) ease-out forwards}
+@keyframes gm-fly{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+/* a wrong answer (idea 2): the square shakes, flashes red with a cross, then goes back to normal */
+.cell.bad{animation:gm-shake .45s ease,gm-bad 1.3s ease}
+@keyframes gm-shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes gm-bad{0%,55%{background:var(--bad-soft);border-color:var(--red)}}
+.gm-x{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:28px;color:var(--red);opacity:0;pointer-events:none;animation:gm-x 1.1s ease forwards}
+@keyframes gm-x{0%{opacity:0;transform:scale(1.6)}20%{opacity:1;transform:none}65%{opacity:1}100%{opacity:0}}
+.pts{position:absolute;top:2px;right:3px;z-index:1;background:var(--page);line-height:1.1;color:var(--muted);font-family:var(--type);font-weight:700;border-radius:0;padding:0}
+.cell .cnt,.cell .val{font-family:var(--type);font-weight:700}
+.actions .ghost{min-height:44px}
+
+/* the answer sheet, dialogs, the Menu and toasts */
+.scrim{background:var(--scrim)}
+.infoscrim{background:var(--veil);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.gm-res{border:1px solid rgba(255,255,255,.14)}
+.sheet{background:var(--page);border:0;border-radius:18px 18px 0 0;max-width:520px;box-shadow:var(--shadow);padding-top:18px;gap:12px}
+.sheet .q{font-family:var(--display);font-weight:900;font-stretch:90%;text-transform:uppercase}
+.sheet .q i{font-family:var(--type);font-weight:400;font-style:normal;color:var(--coral-text);font-size:13px;text-transform:none}
+.qcat{font-family:var(--type);font-weight:400;font-size:12px;background:none;border:1px solid var(--ink);border-radius:4px;padding:3px 8px;min-height:0}
+.sugg{gap:0}
+.sugg button{min-height:48px;border:0;border-bottom:1px dashed var(--line);border-radius:0;background:none;padding:8px 4px;font-weight:600}
+.sugg button:hover:not(:disabled){color:var(--blue)}
+.sugg .tag{font-family:var(--type);font-weight:400}
+.infobox{background:var(--page);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.infobox h2{font-family:var(--display);font-weight:900;font-stretch:90%;text-transform:uppercase;font-size:24px}
+.infobox .meta{font-family:var(--type);font-weight:400}
+.helpbox h3{font-family:var(--display);font-weight:800;font-stretch:90%;font-size:17px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.toast{background:var(--cover);color:var(--cover-ink);border-radius:8px;font-family:var(--type);font-weight:400;font-size:14px;top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.toast.bad{background:var(--red);color:var(--page)}
+.toast.good{background:var(--green);color:var(--page)}
+.foot .linkbtn,.foot a{color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* in the dark, navy pieces get a thin edge so they stand out from the page */
+.gm-big:not(.coral):not(.pink):not(.ghost),.gm-pass{box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ---------- the account (brand/account.js): header button, its menu, the name window ---------- */
+.gm-acctslot{display:contents}
+.gm-acct{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;
+  font-family:var(--display);font-weight:800;font-stretch:105%;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;flex:none}
+.gm-acct{border-radius:22px;border-color:var(--gold);color:#F3D98B;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+/* signed in: your initial in the coral circle + ▾, one button that opens the Menu (Héctor 2026-11-15) */
+.gm-acct.me{width:auto;padding:0 10px 0 4px;border:0;border-radius:22px;background:var(--coral);color:var(--on-coral);font-size:19px;letter-spacing:0;gap:4px}
+.gm-acct.me .av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.12)}
+.gm-acct:hover{border-color:var(--coral-text)}
+.gm-input{min-height:50px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px 14px;font-size:17px;width:100%}
+.gm-namebox .gm-rbody{gap:10px}
+.lb .ghost[data-gm-signin]{align-self:flex-start;margin-top:8px}
+/* Give up: a coral pill with a flag, centred under the game; the second tap confirms */
+.linkbtn.giveup{align-self:center;min-height:44px;padding:10px 26px;border:1.5px solid var(--coral-text);border-radius:999px;text-decoration:none;color:var(--coral-text);font-weight:700;font-size:1rem}
+.linkbtn.giveup::before{content:"⚑\00a0\00a0"}
+.linkbtn.giveup[data-armed]{background:var(--coral-text);color:var(--bg)}
+
+/* My stats (brand/account.js statsPage), the same in every game: you, then a card per way to play */
+.gm-stats{display:flex;flex-direction:column;gap:12px;text-align:left}
+.gm-me{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px}
+.gm-av{width:48px;height:48px;flex:none;border-radius:50%;background:var(--coral);color:#16202F;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:22px}
+.gm-mett{flex:1;min-width:0;display:flex;flex-direction:column}
+.gm-mett b{font-family:var(--display);font-weight:900;font-stretch:90%;text-transform:uppercase;font-size:22px;line-height:1.05;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-mett small,.gm-mest small,.gm-mhd small{font-family:var(--type);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.gm-mest{display:flex;flex-direction:column;align-items:flex-end}
+.gm-mest b{font-family:var(--display);font-weight:900;font-size:24px;line-height:1;color:var(--gold)}
+.gm-mode{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px}
+.gm-mico{flex:none;width:64px;display:grid;place-items:center}
+.gm-mico svg{display:block}
+.gm-mtxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.gm-mhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gm-mhd b{font-family:var(--display);font-weight:900;font-stretch:90%;text-transform:uppercase;font-size:19px;line-height:1}
+.gm-mnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gm-mnums span{display:flex;flex-direction:column;font-family:var(--type);font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);line-height:1.2}
+.gm-mnums b{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gm-mfoot{font-size:13px;color:var(--muted);line-height:1.35}
+.gm-msign{align-self:flex-start;font-size:13px;padding:0}
+/* one traveller (not a room): the whole stub stays on one line, even on narrow phones; the boxes shrink instead */
+.tk-stub:not(:has(.pl)){flex-wrap:nowrap;gap:2px}
+.tk-stub:not(:has(.pl)) .tk-c{min-width:0;padding:4px 6px}
+@media (max-width:400px){
+  .tk-stub:not(:has(.pl)) .tk-c{padding:4px 3px}
+  .tk-stub:not(:has(.pl)) .tk-c i{letter-spacing:.06em}
+  .tk-stub:not(:has(.pl)) .tk-c b{font-size:17px}
+  .tk-stub:not(:has(.pl)) .tk-dots{gap:3px}
+  .tk-stub:not(:has(.pl)) .tk-dots i{width:10px;height:10px}
+}
+@media (max-width:340px){
+  .tk-stub:not(:has(.pl)) .tk-c{padding:4px 2px}
+  .tk-stub:not(:has(.pl)) .tk-c i{letter-spacing:0;font-size:9px}
+  .tk-stub:not(:has(.pl)) .tk-c b{font-size:15px}
+}
+
+/* ---------- 7 guest days over (from 1 Jan 2027): the sign-in screen (account.js wall), over every page, can't be closed ---------- */
+html.gm-walled,html.gm-walled body{overflow:hidden}
+#gm-wall{position:fixed;inset:0;z-index:10000;background:rgba(8,12,22,.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  display:flex;align-items:flex-end;justify-content:center;padding:16px;box-sizing:border-box;overflow-y:auto}
+@media (min-width:600px){#gm-wall{align-items:center}}
+.gm-wallcard{width:100%;max-width:420px;background:var(--page);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);
+  border-radius:20px;padding:22px 20px 18px;box-shadow:var(--shadow);font-family:var(--body);text-align:center;box-sizing:border-box}
+.gm-wallcard>svg,.gm-wallcard>img,.gm-wallcard>span:first-child{display:block;margin:0 auto}
+.gm-wallcard h2{font-family:var(--display);font-size:24px;line-height:1.15;margin:10px 0 10px}
+.gm-walldots{display:flex;gap:5px;justify-content:center;margin:0 0 14px}
+.gm-walldots i{width:24px;height:8px;border-radius:4px;background:var(--gold)}
+.gm-wallcard p{margin:0 0 12px;font-size:15px;line-height:1.45}
+.gm-wallcard b{color:var(--gold)}
+.gm-wallcard ul{list-style:none;margin:0 0 16px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;text-align:left;font-size:14px;line-height:1.6}
+.gm-wallcard li::before{content:"✓ ";color:var(--green);font-weight:800}
+.gm-wallcard .gm-wallnote{margin:12px 0 0;font-size:13px;color:var(--muted)}
+/* the sign-in buttons (wall and Sign in window): Google, or a link by email */
+.gm-auth{display:flex;flex-direction:column;gap:10px;text-align:left}
+.gm-wallg,.gm-walle{width:100%;min-height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--body);font-weight:700;font-size:16px;cursor:pointer;box-sizing:border-box}
+.gm-wallg{border:0;background:#F6F8F5;color:#16202F}
+.gm-wallg i{width:22px;height:22px;border-radius:50%;border:2px solid #2A56B8;color:#2A56B8;font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.gm-walle{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.gm-auth .gm-nmst{margin:0;min-height:0;font-size:13px}.gm-auth .gm-nmst.bad{color:var(--coral)}
+.gm-auth .gm-mailnote,.gm-wallcard .gm-auth .gm-mailnote{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.gm-sent{text-align:center}.gm-sent>b{display:block;font-family:var(--display);font-size:20px;color:var(--gold);margin:4px 0 6px}
+.gm-sent p,.gm-wallcard .gm-sent p{margin:0 0 6px;font-size:15px;line-height:1.45;color:var(--ink)}
+.hw .gm-signp{margin:0;font-size:15px;line-height:1.45}
+
+/* ---------- the Menu window (brand/account.js openMenu) and the other home windows ---------- */
+.hw .gm-rbody{gap:10px}
+.hw ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hw .it{min-height:62px;width:100%;display:flex;align-items:center;gap:14px;padding:6px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-decoration:none;font:inherit;text-align:left;cursor:pointer}
+.hw .it .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.hw .it .tx{flex:1;display:flex;flex-direction:column;font-size:16px;font-weight:600;line-height:1.3}
+.hw .it small{font-size:13px;font-weight:400;color:var(--muted)}
+.hw .it .mt{font-family:var(--display);font-weight:800;font-size:15px;color:#F3D98B;white-space:nowrap}
+.hw .it .ch{color:var(--muted);display:flex}
+.hw .acctbox{border-radius:14px;background:var(--guil);padding:12px;display:flex;align-items:center;gap:12px}
+.hw .acctbox .av{width:42px;height:42px;border-radius:50%;background:var(--coral,#F07884);color:#1A1020;display:flex;align-items:center;justify-content:center;font:900 20px var(--display);flex-shrink:0}
+.hw .acctbox .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.hw .acctbox .nm b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hw .acctbox span{font-size:13px;color:var(--muted)}
+.hw .acctbox .out{background:none;border:0;padding:6px 0;color:#F3D98B;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.hw .acctbox .chn{align-self:flex-start;background:none;border:0;padding:2px 0 0;color:#F3D98B;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.gm-nmst{margin:0;min-height:20px;font-size:14px;font-weight:700;color:var(--muted)}.gm-nmst.good{color:#5FC28F}.gm-nmst.bad{color:var(--coral)}
+.gm-input.good{border-color:#5FC28F}.gm-input.bad{border-color:var(--coral)}
+.gm-nmwait{margin:0;font-size:15px;line-height:1.45}
+.hw .acctbox.guest{flex-wrap:wrap}.hw .acctbox.guest .gbtn{width:100%}
+.hw .gh{margin:4px 4px -6px;font:700 12px var(--type);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.hw .msrc{font-size:13px;min-height:36px;padding:4px 10px}
+.hw .priv{display:flex;flex-direction:column;gap:10px}.hw .priv ul{list-style:disc;display:block}
+.hw .priv .upd{margin:0;font:700 12px var(--type);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.hw .priv h2{margin:8px 0 -4px;font:800 16px var(--display);color:var(--ink)}
+.hw .priv p,.hw .priv li{margin:0;color:var(--ink);font-size:15px;line-height:1.5}.hw .priv ul{margin:0;padding-left:20px}.hw .priv li+li{margin-top:6px}
+.hw .priv .box{border:1px solid var(--line);border-radius:12px;background:var(--guil);padding:12px 14px}.hw .priv a{color:#F3D98B}
+.hw .fb{display:flex;flex-direction:column;gap:12px}.hw .fb p{margin:0;color:var(--ink);font-size:15px;line-height:1.5}
+.hw .fb a.gm-big{text-decoration:none;font-weight:700}.hw .fb a.gm-big.tip{background:var(--gold);color:#16202F;box-shadow:none}.hw .fb .fbm{text-align:center;color:var(--muted);font-size:13px}
+/* About & FAQ: a box with what Geomingo is, then numbered questions that open on tap */
+.hw .faq{display:flex;flex-direction:column;gap:16px}
+.hw .fqa{border:1.5px solid var(--line);border-radius:12px;background:var(--guil);padding:14px 16px;box-shadow:4px 4px 0 var(--coral-deep);margin-right:4px}
+.hw .fqa h3{margin:0 0 6px;font:700 16px var(--type);color:var(--gold)}
+.hw .fqa p{color:var(--ink);font-size:15px;line-height:1.5}
+.hw .fql{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.hw .fql details+details{border-top:1px solid var(--line)}
+.hw .fql summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 12px;font:700 13.5px/1.3 var(--type);letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.hw .fql summary::-webkit-details-marker{display:none}
+.hw .fql summary i{font-style:normal;color:var(--coral)}
+.hw .fql summary span{flex:1}
+.hw .fql summary::after{content:"+";font:400 22px/1 var(--body);color:var(--muted)}
+.hw .fql details[open] summary::after{content:"\2013"}
+.hw .fql details p{padding:0 14px 14px 42px;line-height:1.5}
+.hw .credits{display:flex;flex-direction:column;gap:10px}
+.hw .credits ul{list-style:disc;padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink)}
+.hw p{margin:0;font-size:14px;color:var(--muted)}
+.hw .lv{display:flex;justify-content:space-between;padding:8px 6px;border-bottom:1px solid var(--line);font-size:15px}
+.hw .lv.cur{color:#F3D98B;font-weight:700}
+.hw h4{margin:6px 0 0;font-family:var(--display);font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.hw .how li{font-size:14px;color:var(--ink);padding:3px 0}
+.hw .log li{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.hw .log .pt{font-family:var(--type);font-weight:700;color:#F3D98B}
+.hw .gbtn{min-height:50px;border-radius:12px;border:0;background:#F6F8F5;color:#16202F;display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;cursor:pointer}
+.hw .gbtn i{width:22px;height:22px;border-radius:50%;border:2px solid #2A56B8;color:#2A56B8;font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+
+/* every window closes the same way: "Close" top right, like the GeoPass (Héctor 2026-11-16). The title row stays on top while the text scrolls */
+.dlg-head{display:flex;align-items:center;gap:12px;position:sticky;top:-22px;margin:-22px -22px 0;padding:16px 16px 10px 22px;background:inherit;z-index:2}
+.dlg-head h2{flex:1;min-width:0;margin:0}
+.dlg-x{flex:none;margin-left:auto;background:none;border:1.5px solid var(--gold);color:#F3D98B;border-radius:9px;min-height:40px;padding:0 14px;cursor:pointer;font:700 13px var(--type)}
+
+/* the day complete window (Héctor 2026-11-17): the day's card, then Share my day */
+.gm-dcw .dlg-head{margin:-18px -18px 0;padding:14px 14px 4px 18px;top:-18px}
+.gm-dcw .dlg-head h2{font-family:var(--display);font-weight:900;font-size:19px;text-transform:uppercase;color:#F3D98B}
+.gm-dc{position:relative;border-radius:16px;background:linear-gradient(160deg,#2A2414,#16202F 65%);border:2px solid var(--gold);padding:16px;color:var(--ink)}
+.gm-dc-l{font:900 20px var(--display)}.gm-dc-l span{color:#F07884}
+.gm-dc-d{color:#F3D98B;font:400 12px var(--type);letter-spacing:.1em;margin-top:2px}
+.gm-dc-k{font:900 46px/1 var(--display);color:#F3D98B;margin:12px 0 2px}.gm-dc-k small{font-size:20px}
+.gm-dc-s{font:400 13px var(--type);color:#CFD6E0;margin:0 0 12px}
+.gm-dc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gm-dc-g b{border-radius:8px;padding:6px 2px;font:700 10px/1.35 var(--type);color:#16202F;text-align:center;text-transform:uppercase;overflow-wrap:anywhere}
+.gm-dc-f{margin:12px 0 0;font:400 12px var(--type);color:var(--muted);text-align:center}
+.gm-dc-sh{background:var(--coral);color:#16202F;font:900 16px var(--display);text-transform:uppercase;letter-spacing:.06em}
+.gm-dc-ok{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.gm-dc>svg.mingo{position:absolute;top:10px;right:22px}
+.gm-dc-f b{color:#F3D98B;font-weight:400}
+.gm-dc-ask{margin:0;text-align:center;font:400 14px/1.45 var(--type);color:#CFD6E0}
+.gm-dc-ask b{display:block;font:900 22px/1.15 var(--display);color:#F3D98B;text-transform:uppercase}
+/* the day card comes alive: tiles and km pop in, Mingo nods, winks and gives a thumbs up, the button beats (Héctor 2026-11-26) */
+.gm-dc .hd{transform-box:view-box;transform-origin:44px 40px;animation:gm-nod 3.2s ease-in-out infinite}
+.gm-dc .th{transform-box:view-box;transform-origin:88px 74px;opacity:0;animation:gm-thumb 3.6s infinite cubic-bezier(.3,1.5,.5,1)}
+.gm-dc .sp{transform-box:view-box;transform-origin:110px 20px;opacity:0;animation:gm-spark 3.6s infinite}
+.gm-dc>svg.mingo{animation:gm-bob 3s ease-in-out infinite}
+.gm-dc .mg-eye,.gm-dc .mg-eyel{transform-box:fill-box;transform-origin:center;animation:gm-wink 3.6s infinite}
+.gm-dc-k{animation:gm-dcpop .8s both cubic-bezier(.3,1.6,.5,1)}
+.gm-dc-g b{animation:gm-tile .5s both ease-out}
+.gm-dc-g b:nth-child(2){animation-delay:70ms}.gm-dc-g b:nth-child(3){animation-delay:140ms}.gm-dc-g b:nth-child(4){animation-delay:210ms}.gm-dc-g b:nth-child(5){animation-delay:280ms}.gm-dc-g b:nth-child(6){animation-delay:350ms}.gm-dc-g b:nth-child(7){animation-delay:420ms}.gm-dc-g b:nth-child(8){animation-delay:490ms}.gm-dc-g b:nth-child(9){animation-delay:560ms}
+.gm-dc-ask b{animation:gm-dcpop .7s .3s both cubic-bezier(.3,1.6,.5,1)}
+.gm-dc-sh{animation:gm-beat 1.6s ease-in-out infinite}
+@keyframes gm-bob{0%,100%{transform:none}50%{transform:translateY(-2px)}}
+@keyframes gm-nod{0%,100%{transform:none}30%,40%{transform:rotate(-7deg)}70%{transform:rotate(5deg) translateY(1px)}}
+@keyframes gm-thumb{0%,8%{transform:scale(.1) rotate(40deg);opacity:0}20%{transform:none;opacity:1}26%{transform:rotate(-8deg)}32%{transform:rotate(6deg)}38%,80%{transform:none;opacity:1}92%,100%{transform:scale(.1) rotate(40deg);opacity:0}}
+@keyframes gm-spark{0%,18%{opacity:0;transform:scale(.3)}26%{opacity:1;transform:scale(1.2)}34%,100%{opacity:0}}
+@keyframes gm-wink{0%,22%,40%,100%{transform:none}28%,34%{transform:scaleY(.1)}}
+@keyframes gm-dcpop{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes gm-tile{from{transform:translateY(8px) scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes gm-beat{0%,100%{transform:none}50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.gm-dc *,.gm-dc,.gm-dc-sh,.gm-dc-ask b{animation:none!important}.gm-dc .th{opacity:1}}
+
+.gm-foot{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:0}
+.gm-ig{display:inline-flex;align-items:center;gap:8px;padding:12px 4px;color:var(--muted);font-size:14px;text-decoration:none}
+.gm-ig:hover{color:var(--ink);text-decoration:underline}
+.gm-links{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.gm-links button{background:none;border:0;padding:12px 6px;font:inherit;color:inherit;cursor:pointer}
+.gm-links button:hover{color:var(--ink);text-decoration:underline}
+.gm-links i{font-style:normal}
+body:has(.ticket.gm-done) .foot{display:none}
+.foot{flex-direction:column;align-items:center}
+.foot>#creditsbtn{display:none}
+.foot .gm-foot{margin-top:0}
+.foot .gm-ig{display:none}
+
+/* a guest sees the top 3 of a ranking; the rest is blurred behind a lock (see my place → sign in) */
+.lbblur{position:relative}
+.lbblur>ol{filter:blur(7px);pointer-events:none;user-select:none;-webkit-user-select:none;margin:0;padding:0;list-style:none}
+.lbblur .lbk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px}
+
+.gm-done-p{padding:2px 16px 14px;text-align:center}
+.gm-pd{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.gm-pd i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px;color:#16202F;width:24px;height:24px;border-radius:6px;border:2px solid var(--c);opacity:.55}
+.gm-pd i.on{background:var(--c);opacity:1}
+.gm-done-p p{margin:6px 0 0;font-family:var(--type);font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.gm-done-p small{display:block;margin-top:10px;font-size:13px;line-height:1.45;color:var(--muted)}
+.gm-done-p small a{color:var(--gold);text-decoration:underline;cursor:pointer}
+
+/* pioneer card: shown instead of the ranking until 5 players have finished today */
+.pn-t{margin:0 0 6px;font:900 20px var(--display);line-height:1.2}.pn-t b{color:var(--gold)}.pn-s{margin:0;font:600 14px var(--type);color:var(--muted)}
+.pn-km{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.pn-km big{font:900 34px var(--display);color:var(--gold)}.pn-km span{font:400 12px var(--type);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cvcard .primary{margin-top:14px;width:100%}

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-game="connections">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Connections · Histomingo</title>
+<meta name="description" content="16 historical figures, 4 hidden groups of 4. Find them with 5 lives. Daily world history games from Histomingo.">
+<meta name="theme-color" content="#151E30">
+<link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<link rel="manifest" href="../brand/site.webmanifest?v=1">
+<script src="../brand/firebase-config.js?v=2026120501"></script>
+<script src="../brand/mingo.js?v=2026120501"></script>
+<script src="../brand/account.js?v=2026120501"></script>
+<script src="../brand/party.js?v=2026120501"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<style>
+.cx-board{display:flex;flex-direction:column;gap:8px}
+.cx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{aspect-ratio:1;min-width:0;background:var(--page);border:2px solid var(--line);border-radius:14px;padding:6px 4px;font-weight:800;font-size:.82rem;line-height:1.08;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow-wrap:break-word;transition:transform .12s,background-color .12s}
+.tile:hover{border-color:var(--ink)}
+.tile:active{transform:scale(.96)}
+.tile .tera{font-family:var(--type);font-size:.64rem;font-weight:700;letter-spacing:.06em;color:var(--gold);opacity:.85}
+.tile .tn{color:var(--ink);font-size:.78rem;font-weight:800;line-height:1.08;max-width:100%}
+.tile.long .tn{font-size:.69rem}
+.tile.xl .tn{font-size:.62rem}
+.cx-grid .tile.on:not(.flipped){background:var(--page);border-color:var(--coral);border-width:3px;transform:translateY(-2px)}
+.cx-grid .tile.on .tn{color:var(--coral)}
+.tile.turn{transform:rotateY(90deg);transition:transform .22s ease-in}
+.tile.flipped{background:var(--gc-soft)!important;border:2px solid var(--gc)!important;color:var(--ink)!important;transform:none;transition:transform .22s ease-out}
+@media (max-width:420px){.cx-grid,.cx-board{gap:6px}}
+.grp{border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:var(--gc-soft);border:2px solid var(--gc);text-align:center}
+.grp.new{animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+.grp .gl{font-family:var(--display);font-weight:700;font-size:1.15rem;line-height:1.1;display:flex;align-items:center;justify-content:center;gap:4px}
+.grp .gm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px;margin-top:4px}
+.grp .gi{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;font-size:.73rem;font-weight:700;line-height:1.1}
+.grp .gi small{font-family:var(--type);font-size:.62rem;color:var(--gold);font-weight:700}
+.grp.miss{opacity:.8;border-style:dashed}
+.grp .gby{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.75rem;font-weight:700}
+.grp .gby .pin{width:8px;height:8px;border-radius:50%;display:inline-block}
+.g0{--gc:var(--p2);--gc-soft:var(--p2-soft)}.g1{--gc:var(--p4);--gc-soft:var(--p4-soft)}.g2{--gc:var(--p1);--gc-soft:var(--p1-soft)}.g3{--gc:var(--p3);--gc-soft:var(--p3-soft)}
+.cx-actions{display:flex;gap:8px}.cx-actions button{flex:1;font-size:15px;padding-inline:8px}
+.cx-actions .primary{padding:10px}
+.cx-hintbtn{align-self:center}
+.cx-cats ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.primary:disabled{opacity:.4;cursor:default}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cx-grid.shake .tile.on{animation:shake .3s}
+.dsq i.g0,.dsq i.g1,.dsq i.g2,.dsq i.g3{background:var(--gc)}
+.gm-done-a .grp .gl{font-size:15px;line-height:1.15}
+.nameinp{border:1px solid var(--rule);background:var(--paper);border-radius:4px;padding:10px;font-size:1rem;width:100%}
+.chip .pin{width:10px;height:10px}.chip small{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);font-weight:500}.chip.done{border-color:var(--sea)}
+.lp .rk{font-family:var(--mono);color:var(--ink-2);min-width:1.2em}.lp.me{border-color:var(--sea)}
+</style>
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
+<div id="layer"></div>
+
+<script src="../data/history.js?v=2026120501"></script>
+<script src="../shared/games.js?v=2026120501"></script>
+<script src="../shared/minigames.js?v=2026120501"></script>
+<script src="daily.js?v=2026120501"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const C = FIGURES;
+const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+C.forEach((c, i) => { c.i = i; c.k = N(c.n); c.life = (c.died != null && c.born != null) ? c.died - c.born : null; });
+const byCode = Object.fromEntries(C.map(c => [c.c, c]));
+
+const CATS = [];
+const add = (fam, tier, label, desc, test) => CATS.push({ id: CATS.length, fam, tier, label, desc, test });
+
+// Tier 0 (Easy: eras & clear regions)
+add('era', 0, 'Ancient or Classical (pre-500 CE)', 'Primary impact before 500 CE.', c => c.era === 'ANC' || c.era === 'CLA');
+add('era', 0, 'Middle Ages (500–1499)', 'Primary impact in the Middle Ages (500–1499).', c => c.era === 'MED');
+add('era', 0, 'Early Modern (1500–1799)', 'Primary impact between 1500 and 1799.', c => c.era === 'EAR');
+add('era', 0, 'Modern Era (1800–1945)', 'Primary impact between 1800 and 1945.', c => c.era === 'MOD');
+add('era', 0, 'Contemporary (1945+)', 'Primary impact from 1945 onward.', c => c.era === 'CON');
+add('reg', 0, 'From the Americas', 'Originated in North, Central, or South America.', c => c.r === 'AM');
+add('reg', 0, 'From Asia', 'Originated in or primarily active in Asia.', c => c.r === 'AS');
+add('reg', 0, 'From Middle East & N. Africa', 'Originated in the Middle East or North Africa.', c => c.r === 'ME');
+
+// Tier 1 (Green: clear professions / nationalities)
+add('nat', 1, 'Ancient Greek thinkers & rulers', 'Classical or Hellenistic Greek figures.', c => /Greek|Macedonian/.test(c.nat));
+add('nat', 1, 'Roman emperors & generals', 'Active in ancient Rome.', c => c.nat === 'Roman');
+add('nat', 1, 'French figures', 'French or active in France.', c => /French/.test(c.nat));
+add('nat', 1, 'British figures', 'English, Scottish, or British.', c => /British|English|Scottish/.test(c.nat));
+add('nat', 1, 'German & Austrian figures', 'German, Prussian, or Austrian.', c => /German|Prussian|Austrian/.test(c.nat));
+add('nat', 1, 'Italian & Florentine figures', 'Italian, Florentine, Venetian, or Genoese.', c => /Italian|Florentine|Venetian|Genoese/.test(c.nat));
+add('nat', 1, 'Russian & Soviet figures', 'Russian or Soviet.', c => /Russian|Soviet/.test(c.nat));
+add('nat', 1, 'Chinese figures', 'Historical figures from China.', c => c.nat === 'Chinese');
+add('nat', 1, 'Egyptian rulers', 'Pharaohs or rulers of Egypt.', c => /Egyptian/.test(c.nat));
+add('nat', 1, 'US Presidents', 'Served as President of the United States.', c => ['WASHINGTON', 'JEFFERSON', 'LINCOLN', 'FDR', 'JFK'].includes(c.c));
+
+// Tier 2 (Blue: historical traits & fields)
+add('role', 2, 'Scientists & inventors', 'Mathematicians, physicists, chemists, biologists, or inventors.', c => c.role.includes('science'));
+add('role', 2, 'Artists, writers & composers', 'Painters, sculptors, poets, authors, or composers.', c => c.role.includes('arts'));
+add('role', 2, 'Explorers & navigators', 'Navigators, travelers, and expedition pioneers.', c => c.role.includes('explorer'));
+add('role', 2, 'Philosophers & reformers', 'Thinkers, economists, theologians, and social reformers.', c => c.role.includes('thought'));
+add('role', 2, 'Women in history', 'Female historical figures.', c => c.g === 'F');
+add('trait', 2, 'Nobel Prize laureates', 'Awarded a Nobel Prize.', c => c.tags.includes('nobel'));
+add('trait', 2, 'Assassinated or executed', 'Killed by assassination or state execution.', c => c.tags.includes('assassinated') || c.tags.includes('executed'));
+add('trait', 2, 'Monarchs & emperors', 'Hereditary or sovereign monarchs, emperors, or pharaohs.', c => c.tags.includes('monarch'));
+
+// Tier 3 (Purple: clever cross-era facts & names)
+add('deep', 3, 'Lived 80+ years', 'Reached age 80 or older.', c => c.life != null && c.life >= 80);
+add('deep', 3, 'Died before age 40', 'Died before reaching age 40.', c => c.life != null && c.life < 40);
+add('deep', 3, 'Classical composers', 'Composed music (Bach, Mozart, Beethoven, Chopin, Hildegard).', c => ['BACH', 'MOZART', 'BEETHOVEN', 'CHOPIN', 'HILDEGARD'].includes(c.c));
+add('deep', 3, 'Born in the 1400s', 'Born between 1400 and 1499.', c => c.born >= 1400 && c.born < 1500);
+add('deep', 3, 'Single-word names', 'Displayed as a single word.', c => !/\s/.test(c.n.trim()));
+add('deep', 3, 'Name starts with "M"', 'First letter of the displayed name is M.', c => c.k[0] === 'm');
+add('deep', 3, 'Name starts with "A"', 'First letter of the displayed name is A.', c => c.k[0] === 'a');
+add('deep', 3, 'Empire founders & conquerors', 'Built or conquered vast empires.', c => c.tags.includes('empire') && c.role.includes('military'));
+
+CATS.forEach(k => { k.set = C.map(c => !!k.test(c)); k.count = k.set.filter(Boolean).length; });
+const POOLS = [0, 1, 2, 3].map(t => CATS.filter(k => k.tier === t && k.count >= 4));
+const CHECK_OF = C.map((_, i) => CATS.filter(k => k.set[i]));
+
+const CX_FIRST = '2026-12-05', MAX_MISTAKES = 5;
+const TEMOJI = ['🟨', '🟩', '🟦', '🟪'];
+const gcol = g => g.c == null ? g.t : g.c;
+
+function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function buildPuzzle(seed) {
+  const r = rngFrom(seed);
+  for (let attempt = 0; attempt < 1600; attempt++) {
+    const ks = POOLS.map(p => p[Math.floor(r() * p.length)]);
+    if (new Set(ks.map(k => k.fam)).size < 4) continue;
+    const ex = ks.map((kg, g) => C.map((_, i) => i).filter(i => kg.set[i] && ks.every((k, h) => h === g || !k.set[i])));
+    if (ex.some(e => e.length < 4)) continue;
+    const own = new Set(ks.map(k => k.id));
+    let ms = null;
+    for (let t = 0; t < 8; t++) {
+      const cnt = new Uint8Array(CATS.length), tmp = [[], [], [], []], cand = ex.map(e => shuffle(e, r));
+      let ok = true;
+      for (let n = 0; n < 4 && ok; n++) for (let g = 0; g < 4 && ok; g++) {
+        const pick = cand[g].find(i => !tmp[g].includes(i) && CHECK_OF[i].every(k => own.has(k.id) || cnt[k.id] < 3));
+        if (pick == null) { ok = false; break; }
+        tmp[g].push(pick); CHECK_OF[pick].forEach(k => cnt[k.id]++);
+      }
+      if (ok) { ms = tmp; break; }
+    }
+    if (!ms) continue;
+    const groups = ms.map((m, g) => ({ k: ks[g].id, t: g, m: m.map(i => C[i].c) }));
+    return { seed, groups, order: shuffle(groups.flatMap(g => g.m), r) };
+  }
+  return null;
+}
+
+function fixedPuzzle(seed, date) {
+  const f = typeof CX_FIXED !== 'undefined' && CX_FIXED.days && CX_FIXED.days[date]; if (!f) return null;
+  const groups = f.map((g, t) => { const k = CATS.find(x => x.label === CX_FIXED.labels[g[0]]); return k && g.slice(1).every(c => byCode[c]) ? { k: k.id, t, m: g.slice(1) } : null; });
+  if (groups.some(g => !g)) return null;
+  return { seed, groups, order: shuffle(groups.flatMap(g => g.m), rngFrom(seed)) };
+}
+
+function newGame(mode, seed, day) {
+  const date = day || todayKey(), dated = mode === 'daily' || mode === 'archive';
+  const fx = dated && fixedPuzzle(seed, date);
+  const p = fx || buildPuzzle(seed); if (!p) return null;
+  const cp = shuffle([0, 1, 2, 3], rngFrom((seed ^ 0xc0105) >>> 0));
+  const S = { v: 7, mode, seed, groups: p.groups.map(g => ({ ...g, c: cp[g.t] })), left: p.order, found: [], guesses: [], mistakes: 0, over: false, won: false };
+  if (dated) { S.date = date; S.num = archNum(S.date, CX_FIRST); }
+  else if (mode === 'free' && !Histomingo.lives()) S.nolives = 1;
+  return S;
+}
+const groupOf = (S, c) => S.groups.findIndex(g => g.m.includes(c));
+
+let S = null, sel = [], mode = 'daily', view = 'home';
+try { if (new URLSearchParams(location.search).has('solo')) { view = 'solo'; history.replaceState(null, '', location.pathname); } } catch (e) {}
+const dailySaved = () => { const d = load('hcx-daily', null); return d && d.date === todayKey() ? d.S : null; };
+function save() {
+  if (!S) return;
+  if (S.mode === 'online' && TT) { pushProgress(); return; }
+  if (S.mode === 'online') { if (S.over && S.ms == null) S.ms = Math.max(0, now() - ((room && room.startAt) || now())); keep('hcx-online', { code: S.code, round: S.round, S }); pushProgress(); return; }
+  if (S.mode === 'daily') {
+    store('hcx-daily', { date: S.date, over: S.over, S });
+    if (S.over) {
+      const h = load('hcx-hist', {});
+      if (!h[S.date]) { h[S.date] = { w: S.won ? 1 : 0, m: S.mistakes, f: S.found.length, h: +S.hc || 0 }; store('hcx-hist', h); if (!TESTDAY) { Histomingo.clock.stop('connections', S.date, S.found.length / 4); Histomingo.account.done('connections'); } }
+    }
+  } else if (S.mode === 'archive') { const a = load('hcx-arch', {}); if (S.over && !S.pd) S.pd = Histomingo.dayKey(); a[S.date] = S; store('hcx-arch', a); }
+  else { if (S.over && !S.logged) { S.logged = 1; logSolo('hcx-solo', { w: S.won ? 1 : 0, p: S.won && !S.mistakes ? 1 : 0, f: S.found.length }); } store('hcx-free', S); }
+}
+function openDaily() { view = 'game'; mode = 'daily'; S = dailySaved() || dailyPreview(); sel = []; render(); }
+function openFree(seed) { view = 'game'; mode = 'free'; const f = load('hcx-free', null); S = seed == null && f && !f.over ? f : newGame('free', seed == null ? Math.floor(Math.random() * 1e9) : seed); sel = []; save(); render(); window.scrollTo(0, 0); }
+function openSolo() { const f = load('hcx-free', null); openFree(f && !f.over && !f.nolives === Histomingo.lives() ? undefined : Math.floor(Math.random() * 1e9)); }
+const archDay = k => { const e = load('hcx-hist', {})[k]; return e ? (e.w ? 'Solved' : e.f != null ? e.f + '/4 groups' : 'Played') : null; };
+function openArchive() { view = 'archive'; render(); window.scrollTo(0, 0); }
+function playArchive(k) { if (archDay(k)) { toast('You played this puzzle on its day.'); return; } const a = load('hcx-arch', {}); view = 'game'; mode = 'archive'; S = a[k] || newGame('archive', seedOf('histo-cx-' + k), k); sel = []; save(); render(); window.scrollTo(0, 0); }
+const archSquares = g => `<span class="dsq" style="grid-template-columns:repeat(4,1fr)" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${g.found.includes(i) ? 'g' + gcol(g.groups[i]) : ''}"></i>`).join('')}</span>`;
+const archiveView = () => header('Connec<span>tions</span>', 'Archive') + archiveHTML({ first: CX_FIRST, label: 'Puzzle', num: k => archNum(k, CX_FIRST), played: archDay, saved: k => load('hcx-arch', {})[k] || null, done: g => [g.found.length + '/4', archSquares(g)] });
+let dailyCache = null;
+const dailyPreview = () => { const k = todayKey(); if (!dailyCache || dailyCache.date !== k) dailyCache = newGame('daily', seedOf('histo-cx-' + k)); return dailyCache; };
+
+/* ---- With friends (rooms) ---- */
+const FB_OK = typeof firebase !== 'undefined' && !!(window.FIREBASE_CONFIG && /^https:\/\//.test(FIREBASE_CONFIG.databaseURL || ''));
+const MAX_PLAYERS = 6, ROOM_GAME = 'connections', TURN_MS = 30000;
+function keep(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+const ME = (() => { let id = load('hcx-pid', ''); if (!id) { id = Math.random().toString(36).slice(2, 12); keep('hcx-pid', id); } return id; })();
+let db = null, offset = 0, room = null, roomRef = null, roomCode = null, joining = false, myName = load('hcx-name', '') || (playerName() === 'Guest' ? '' : playerName().slice(0, 16)), leaveArmed = false;
+let TT = null, turnTick = null, turnT0 = null, turning = false;
+const TS = () => firebase.database.ServerValue.TIMESTAMP, now = () => Date.now() + offset;
+function initFB() {
+  if (!FB_OK) return false; if (db) return true;
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG); db = firebase.database(); db.ref('.info/serverTimeOffset').on('value', s => { offset = s.val() || 0; });
+    db.ref('.info/connected').on('value', s => { if (!s.val() || !roomRef) return; const ref = roomRef, on = ref.child('players/' + ME + '/on'); on.onDisconnect().set(false); ref.child('players/' + ME).once('value', p => { if (p.exists() && ref === roomRef) on.set(true); }); });
+  } catch (e) { return false; } return true;
+}
+const randRoom = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
+const ACN = () => { const a = window.Histomingo && Histomingo.account; return a && a.user && a.name ? String(a.name).trim().slice(0, 16) : (Histomingo.party && Histomingo.party.name()) || ''; };
+function needName() { const an = ACN(); if (an) { myName = an; return false; } const el = $('fname'); if (el) myName = el.value.trim().slice(0, 16); if (!myName) { toast('Type your name first.', 'bad'); return true; } keep('hcx-name', myName); return false; }
+const lobbyOrder = r => Object.keys(r.players || {}).filter(k => r.players[k].name).sort((a, b) => (r.players[a].t || 0) - (r.players[b].t || 0));
+const pinStyle = i => `background:var(--p${i % 6})`;
+const SIGNED = () => !!(window.Histomingo && Histomingo.account && Histomingo.account.user);
+async function createRoom() {
+  if (!SIGNED() && !(Histomingo.party && Histomingo.party.on())) { Histomingo.account.signIn(); return; }
+  if (needName() || !initFB()) return;
+  try { let code = ''; for (let i = 0; i < 8; i++) { code = randRoom(); const ex = await db.ref('rooms/' + code).get(); if (!ex.exists()) break; } await db.ref('rooms/' + code).set({ game: ROOM_GAME, host: ME, created: TS(), status: 'lobby', round: 0, players: { [ME]: { name: myName, t: TS(), on: true } } }); listenRoom(code); } catch (e) { toast('Could not create room.', 'bad'); }
+}
+async function joinRoom(raw) {
+  const code = (raw || '').toUpperCase().replace(/[^A-Z]/g, ''); if (code.length !== 4 || needName() || !initFB() || joining) return; joining = true;
+  try {
+    let why = '';
+    const res = await db.ref('rooms/' + code).transaction(r => { why = ''; if (!r) return r; if (r.game !== ROOM_GAME) { why = 'other'; return; } r.players = r.players || {}; if (r.players[ME] && r.players[ME].name) { r.players[ME].name = myName; r.players[ME].on = true; return r; } if (lobbyOrder(r).length >= MAX_PLAYERS) { why = 'full'; return; } r.players[ME] = { name: myName, t: now(), on: true }; return r; });
+    const val = res.snapshot.val(); if (!val || why || !res.committed) { toast('Could not join room.', 'bad'); return; } listenRoom(code);
+  } catch (e) { toast('Could not join.', 'bad'); } finally { joining = false; }
+}
+const cxDone = r => { const p = r && r.players && r.players[ME]; return !!(r && r.status === 'play' && p && p.r === r.round && p.done); };
+function listenRoom(code, resume) {
+  if (roomRef) roomRef.off(); roomCode = code; roomRef = db.ref('rooms/' + code); keep('hcx-room', code); Histomingo.room.seen('hcx-room'); view = 'room'; leaveArmed = false;
+  const ref = roomRef; let first = true; ref.child('players/' + ME + '/on').onDisconnect().set(false);
+  ref.on('value', snap => {
+    if (ref !== roomRef) return; const r = snap.val();
+    if (!r || !r.players || !r.players[ME] || !r.players[ME].name) { dropRoom(); view = resume && first ? 'home' : 'friends'; render(); return; }
+    if (resume && first && !Histomingo.room.resume('hcx-room', cxDone(r))) { dropRoom(); view = 'home'; render(); return; }
+    first = false; room = r; Histomingo.room.seen('hcx-room'); syncRoom();
+  });
+}
+function dropRoom() { if (roomRef) { roomRef.off(); try { roomRef.child('players/' + ME + '/on').onDisconnect().cancel(); } catch (e) {} } room = null; roomRef = null; roomCode = null; TT = null; if (S && S.mode === 'online') S = null; Histomingo.room.forget('hcx-room'); }
+async function leaveRoom(home) { const ref = roomRef; if (ref) { try { await ref.transaction(x => { if (!x || !x.players) return x; if (x.status === 'lobby') delete x.players[ME]; else if (x.players[ME]) x.players[ME].on = false; const here = lobbyOrder(x).filter(k => x.players[k].on !== false); if (!here.length) return null; if (x.host === ME) x.host = here[0]; return x; }); } catch (e) {} } dropRoom(); keep('hcx-online', null); view = home ? 'home' : 'friends'; sel = []; render(); }
+function syncRoom() {
+  const r = room; mode = 'online';
+  if (r.status === 'play' && r.seed != null && r.order) {
+    const prev = S && S.mode === 'online' && S.code === roomCode && S.round === r.round ? S : null; TT = cxReplay(r);
+    if (TT) { const o = TT.S; if (prev && prev.left) { const keepL = prev.left.filter(c => o.left.includes(c)); o.left = keepL.concat(o.left.filter(c => !keepL.includes(c))); } if (!prev) sel = []; sel = sel.filter(c => o.left.includes(c)); o.n = TT.n; S = o; pushProgress(); }
+    if (!turnTick && S && !S.over) turnTick = setInterval(onTurnTick, 250);
+  } else if (S && S.mode === 'online') { S = null; TT = null; }
+  if (view === 'room' && !turning) render();
+}
+const movesOf = r => { const m = r && r.mv; return !m ? [] : Array.isArray(m) ? m.filter(Boolean) : Object.keys(m).sort((a, b) => a - b).map(k => m[k]); };
+function cxReplay(r) {
+  const s = newGame('online', r.seed); if (!s) return null; s.code = roomCode; s.round = r.round;
+  const sc = {}, ok = {}, mv = movesOf(r); let last = null, dry = 0; s.fh = []; const np = Math.max(1, (r.order || []).length);
+  const clue = () => { if (++dry % (3 * np)) return; const g = hintOrder(s).find(i => !s.found.includes(i) && !s.fh.includes(i)); if (g != null) { s.fh.push(g); last.clue = g; } };
+  for (const m of mv) {
+    if (s.over) break;
+    if (!m.g || m.g === '-') { last = { p: m.p, t: !!m.t }; clue(); continue; }
+    const cs = String(m.g).split(','), gs = cs.map(c => groupOf(s, c)), counts = {}; gs.forEach(g => counts[g] = (counts[g] || 0) + 1);
+    const best = Math.max(...Object.values(counts)); s.guesses.push(cs);
+    if (best === 4) { const g = gs[0]; s.found.push(g); s.by = s.by || {}; s.by[g] = m.p; s.left = s.left.filter(c => !cs.includes(c)); sc[m.p] = (sc[m.p] || 0) + 25; ok[m.p] = (ok[m.p] || 0) + 1; last = { p: m.p, g }; dry = 0; if (s.found.length === 3) { const g4 = [0, 1, 2, 3].find(i => !s.found.includes(i)); s.found.push(g4); s.left = []; last.auto = g4; } if (s.found.length === 4) { s.over = true; s.won = true; } }
+    else { s.mistakes++; last = { p: m.p, one: best === 3, bad: 1 }; clue(); }
+  }
+  return { S: s, sc, ok, last, n: mv.length };
+}
+const nextTurn = (x, from) => { const o = x.order || []; for (let k = 1; k <= o.length; k++) { const j = (from + k) % o.length, p = x.players[o[j]]; if (p && p.on !== false) return j; } return (from + 1) % Math.max(1, o.length); };
+const myTurn = () => !!(TT && S && !S.over && room && room.order && room.order[room.turn || 0] === ME);
+async function pushMove(g, timeout) {
+  const r = room; if (!roomRef || !r || !r.order) return false; const n = movesOf(r).length, round = r.round, tEnd = r.tEnd;
+  try { const res = await roomRef.transaction(x => { if (!x || x.status !== 'play' || x.round !== round || movesOf(x).length !== n || !x.order) return; const who = x.order[x.turn || 0]; if (timeout ? (x.tEnd !== tEnd || now() < x.tEnd) : who !== ME) return; const mv = movesOf(x); mv.push(timeout ? { p: who, g: '-', t: 1 } : { p: ME, g }); x.mv = mv; const t = cxReplay(x); if (t && t.S.over) x.tEnd = 0; else { x.turn = nextTurn(x, x.turn || 0); x.tEnd = now() + TURN_MS; } return x; }, undefined, false); return res.committed; } catch (e) { return false; }
+}
+function onTurnTick() {
+  const r = room; if (!TT || !r || r.status !== 'play' || !r.tEnd || !S || S.over) { clearInterval(turnTick); turnTick = null; return; }
+  const left = r.tEnd - now(), bar = document.querySelector('.tk-track .tbar'), sub = $('tleft');
+  if (bar) { bar.style.width = Math.max(0, Math.min(100, left / TURN_MS * 100)) + '%'; bar.classList.toggle('low', left <= 5000); }
+  if (sub) sub.textContent = Histomingo.mmss(Math.min(left, TURN_MS));
+  if (left <= (r.order[r.turn || 0] === ME ? -300 : -2500) && turnT0 !== r.tEnd) { turnT0 = r.tEnd; pushMove(null, true).then(ok => { if (!ok) setTimeout(() => { if (turnT0 === r.tEnd) turnT0 = null; }, 3000); }); }
+}
+function submitTurn() { if (!myTurn() || sel.length !== 4) return; Histomingo.stat('start'); const key = sel.slice().sort().join(); if (S.guesses.some(g => g.slice().sort().join() === key)) { toast('Already tried these four.'); return; } const g = sel.join(','); sel = []; pushMove(g, false); render(); }
+const tNm = pid => ((room.players[pid] || {}).name || 'Someone');
+function turnTicketHTML() {
+  const r = room, o = r.order || [], cur = o[r.turn || 0], mine = cur === ME, L = TT.last; let line = '';
+  if (L) { const who = L.p === ME ? 'You' : tNm(L.p); line = L.g != null ? `${who} found ${CATS[S.groups[L.g].k].label}: +25.` : L.t ? `${who}'s time ran out.` : `${who}: ${L.one ? 'one away' : 'not a group'}.`; line += ' '; }
+  else line = `${mine ? 'You start' : tNm(cur) + ' starts'}, chosen at random. `;
+  line += mine ? 'Pick four figures, then Submit.' : 'Watch the board and get ready.';
+  const stub = o.map((pid, i) => { const p = r.players[pid] || {}; return `<div class="tk-c pl${pid === cur ? ' on' : ''}${p.on === false ? ' off' : ''}"><i><span class="pin" style="${pinStyle(i)}"></span>${esc(p.name || 'Gone')}</i><b>${TT.sc[pid] || 0}</b></div>`; }).join('')
+    + Histomingo.tk('Time', `<span id="tleft">${Histomingo.mmss(Math.min(TURN_MS, Math.max(0, (r.tEnd || 0) - now())))}</span>`);
+  return Histomingo.ticket(Histomingo.hello('think', mine ? 'Your turn' : tNm(cur) + "'s turn", line, { key: 'turn' }), stub, { timer: 30, color: `var(--p${Math.max(0, o.indexOf(cur)) % 6})`, mode: 'friends' });
+}
+function turnResultHTML() {
+  const o = room.order || [], list = o.map((pid, i) => ({ pid, i, name: tNm(pid), on: (room.players[pid] || {}).on !== false, s: TT.sc[pid] || 0, ok: TT.ok[pid] || 0 })).sort((a, b) => b.s - a.s || a.i - b.i);
+  const pos = list.findIndex(p => p.pid === ME) + 1, mine = TT.sc[ME] || 0;
+  if (Histomingo.party) Histomingo.party.result(list.map(p => ({ n: p.name, p: p.s })));
+  if (pos) logFriends('hcx-friends', roomCode + ':' + S.round + ':' + (room.startAt || ''), pos, TT.ok[ME] || 0, 0);
+  return `<section class="panel">${Histomingo.hello(pos === 1 ? 'happy' : 'think', pos === 1 ? 'You win.' : 'Everyone has finished.', '', { key: 'res' })}<span class="label">Room ${roomCode} · game ${S.round}</span><p class="big">${mine} points</p>
+    <div class="players">${list.map((p, k) => `<div class="lp${p.pid === ME ? ' me' : ''}${p.on ? '' : ' off'}"><span class="rk">${k + 1}</span><span class="pin" style="${pinStyle(p.i)}"></span>${esc(p.name)}<span class="tag">${p.s} pts · ${p.ok} groups</span></div>`).join('')}</div>
+    <pre class="sharebox" id="share">${esc(shareText())}</pre>${SHARE_BTN}<div class="row-btns sharerow"><button class="primary" id="rematch" style="flex:1">Play again</button></div></section>`;
+}
+function pushProgress() { if (!roomRef || !S || S.mode !== 'online' || S.code !== roomCode) return; const p = { r: S.round, f: TT ? TT.ok[ME] || 0 : S.found.length, s: TT ? TT.sc[ME] || 0 : 0, done: S.over, on: true }; roomRef.child('players/' + ME).update(p).catch(() => {}); }
+async function startRound() {
+  if (!roomRef || !room) return; let seed; do { seed = Math.floor(Math.random() * 1e9); } while (!buildPuzzle(seed));
+  const round = (room.round || 0) + 1;
+  try { await roomRef.transaction(x => { if (!x || (x.round || 0) >= round) return; x.status = 'play'; x.round = round; x.seed = seed; x.startAt = now(); const ord = lobbyOrder(x).filter(k => x.players[k].on !== false); x.order = ord; x.turn = Math.floor(Math.random() * ord.length); x.mv = null; x.tEnd = x.startAt + TURN_MS + 1000; return x; }, undefined, false); } catch (e) {}
+}
+const roomPlayers = () => lobbyOrder(room).map((pid, i) => ({ pid, i, ...room.players[pid], cur: room.players[pid].r === room.round }));
+function lobbyHTML() { return header('Connec<span>tions</span>', ''); }
+function friendsHTML() { return header('Connec<span>tions</span>', ''); }
+
+function tap(c) { if (!S || S.over || turning) return; if (TT && !myTurn()) return; const i = sel.indexOf(c); if (i >= 0) sel.splice(i, 1); else if (sel.length < 4) sel.push(c); render(); }
+const cxKey = () => S ? S.mode + ':' + (S.date || S.seed) + ':' + (S.code || '') + ':' + (S.round || '') : '';
+const leftTxt = () => { if (S.mode === 'online' || S.nolives) return 'Keep going.'; const l = MAX_MISTAKES - S.mistakes; return l + ' li' + (l === 1 ? 'fe' : 'ves') + ' left.'; };
+function submit() {
+  if (!S || S.over || turning || sel.length !== 4) return; Histomingo.stat('start');
+  const key = sel.slice().sort().join();
+  if (S.guesses.some(g => g.slice().sort().join() === key)) { say(cxKey(), 'think', 'Hold on.', 'You already tried these four. Swap one.'); render(); return; }
+  const gs = sel.map(c => groupOf(S, c)), counts = {}; gs.forEach(g => counts[g] = (counts[g] || 0) + 1);
+  const best = Math.max(...Object.values(counts));
+  S.guesses.push(sel.slice());
+  if (best === 4) {
+    const g = gs[0], picked = sel.slice(); S.found.push(g); S.left = S.left.filter(c => !picked.includes(c)); sel = [];
+    if (S.found.length === 4) { S.over = true; S.won = true; }
+    const left = 4 - S.found.length;
+    picked.forEach(c => { if (Histomingo.ATLAS[c]) Histomingo.stamp('connections', byCode[c].n, '', c); });
+    Histomingo.stamp('connections', CATS[S.groups[g].k].label);
+    say(cxKey(), 'happy', 'Logged: ' + CATS[S.groups[g].k].label + '.', left ? left + ' group' + (left === 1 ? '' : 's') + ' to go.' : 'All four groups found.');
+    save(); turnOver(picked, gcol(S.groups[g]), () => { popped = S.groups[g]; render(); popped = null; }); return;
+  }
+  S.mistakes++;
+  if (S.mode !== 'online' && !S.nolives && S.mistakes >= MAX_MISTAKES) { S.over = true; S.won = false; sel = []; save(); render(); return; }
+  if (best === 3) say(cxKey(), 'think', 'One away.', 'Three of these four belong together. ' + leftTxt());
+  else say(cxKey(), 'sad', 'Not quite.', "That's not a group. " + leftTxt());
+  save(); render(true);
+}
+function turnOver(cs, t, done) {
+  const els = cs.map(c => app.querySelector(`.cx-grid [data-c="${c}"]`)).filter(Boolean);
+  if (els.length !== 4 || matchMedia('(prefers-reduced-motion:reduce)').matches) { done(); return; }
+  turning = true; els.forEach(e => { e.classList.remove('on'); e.classList.add('turn'); });
+  setTimeout(() => { els.forEach(e => { const c = e.dataset.c; e.classList.remove('turn'); e.classList.add('flipped', 'g' + t); }); }, 220);
+  setTimeout(() => { turning = false; done(); }, 900);
+}
+
+function shareText() {
+  const rows = S.guesses.map(g => g.map(c => TEMOJI[gcol(S.groups[groupOf(S, c)])]).join(''));
+  const G = Histomingo.share('Connections'), head = S.mode === 'daily' ? `${G} #${S.num}` : S.mode === 'archive' ? `${G} ${Histomingo.archNo(S.num)} (archive)` : S.mode === 'online' ? `${G} (with friends)` : `${G} (practice)`;
+  const sum = S.groups.map((g, i) => S.found.includes(i) ? TEMOJI[gcol(g)] : '⬜').join('');
+  return head + (hintsShown() ? ' · ' + hintsShown() + ' categor' + (hintsShown() === 1 ? 'y' : 'ies') + ' shown' : '') + ' — ' + (S.won ? `solved with ${S.mistakes} mistake${S.mistakes === 1 ? '' : 's'}` : `${S.found.length}/4 groups`) + '\n' + sum + (rows.length ? '\n\n' + rows.join('\n') : '');
+}
+const shareLink = () => S.mode === 'free' ? pageLink('?p=' + S.seed) : pageLink();
+const shareMessage = () => shareText() + '\n\nPlay Connections: ' + shareLink();
+
+let popped = null;
+const groupBy = g => { if (!TT || !S || S.mode !== 'online' || !S.by || !room) return null; const pid = S.by[S.groups.indexOf(g)]; if (pid == null) return { none: 1 }; const o = room.order || [], k = Math.max(0, o.indexOf(pid)) % 6; return { k, n: ((room.players || {})[pid] || {}).name || 'Gone' }; };
+const groupHTML = (g, miss) => {
+  const k = CATS[g.k], w = miss ? null : groupBy(g);
+  return `<div class="grp g${gcol(g)}${miss ? ' miss' : ''}${g === popped ? ' new' : ''}"${w && !w.none ? ` style="box-shadow:0 0 0 3px var(--p${w.k})"` : ''}>${w ? `<span class="gby">${w.none ? 'Nobody · 0' : `<span class="pin" style="${pinStyle(w.k)}"></span>${esc(w.n)} <b>+25</b>`}</span>` : ''}<span class="gl">${esc(k.label)}<button class="ib" data-info="${k.id}" aria-label="What this category means">i</button></span>
+    <span class="gm">${g.m.map(c => `<span class="gi"><small>${esc(byCode[c].era)}</small><span>${esc(byCode[c].n)}</span></span>`).join('')}</span></div>`;
+};
+const tileHTML = (c, attr) => {
+  const f = byCode[c], n = f.n, on = attr === 'data-c' && sel.includes(c);
+  return `<button class="tile${on ? ' on' : ''}${n.length > 12 || n.split(' ').some(w => w.length >= 10) ? ' long' : ''}${n.length > 18 ? ' xl' : ''}" ${attr}="${c}" aria-pressed="${on}" lang="en"><span class="tera">${esc(f.era)}</span><span class="tn">${esc(n)}</span></button>`;
+};
+
+function cxAverage(h) { const known = Object.values(h).map(e => e.w ? 4 : e.f).filter(f => f != null); return known.length ? EU(known.reduce((a, b) => a + b, 0) / known.length, 1) + '/4' : '–'; }
+function myStatsHTML() {
+  const h = load('hcx-hist', {}), so = load('hcx-solo', null) || { n: 0 }, fr = friendsOf('hcx-friends');
+  return statsPageHTML({ game: 'Connections', hist: h, unit: 'puzzle', avg: cxAverage(h), lbs: d => [{ path: 'lb/connections', dates: d }], num: k => 'Puzzle #' + dayNum(k, CX_FIRST),
+    solo: { n: so.n, unit: 'puzzle', medal: so.n ? Math.round(so.w / so.n * 100) + '%' : 0, stats: [[so.w, 'solved'], [so.p, 'perfect'], [so.n ? EU(so.f / so.n, 1) : 0, 'groups']] },
+    friends: Object.assign(fr, { third: [fr.fast ? fmtTime(fr.fast) : '–', 'fastest'] }) });
+}
+const rulesPanel = (on, free) => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Find four groups of four historical figures that share a trait. Pick four and tap <b>Submit</b>. ${on ? 'With friends you take turns, 30 s each.' : `A wrong four costs one of your ${MAX_MISTAKES} lives. ${free ? '25 points a group, −10 a mistake or category shown.' : '25 yrs a group, −10 yrs a mistake or category shown; each group found keeps at least 10 yrs.'}`}<button type="button" class="qhelp">How to play</button></p></section>`;
+
+function render(keepShake) {
+  if (view === 'home') { openDaily(); return; }
+  if (!TESTDAY && view === 'game' && S && S.mode === 'daily') { const d = dailySaved(); if (!(d && d.over)) Histomingo.clock.start('connections', todayKey()); }
+  if (view === 'friends') { app.innerHTML = friendsHTML(); bind(); return; }
+  if (view === 'solo') { openSolo(); return; }
+  if (view === 'archive') { app.innerHTML = archiveView(); bind(); return; }
+  if (view === 'room' && (!room || room.status !== 'play' || !S || S.mode !== 'online')) { app.innerHTML = room ? lobbyHTML() : header('Connec<span>tions</span>', '') + `<section class="panel"><p class="hint">Connecting to the room…</p></section>`; bind(); return; }
+  if (!S) { app.innerHTML = header('Connections', '') + `<section class="panel"><p class="hint">Could not build a puzzle.</p></section>`; bind(); return; }
+  const on = S.mode === 'online', coord = S.mode === 'daily' ? 'Daily #' + S.num : S.mode === 'archive' ? 'Archive ' + Histomingo.archNo(S.num) : on ? 'Room ' + roomCode : '';
+  let h = header('Connec<span>tions</span>', coord, 0, S.mode === 'free');
+  if (on) h += `<div class="backline"><button class="linkbtn" id="leave">${leaveArmed ? 'Tap again to leave' : '← Leave'}</button><span class="ht">With friends</span></div>`;
+  watchResult(cxKey(), S.over);
+  if (S.over && !on && (S.mode === 'daily' || S.mode === 'free' || S.mode === 'archive')) {
+    app.innerHTML = h + resultHTML(`<div class="cx-board">${S.found.map(g => groupHTML(S.groups[g])).join('')}${S.groups.map((g, i) => S.found.includes(i) ? '' : groupHTML(g, true)).join('')}</div>`) + (S.mode === 'daily' ? rankingHTML() : '');
+    bind(); return;
+  }
+  if (S.over) h += on ? turnResultHTML() : resultHTML();
+  else if (on && TT) h += turnTicketHTML();
+  else {
+    const cell = Histomingo.tk, left = MAX_MISTAKES - S.mistakes;
+    h += Histomingo.ticket(moodHTML(cxKey(), 'pass', '4 groups to solve.', 'Pick four figures that share something, then Submit.'),
+      cell('Traveler', esc(Histomingo.traveller()), 'tk-name') + cell('Groups', S.found.length + '/4') + cell(S.mode === 'daily' ? 'yrs' : 'Points', Histomingo.cxPts(S.found.length, S.mistakes, S.hc), 'tk-pts') + (on || S.nolives ? cell('Mistakes', S.mistakes, 'tk-gs') : cell('Lives', livesHTML(left, MAX_MISTAKES), 'tk-gs')), { mode: S.mode === 'free' ? 'practice' : S.mode === 'online' ? 'friends' : S.mode, num: S.num });
+  }
+  h += `<div class="cx-board">`;
+  S.found.forEach(g => h += groupHTML(S.groups[g]));
+  if (S.over) S.groups.forEach((g, i) => { if (!S.found.includes(i)) h += groupHTML(g, true); });
+  else h += `<div class="cx-grid${keepShake ? ' shake' : ''}">${S.left.map(c => tileHTML(c, 'data-c')).join('')}</div>`;
+  h += `</div>`;
+  if (!S.over) {
+    if (on && TT && !myTurn()) h += `<div class="cx-actions"><button class="ghost" id="shuf">Shuffle</button></div>${rulesPanel(on, false)}`;
+    else h += `<div class="cx-actions"><button class="ghost" id="shuf">Shuffle</button><button class="ghost" id="desel" ${sel.length ? '' : 'disabled'}>Deselect all</button><button class="primary" id="submit" ${sel.length === 4 ? '' : 'disabled'}>Submit</button></div>${on ? '' : giveUpHTML()}${catsHTML()}${rulesPanel(on, S.mode === 'free')}`;
+  }
+  app.innerHTML = h; bind();
+}
+const hintsShown = () => +S.hint || 0;
+function hintOrder(G) { G = G || S; return G.groups.map((g, i) => i).sort((a, b) => G.groups[a].t - G.groups[b].t); }
+function catsHTML() {
+  const n = hintsShown(), shown = hintOrder().slice(0, n), left = hintOrder().filter(i => !shown.includes(i) && !S.found.includes(i));
+  const btn = left.length ? `<button class="linkbtn cx-hintbtn" id="hint">${n ? 'Show another category' : 'Stuck? Show a category'}${S.mode === 'daily' || S.mode === 'archive' ? ' (−10 yrs)' : ' (−10 points)'}</button>` : '';
+  if (!n) return btn;
+  return `<section class="panel cx-cats"><span class="label">Categories shown</span><ul>${shown.map(i => CATS[S.groups[i].k]).map(k => `<li>${esc(k.label)} <button class="ib" data-info="${k.id}" aria-label="What this category means">i</button></li>`).join('')}</ul>${btn}</section>`;
+}
+function resultHTML(body) {
+  if (S.mode === 'daily') return `${Histomingo.doneTicket('connections', S.num, S.found.length + ' of 4', 'next in ' + nextIn(), body)}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns">${nextGameBtn('connections')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
+  if (S.mode === 'archive' && body !== undefined) return `${Histomingo.archTicket({ id: 'connections', num: S.num, day: S.date, state: S, score: S.found.length + ' of 4', detail: S.mistakes + ' mistake' + (S.mistakes === 1 ? '' : 's'), body })}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  const st = load('hcx-solo', { n: 0 }), m = S.mistakes;
+  return `${Histomingo.soloTicket({ id: 'connections', what: S.nolives ? 'Unlimited' : MAX_MISTAKES + ' lives', score: S.found.length + ' of 4', best: 'Solved ' + (st.w || 0) + ' of ' + (st.n || 0), detail: m + ' mistake' + (m === 1 ? '' : 's'), body })}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="again" style="flex:1">New puzzle</button>${SHARE_BTN.replace('Share result', 'Share')}</div>`;
+}
+const rankingHTML = () => Histomingo.account.rankingHTML('connections', { what: 'puzzle', score: r => [EU(Histomingo.rowKm('connections', r, todayKey())) + ' yrs', r.s + '/4'] });
+Histomingo.account.onChange((why, typing) => { if (why === 'adopt' && S && S.mode === 'daily') { const d = dailySaved(); if (d) { S = d; sel = []; liveKey = ''; } } if (!typing && (view === 'home' || view === 'game' && S && S.over)) render(); });
+if (Histomingo.party) Histomingo.party.game({ stats: pos => room && S && logFriends('hcx-friends', roomCode + ':' + S.round + ':' + (room.startAt || ''), pos, TT && TT.ok[ME] || 0, 0), turns: () => movesOf(room).length, points: () => room ? roomPlayers().filter(p => p.cur).map(p => ({ n: p.name, p: TT && TT.sc[p.pid] || 0 })) : [], room: () => roomCode, host: () => !!room && room.host === ME, lobby: () => !!room && room.status === 'lobby', count: () => room ? lobbyOrder(room).length : 0, names: () => room ? lobbyOrder(room).map(k => room.players[k].name) : [], create: createRoom, join: joinRoom, start: startRound });
+
+function rulesHTML() {
+  return `<h3>The idea</h3><ul>
+  <li>16 historical figures form <b>four groups of four</b>. Each group shares a verified historical connection.</li>
+  <li>There is only one valid split among the puzzle's checked categories.</li>
+  <li>Tap <span class="ib">i</span> on a found group for its explanation.</li></ul>
+  <h3>How to play</h3><ul>
+  <li>Tap four figures, then <b>Submit</b>.</li>
+  <li>Wrong: you lose one of your <b>${MAX_MISTAKES} lives</b>. "One away" means three of the four belong together.</li>
+  <li><b>Show a category</b> reveals one hidden group label for −10 yrs (or −10 points in Practice).</li></ul>
+  <h3>Years</h3><ul>
+  <li>25 yrs per group found, −10 yrs per mistake or hint (minimum 10 yrs per found group), +20 yrs for a perfect solve.</li></ul>`;
+}
+function bind() {
+  Histomingo.where(view === 'friends' || view === 'room' || S && S.mode === 'online' && view === 'game' ? 'friends' : view === 'solo' || view === 'game' && S && S.mode === 'free' ? 'solo' : '');
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => tap(b.dataset.c));
+  if ($('archback')) $('archback').onclick = toArchive;
+  app.querySelectorAll('[data-arch]').forEach(b => b.onclick = () => playArchive(b.dataset.arch));
+  app.querySelectorAll('[data-info]').forEach(b => b.onclick = () => { const k = CATS[+b.dataset.info]; dialog(esc(k.label), `<p>${esc(k.desc)}</p>`); });
+  if ($('shuf')) $('shuf').onclick = () => { S.left = shuffle(S.left, Math.random); save(); render(); };
+  if ($('desel')) $('desel').onclick = () => { sel = []; render(); };
+  if ($('submit')) $('submit').onclick = TT && S && S.mode === 'online' ? submitTurn : submit;
+  bindGiveUp(() => { if (!S || S.over || S.mode === 'online') return; S.over = true; S.won = false; sel = []; say(cxKey(), 'sad', 'Gave up.', `${S.found.length} of 4 groups found.`); save(); render(); window.scrollTo(0, 0); });
+  if ($('hint')) $('hint').onclick = () => { const n = hintsShown(), left = hintOrder().slice(n).filter(i => !S.found.includes(i)); if (!left.length) return; S.hint = hintOrder().indexOf(left[0]) + 1; S.hc = (+S.hc || 0) + 1; save(); render(); };
+  if ($('copy')) $('copy').onclick = () => share(shareMessage());
+  if ($('again')) $('again').onclick = () => openFree(Math.floor(Math.random() * 1e9));
+  if ($('rematch')) $('rematch').onclick = startRound;
+  if ($('leave')) $('leave').onclick = () => { if (S && S.mode === 'online' && !S.over && !leaveArmed) { leaveArmed = true; render(); return; } leaveRoom(); };
+}
+(() => {
+  const ak = Histomingo.askedDay(CX_FIRST); if (ak) { openDay(ak); return; }
+  const p = TESTQ.get('p'), back = Histomingo.room.saved('hcx-room');
+  const clean = () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} };
+  if (p && /^\d{1,10}$/.test(p)) { openFree(+p); clean(); return; }
+  if (back && Histomingo.party && Histomingo.party.on() && initFB()) { listenRoom(back, true); render(); return; }
+  render();
+})();
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (roomCode && room && Histomingo.room.stale(cxDone(room))) { leaveRoom(true); return; } if (view === 'game' && mode === 'daily' && S && S.date !== todayKey()) openDaily(); });
+</script>
+</body>
+</html>
