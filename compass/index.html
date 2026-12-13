@@ -75,7 +75,7 @@
 <footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
 <div id="layer"></div>
 
-<script src="../data/history.js?v=2026120501"></script>
+<script src="../data/history.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
 <script src="../shared/minigames.js?v=2026120501"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -85,6 +85,8 @@
 <script>
 const CLUES = 5, PER = 5, FIRST = '2026-12-05';
 const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+// the compass shows exact distances in years, so events whose year is only conventional or approximate stay out
+const CEV = EVENTS.filter(e => !e.ap);
 EVENTS.forEach(e => {
   e.k = N(e.n);
   e.ak = (e.al || []).map(N);
@@ -100,7 +102,7 @@ const CK = {};
 function cluesFor(t, pre = [], skip = [], v = 0) {
   const used = new Set([t.c, ...pre, ...skip]);
   const r = rngFrom(seedOf('htc-cl-' + t.c + '-' + v));
-  const cand = EVENTS.filter(e => !used.has(e.c)).map(e => ({
+  const cand = CEV.filter(e => !used.has(e.c)).map(e => ({
     e, diff: e.y - t.y, abs: Math.abs(e.y - t.y), tie: r()
   }));
   // 5 distance brackets from far -> near
@@ -132,7 +134,7 @@ function nextOf(q) {
   const full = cluesFor(t, pre, q.tries, q.v || 0);
   if (full[have.length]) return full[have.length];
   const used = new Set([t.c, ...pre, ...q.tries]);
-  const rem = EVENTS.filter(e => !used.has(e.c)).map(e => ({ c: e.c, d: e.y - t.y })).sort((a, b) => Math.abs(a.d) - Math.abs(b.d));
+  const rem = CEV.filter(e => !used.has(e.c)).map(e => ({ c: e.c, d: e.y - t.y })).sort((a, b) => Math.abs(a.d) - Math.abs(b.d));
   return rem[0] || null;
 }
 
@@ -214,7 +216,7 @@ function compassHTML(q, o) {
     h += `<div class="lab${l.bad ? ' bad' : ''}${isNewLab ? ' new' : ''}" style="left:${l.px}%;top:${l.py}%${l.bad && q.by && q.by[l.x.c] != null ? ';--bad:' + badCol(l.x) : ''}"><b>${esc(l.nm)}</b><span>${esc(l.yt)}</span></div>`;
   });
   const t = evByCode[q.c];
-  const mid = o.done ? `<div class="ctr ${q.st === 'right' ? 'ok' : 'ok miss'}"><small>${esc(fmtYear(t.y))}</small>${esc(t.n)}</div>` : '<div class="ctr">?</div>';
+  const mid = o.done ? `<div class="ctr ${q.st === 'right' ? 'ok' : 'ok miss'}"><small>${esc(evYear(t))}</small>${esc(t.n)}</div>` : '<div class="ctr">?</div>';
   return `<div class="cmp" role="img" aria-label="Time compass">${s}${h}${mid}</div>`;
 }
 
@@ -233,7 +235,7 @@ const onCompass = (q, c) => q.tries.includes(c) || shown(q).some(x => x.c === c)
 function matches(t) {
   const k = N(t); if (k.length < 2) return [];
   const ex = [], st = [], wd = [], ins = [];
-  for (const e of EVENTS) {
+  for (const e of CEV) {
     if (e.k === k || e.ak.includes(k)) ex.push(e);
     else if (e.k.startsWith(k) || e.ak.some(a => a.startsWith(k))) st.push(e);
     else if (e.wk.some(w => w.startsWith(k))) wd.push(e);
@@ -291,12 +293,12 @@ const firstOf = G => G.qs.filter(q => q.st === 'right' && lv(q) === CLUES).lengt
 
 const deskHTML = G => `<div class="desk" role="group" aria-label="The five events">${G.qs.map((q, i) => {
   const cur = i === G.sel && !G.over && G.left == null, cls = [cur ? 'sel' : '', q.st === 'right' ? 'right' : q.st === 'wrong' ? 'wrong' : ''].join(' ');
-  return `<button data-tv="${i}" class="${cls}" aria-label="Event ${i + 1}${q.st === 'play' ? '' : ': ' + esc(evByCode[q.c].n)}"${cur ? ' aria-current="step"' : ''}${G.mode === 'online' && RACE.turns() ? RACE.winStyle(i) : ''}>${q.st !== 'play' ? `<span class="ebadge">${esc(fmtYear(evByCode[q.c].y))}</span><b>${q.st === 'right' ? '+' + q.p : '0'}</b>` : cur ? `NOW<b>${i + 1}</b>` : `#${i + 1}<b>–</b>`}</button>`;
+  return `<button data-tv="${i}" class="${cls}" aria-label="Event ${i + 1}${q.st === 'play' ? '' : ': ' + esc(evByCode[q.c].n)}"${cur ? ' aria-current="step"' : ''}${G.mode === 'online' && RACE.turns() ? RACE.winStyle(i) : ''}>${q.st !== 'play' ? `<span class="ebadge">${esc(evYear(evByCode[q.c]))}</span><b>${q.st === 'right' ? '+' + q.p : '0'}</b>` : cur ? `NOW<b>${i + 1}</b>` : `#${i + 1}<b>–</b>`}</button>`;
 }).join('')}</div>`;
 const cluesText = q => q.k + ' clue' + (q.k === 1 ? '' : 's') + (q.tries.length ? ', ' + q.tries.length + ' wrong' : '');
 function leftHTML(G, i) {
   const q = G.qs[i], t = evByCode[q.c], ok = q.st === 'right';
-  return `<div class="reveal${ok ? '' : ' wrong'}"><span class="label">Event ${i + 1} of ${G.qs.length}</span>${compassHTML(q, { done: 1 })}<b class="ln">${esc(t.n)}</b><span class="ls">${esc(fmtYear(t.y))} · ${esc(t.where)}</span><span class="lst">${ok ? 'STAMPED' : 'MISSED'}</span>
+  return `<div class="reveal${ok ? '' : ' wrong'}"><span class="label">Event ${i + 1} of ${G.qs.length}</span>${compassHTML(q, { done: 1 })}<b class="ln">${esc(t.n)}</b><span class="ls">${esc(evYear(t))} · ${esc(t.where)}</span><span class="lst">${ok ? 'STAMPED' : 'MISSED'}</span>
     <span class="ls">${ok ? '+' + q.p + ' ' + unit(G, 2) + ' · ' + cluesText(q) : '0 ' + unit(G, 0) + (q.tries.length ? (G.mode === 'online' ? ' · tried ' : ' · you said ') + q.tries.map(x => esc(evByCode[x].n)).join(', ') : '')}</span>
     <button class="primary" id="nexttv">${G.over ? 'See your result' : 'Next event →'}</button></div>`;
 }
@@ -314,19 +316,19 @@ function nextCity(G, saveFn) { const end = G.over; G.left = null; if (saveFn) sa
 function showLeft() { const d = document.querySelector('.desk'); if (d && d.getBoundingClientRect().top < 0) window.scrollTo(0, Math.max(0, d.getBoundingClientRect().top + window.scrollY - 90)); }
 const summaryHTML = G => `<section class="panel"><span class="label">The five events</span><div class="flist">${G.qs.map(q => {
   const t = evByCode[q.c], ok = q.st === 'right';
-  return `<div class="frow${ok ? '' : ' wrong'}"><span class="ebadge">${esc(fmtYear(t.y))}</span><span class="rn"><b>${esc(t.n)}</b><small>${esc(t.where)} · ${ok ? 'right with ' + cluesText(q) : 'missed'}</small></span><span class="rpts">${ok ? '+' + q.p : '0'}</span></div>`;
+  return `<div class="frow${ok ? '' : ' wrong'}"><span class="ebadge">${esc(evYear(t))}</span><span class="rn"><b>${esc(t.n)}</b><small>${esc(t.where)} · ${ok ? 'right with ' + cluesText(q) : 'missed'}</small></span><span class="rpts">${ok ? '+' + q.p : '0'}</span></div>`;
 }).join('')}</div></section>`;
 const sq = q => q.st === 'right' ? (lv(q) >= 4 ? '🟩' : lv(q) >= 2 ? '🟨' : '🟧') : '🟥';
 const sqClass = q => q.st === 'right' ? (lv(q) >= 4 ? 'on' : 'mid') : q.st === 'wrong' ? 'bad' : '';
 const squaresHTML = G => `<span class="dsq" aria-hidden="true">${G.qs.map(q => `<i class="${sqClass(q)}"></i>`).join('')}</span>`;
 
 function dailyCodes(key) {
-  const n = dayNum(key, FIRST) - 1, codes = EVENTS.map(e => e.c).sort(), days = Math.floor(codes.length / PER);
+  const n = dayNum(key, FIRST) - 1, codes = CEV.map(e => e.c).sort(), days = Math.floor(codes.length / PER);
   const cyc = Math.floor(n / days), i = ((n % days) + days) % days;
   return shuffle(codes, rngFrom(seedOf('htc-cycle-' + cyc))).slice(i * PER, (i + 1) * PER);
 }
 function dailyNew(key, o) {
-  const n = dayNum(key, FIRST) - 1, days = Math.floor(EVENTS.length / PER), cyc = Math.max(0, Math.floor(n / days));
+  const n = dayNum(key, FIRST) - 1, days = Math.floor(CEV.length / PER), cyc = Math.max(0, Math.floor(n / days));
   const G = newGame(dailyCodes(key), o);
   if (cyc) G.qs.forEach(q => q.v = cyc);
   return G;
@@ -385,7 +387,7 @@ const archiveView = () => header('Time <span>Compass</span>', 'Archive') + archi
 
 let T = null;
 function openSolo() { openTrain(); }
-function openTrain() { T = newGame(shuffle(EVENTS.map(e => e.c), Math.random).slice(0, PER), { mode: 'solo' }); view = 'train'; query = ''; typing = false; render(); window.scrollTo(0, 0); }
+function openTrain() { T = newGame(shuffle(CEV.map(e => e.c), Math.random).slice(0, PER), { mode: 'solo' }); view = 'train'; query = ''; typing = false; render(); window.scrollTo(0, 0); }
 function trainEnd() { if (view === 'room' || T.logged) return; T.logged = 1; logSolo('htc-solo', { p: pointsOf(T), best: pointsOf(T), r: rightOf(T) }); }
 function trainPick(code) { const q = T && T.qs[T.sel]; if (!q || q.st !== 'play' || T.over) return; const res = answer(q, code); if (res === 'same') return; query = ''; typing = res === 'wrong'; feedback(q, res); advance(T); if (T.over) trainEnd(); render(); if (res !== 'wrong') showLeft(); else showAsk(); }
 function trainNextClue() { const q = T && T.qs[T.sel]; if (!q || q.st !== 'play' || T.over) return; nextClue(q); advance(T); if (T.over) trainEnd(); render(); if (q.st !== 'play') showLeft(); else showAsk(); }
@@ -424,8 +426,8 @@ function goHome() { view = 'home'; toastMsg = null; drawToast(); query = ''; typ
 const FR = 10;
 const RACE = GeoRace({
   game: 'compass', key: 'htc', name: 'Time Compass', total: FR, what: 'the same ten events', hold: 2500, items: 'events',
-  itemName: i => 'Event ' + (i + 1), thumb: (G, i) => `<span class="ebadge">${esc(fmtYear(evByCode[G.qs[i].c].y))}</span>`,
-  deal: seed => newGame(shuffle(EVENTS.map(e => e.c).sort(), rngFrom(seed)).slice(0, FR)),
+  itemName: i => 'Event ' + (i + 1), thumb: (G, i) => `<span class="ebadge">${esc(evYear(evByCode[G.qs[i].c]))}</span>`,
+  deal: seed => newGame(shuffle(CEV.map(e => e.c).sort(), rngFrom(seed)).slice(0, FR)),
   points: pointsOf, right: rightOf, shareLine: G => G.qs.map(sq).join(''), header, render: () => render(),
   move: (G, a) => { const q = G.qs[G.sel]; let res = 'pass'; if (a) res = answer(q, a); else if (shown(q).length < CLUES) nextClue(q); else { q.k++; if (left(q) <= 0) q.st = 'wrong'; } if (res === 'same') return { res: 'again' }; const pts = res === 'right' ? worth(q) : 0; advance(G); return { res, pts }; },
   ansName: c => evByCode[c].n, item: G => 'Event ' + (G.sel + 1) + ' of ' + G.qs.length, sol: (G, i) => G.qs[i].c, worth: G => worth(G.qs[G.sel])

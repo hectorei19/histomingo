@@ -35,8 +35,8 @@
 <footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
 <div id="layer"></div>
 
-<script src="../data/history.js?v=2026120501"></script>
-<script src="daily.js?v=2026120501"></script>
+<script src="../data/history.js?v=2026121301"></script>
+<script src="daily.js?v=2026121301"></script>
 <script>
 const C = EVENTS;
 const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -82,10 +82,6 @@ add('trait', 'Invention or breakthrough', c => c.tags.includes('invention'));
 add('trait', 'Empire milestone', c => c.tags.includes('empire'));
 add('trait', 'Monument or landmark', c => c.tags.includes('monument'));
 
-add('name', 'Name of 1–2 words', c => c.n.trim().split(/\s+/).length <= 2);
-add('name', 'Name of 3+ words', c => c.n.trim().split(/\s+/).length >= 3);
-add('alpha', 'Starts with A–L', c => /^[a-l]/.test(c.k));
-add('alpha', 'Starts with M–Z', c => /^[m-z]/.test(c.k));
 add('geo', 'Old World (Europe, Asia, Africa)', c => c.r === 'EU' || c.r === 'AS' || c.r === 'ME' || c.r === 'AF');
 add('geo', 'Europe or Americas', c => c.r === 'EU' || c.r === 'AM');
 add('span', 'Before 1800 CE', c => c.y < 1800);
@@ -112,7 +108,7 @@ function describe(k) {
     'In Asia': 'Primarily took place in Asia.',
     'In Middle East & Africa': 'Primarily took place in the Middle East or Africa.',
     'In the Americas': 'Primarily took place in North, Central, or South America.',
-    'Global / Multi-region': 'Cross-regional, oceanic, or global milestone.',
+    'Global / Multi-region': 'Spread across several continents or oceans (a world war, a voyage around the globe), not one country.',
     'Old World (Europe, Asia, Africa)': 'Took place in Europe, Asia, the Middle East, or Africa.',
     'Europe or Americas': 'Primarily took place in Europe or the Americas.',
     'War or battle': 'Armed conflict, siege, or decisive military battle.',
@@ -215,6 +211,7 @@ function matches(q) {
   for (const c of C) {
     if (c.ak.some(a => a.startsWith(k)) || c.k.startsWith(k)) starts.push(c);
     else if (c.wk.some(w => w.startsWith(k))) words.push(c);
+    else if (k.length >= 4 && (c.k.includes(k) || c.ak.some(a => a.includes(k)))) words.push(c);
   }
   return [...starts, ...words].slice(0, 8);
 }

@@ -80,7 +80,7 @@
 <footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
 <div id="layer"></div>
 
-<script src="../data/history.js?v=2026120501"></script>
+<script src="../data/history.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
 <script src="../shared/minigames.js?v=2026120501"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -149,7 +149,7 @@ function clue(q, i) {
   if (i === 2) return { lab: 'World Context', main: (e.ctx && e.ctx[0]) || e.hint, sub: '' };
   if (i === 3) return { lab: 'Where & Key Actors', main: e.where, sub: 'Actors: ' + e.who };
   if (i === 4) return { lab: 'Chronicle Detail', main: (e.ctx && e.ctx[1]) || e.hint, sub: '' };
-  return { lab: 'Year & Summary', main: fmtYear(e.y), sub: e.hint };
+  return { lab: 'Year & Summary', main: evYear(e), sub: e.hint };
 }
 function cluesHTML(q) {
   return `<ol class="clues">${[2, 3, 4, 5].map(i => {
@@ -212,11 +212,11 @@ const wrongOf = G => G.qs.reduce((n, q) => n + q.tries.length, 0);
 
 const deskHTML = G => `<div class="desk" role="group" aria-label="The five events">${G.qs.map((q, i) => {
   const cur = i === G.sel && !G.over && G.left == null, cls = [cur ? 'sel' : '', q.st === 'right' ? 'right' : q.st === 'wrong' ? 'wrong' : ''].join(' ');
-  return `<button data-tv="${i}" class="${cls}" aria-label="Event ${i + 1}${q.st === 'play' ? '' : ': ' + esc(evByCode[q.c].n)}"${cur ? ' aria-current="step"' : ''}${G.mode === 'online' && RACE.turns() ? RACE.winStyle(i) : ''}>${q.st !== 'play' ? `<span class="ebadge">${esc(fmtYear(evByCode[q.c].y))}</span><b>${q.st === 'right' ? '+' + worth(q) : '0'}</b>` : cur ? `NOW<b>${i + 1}</b>` : `#${i + 1}<b>–</b>`}</button>`;
+  return `<button data-tv="${i}" class="${cls}" aria-label="Event ${i + 1}${q.st === 'play' ? '' : ': ' + esc(evByCode[q.c].n)}"${cur ? ' aria-current="step"' : ''}${G.mode === 'online' && RACE.turns() ? RACE.winStyle(i) : ''}>${q.st !== 'play' ? `<span class="ebadge">${esc(evYear(evByCode[q.c]))}</span><b>${q.st === 'right' ? '+' + worth(q) : '0'}</b>` : cur ? `NOW<b>${i + 1}</b>` : `#${i + 1}<b>–</b>`}</button>`;
 }).join('')}</div>`;
 function leftHTML(G, i) {
   const q = G.qs[i], e = evByCode[q.c], ok = q.st === 'right';
-  return `<div class="reveal${ok ? '' : ' wrong'}"><span class="label">Event ${i + 1} of ${G.qs.length}</span><span class="eyear">${esc(fmtYear(e.y))} · ${esc(e.where)}</span><b class="ln">${esc(e.n)}</b><span class="lst">${ok ? 'STAMPED' : 'MISSED'}</span>
+  return `<div class="reveal${ok ? '' : ' wrong'}"><span class="label">Event ${i + 1} of ${G.qs.length}</span><span class="eyear">${esc(evYear(e))} · ${esc(e.where)}</span><b class="ln">${esc(e.n)}</b><span class="lst">${ok ? 'STAMPED' : 'MISSED'}</span>
     <span class="ls">${ok ? '+' + worth(q) + ' ' + unit(G, worth(q)) + ' · right with ' + q.k + ' clue' + (q.k === 1 ? '' : 's') : '0 ' + unit(G, 0) + (q.tries.length ? (G.mode === 'online' ? ' · tried ' : ' · you said ') + q.tries.map(x => esc(evByCode[x].n)).join(', ') : '')}</span>
     <span class="ls">${esc(e.hint)}</span>
     <button class="primary" id="nexttv">${G.over ? 'See your result' : 'Next event →'}</button></div>`;
@@ -235,7 +235,7 @@ function nextFlag(G, saveFn) { const end = G.over; G.left = null; if (saveFn) sa
 function showLeft() { const d = document.querySelector('.desk'); if (d && d.getBoundingClientRect().top < 0) window.scrollTo(0, Math.max(0, d.getBoundingClientRect().top + window.scrollY - 90)); }
 const summaryHTML = G => `<section class="panel"><span class="label">The five events</span><div class="flist">${G.qs.map(q => {
   const e = evByCode[q.c], ok = q.st === 'right';
-  return `<div class="frow${ok ? '' : ' wrong'}"><span class="ebadge">${esc(fmtYear(e.y))}</span><span class="rn"><b>${esc(e.n)}</b><small>${ok ? 'Right with ' + q.k + ' clue' + (q.k === 1 ? '' : 's') : 'Missed'} · ${esc(e.where)}</small></span><span class="rpts">${ok ? '+' + worth(q) : '0'}</span></div>`;
+  return `<div class="frow${ok ? '' : ' wrong'}"><span class="ebadge">${esc(evYear(e))}</span><span class="rn"><b>${esc(e.n)}</b><small>${ok ? 'Right with ' + q.k + ' clue' + (q.k === 1 ? '' : 's') : 'Missed'} · ${esc(e.where)}</small></span><span class="rpts">${ok ? '+' + worth(q) : '0'}</span></div>`;
 }).join('')}</div></section>`;
 const sq = q => q.st === 'right' ? (q.k === 1 ? '🟩' : q.k <= 3 ? '🟨' : '🟧') : '🟥';
 const sqClass = q => q.st === 'right' ? (q.k <= 2 ? 'on' : 'mid') : q.st === 'wrong' ? 'bad' : '';
@@ -340,7 +340,7 @@ function goHome() { view = 'home'; toastMsg = null; drawToast(); query = ''; typ
 const FR = 10;
 const RACE = GeoRace({
   game: 'chronicle', key: 'hch', name: 'Chronicle', total: FR, what: 'the same ten events', hold: 2500, items: 'events',
-  itemName: i => 'Event ' + (i + 1), thumb: (G, i) => `<span class="ebadge">${esc(fmtYear(evByCode[G.qs[i].c].y))}</span>`,
+  itemName: i => 'Event ' + (i + 1), thumb: (G, i) => `<span class="ebadge">${esc(evYear(evByCode[G.qs[i].c]))}</span>`,
   deal: seed => { const codes = shuffle(EVENTS.map(e => e.c).sort(), rngFrom(seed)).slice(0, FR); return { qs: codes.map(newQ), sel: 0, over: false, left: null }; },
   points: pointsOf, right: rightOf, shareLine: G => G.qs.map(sq).join(''), header, render: () => render(),
   move: (G, a) => { const q = G.qs[G.sel]; let res = 'pass'; if (a) res = answer(q, a); else nextClue(q); const pts = res === 'right' ? worth(q) : 0; advance(G); return { res, pts }; },

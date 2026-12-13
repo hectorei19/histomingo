@@ -74,7 +74,7 @@
 <footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
 <div id="layer"></div>
 
-<script src="../data/history.js?v=2026120501"></script>
+<script src="../data/history.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
 <script src="../shared/minigames.js?v=2026120501"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -102,11 +102,21 @@ const newQ = c => ({ c, k: 1, tries: [], st: 'play', x3: 1 });
 
 let query = '', typing = false;
 
+// "5th century BCE", "18th–19th century": when a figure lived, in words nobody can dispute
+const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const century = y => y < 0 ? { n: Math.ceil(-y / 100), bce: true } : { n: Math.floor((y - 1) / 100) + 1, bce: false };
+function centuries(a, b) {
+  const x = century(a), y = century(b), t = c => ordinal(c.n) + (c.bce ? ' century BCE' : ' century');
+  if (x.n === y.n && x.bce === y.bce) return t(x);
+  if (x.bce === y.bce) return ordinal(x.n) + '–' + t(y);
+  return t(x) + ' – ' + t(y);
+}
 function clue(q, i) {
-  const c = cByCode[q.c], eraName = (ERA_BY_ID[c.era] && ERA_BY_ID[c.era].n) || c.era;
+  const c = cByCode[q.c];
   if (i === 0) {
-    const span = c.died != null ? `Lived ${fmtYear(c.born)} – ${fmtYear(c.died)} (${c.died - c.born} years)` : `Born ${fmtYear(c.born)}`;
-    return { ico: 1, lab: 'Temporal Stamp', main: eraName, sub: span };
+    const ca = c.ap ? 'c. ' : '';
+    const span = c.died != null ? `Lived ${ca}${fmtYear(c.born)} – ${ca}${fmtYear(c.died)}${c.ap ? '' : ` (${c.died - c.born} years)`}` : `Born ${ca}${fmtYear(c.born)}`;
+    return { ico: 1, lab: 'Temporal Stamp', main: centuries(c.born, c.died != null ? c.died : c.born), sub: span };
   }
   if (i === 1) {
     const roles = (c.role || []).map(r => ROLE_NAME[r] || r).join(' · ');
