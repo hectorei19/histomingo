@@ -36,115 +36,126 @@
 <div id="layer"></div>
 
 <script src="../data/history.js?v=2026120501"></script>
+<script src="../data/people.js?v=2026121301"></script>
 <script src="daily.js?v=2026120501"></script>
 <script>
-const C = FIGURES;
-const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+/* Answers: the curated FIGURES first (their order keeps saved games valid), then everyone else from PEOPLE
+   (data/people.js: Wikipedia's Vital articles Level 4 People, attributes from Wikidata). When the same person is in both,
+   the curated entry is used and the Wikidata regions, roles and tags are added to it: any source that supports an answer
+   makes it count (leniency). */
+const PEOPLE_BY_FIG = {};
+(typeof PEOPLE !== 'undefined' ? PEOPLE : []).forEach(p => { if (p.f) PEOPLE_BY_FIG[p.f] = p; });
+const C = FIGURES.concat((typeof PEOPLE !== 'undefined' ? PEOPLE : []).filter(p => !p.f));
+const N = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const uniq = a => [...new Set(a)];
 C.forEach((c, i) => {
   c.i = i;
+  const w = PEOPLE_BY_FIG[c.c];
+  c.rs = uniq([c.r, ...(c.rs || []), ...(w ? w.rs : [])].filter(Boolean));
+  c.roles = uniq([...c.role, ...(w ? w.role : [])]);
+  c.tg = uniq([...(c.tags || []), ...(w ? w.tags : [])]);
+  c.names = uniq([c.n, ...(c.al || []), ...(w ? [w.n, ...w.al] : [])]);
   c.k = N(c.n);
-  c.ak = (c.al || []).map(N);
-  c.wk = c.n.trim().split(/\s+/).slice(1).map(N);
-  c.life = (c.died != null && c.born != null) ? (c.died - c.born) : null;
+  c.ak = c.names.slice(1).map(N);
+  c.wk = uniq(c.names.flatMap(x => x.trim().split(/[\s-]+/)).map(N).filter(x => x.length > 1));
+  c.alive = c.died == null && c.born != null && c.born >= 1900;
+  c.end = c.alive ? 2026 : c.died != null ? c.died : c.born;   // death not recorded: only the birth year counts
+  // lifespans: any lifespan a source allows counts (curated dates, Wikidata dates, and their uncertainty)
+  const ls = [c.died != null && c.born != null ? c.died - c.born : null, ...(c.lr || []), ...(w && w.lr ? w.lr : []),
+    w && w.died != null && w.born != null ? w.died - w.born : null].filter(x => x != null);
+  c.lifeMin = ls.length ? Math.min(...ls) : null; c.lifeMax = ls.length ? Math.max(...ls) : null;
 });
 const byCode = Object.fromEntries(C.map(c => [c.c, c]));
 
-/* ---- categories ---- */
+/* ---- categories: only objective facts, so a player can check them anywhere ----
+   Lifetimes count whole: someone who lived 1480-1520 lived in both the Middle Ages and the Early Modern era.
+   Regions count where a person was born or died. Uncertain dates: any lifespan a source allows counts. */
 const CATS = [];
 const add = (fam, label, test) => CATS.push({ id: CATS.length, fam, label, test });
+const livedIn = (a, b) => c => c.born != null && c.born <= b && c.end >= a;
 
-add('era', 'Ancient or Classical (pre-500 CE)', c => c.era === 'ANC' || c.era === 'CLA');
-add('era', 'Middle Ages (500–1499)', c => c.era === 'MED');
-add('era', 'Early Modern (1500–1799)', c => c.era === 'EAR');
-add('era', 'Modern Era (1800–1945)', c => c.era === 'MOD');
-add('era', 'Contemporary (1945+)', c => c.era === 'CON');
-add('time', 'Born BCE', c => c.born < 0);
-add('time', 'Died before 1800', c => c.died < 1800);
-add('time', 'Lived into the 1900s', c => c.died >= 1900);
+add('era', 'Lived before 500 CE', livedIn(-99999, 499));
+add('era', 'Lived in the Middle Ages (500–1499)', livedIn(500, 1499));
+add('era', 'Lived in 1500–1799', livedIn(1500, 1799));
+add('era', 'Lived in 1800–1945', livedIn(1800, 1945));
+add('era', 'Lived after 1945', livedIn(1946, 2026));
+add('time', 'Born BCE', c => c.born != null && c.born < 0);
+add('time', 'Died before 1800', c => c.died != null && c.died < 1800);
+add('time', 'Alive in 1900 or later', c => c.born != null && c.end >= 1900);
 
-add('region', 'From Europe', c => c.r === 'EU');
-add('region', 'From Asia', c => c.r === 'AS');
-add('region', 'From Middle East & N. Africa', c => c.r === 'ME');
-add('region', 'From the Americas', c => c.r === 'AM');
-add('region', 'From Africa (Sub-Saharan) or MENA', c => c.r === 'AF' || c.r === 'ME');
+add('region', 'Born or died in Europe', c => c.rs.includes('EU'));
+add('region', 'Born or died in Asia', c => c.rs.includes('AS'));
+add('region', 'Born or died in the Middle East & N. Africa', c => c.rs.includes('ME'));
+add('region', 'Born or died in the Americas', c => c.rs.includes('AM'));
+add('region', 'Born or died in Africa or the Middle East', c => c.rs.includes('AF') || c.rs.includes('ME'));
 
-add('role', 'Ruler or head of state', c => c.role.includes('ruler'));
-add('role', 'Military leader', c => c.role.includes('military'));
-add('role', 'Scientist or inventor', c => c.role.includes('science'));
-add('role', 'Artist, writer, or musician', c => c.role.includes('arts'));
-add('role', 'Philosopher or reformer', c => c.role.includes('thought'));
-add('role', 'Explorer or navigator', c => c.role.includes('explorer'));
+add('role', 'Ruler or head of state', c => c.roles.includes('ruler'));
+add('role', 'Military leader', c => c.roles.includes('military'));
+add('role', 'Scientist or inventor', c => c.roles.includes('science'));
+add('role', 'Artist, writer, or musician', c => c.roles.includes('arts'));
+add('role', 'Philosopher, religious figure, or reformer', c => c.roles.includes('thought'));
+add('role', 'Explorer or navigator', c => c.roles.includes('explorer'));
+add('role', 'Athlete or sports figure', c => c.roles.includes('sport'));
 
 add('trait', 'Woman in history', c => c.g === 'F');
-add('trait', 'Monarch or emperor', c => c.tags.includes('monarch'));
-add('trait', 'Nobel Prize laureate', c => c.tags.includes('nobel'));
-add('trait', 'Assassinated or executed', c => c.tags.includes('assassinated') || c.tags.includes('executed'));
-add('trait', 'Lived 75+ years', c => c.life != null && c.life >= 75);
-add('trait', 'Died under age 50', c => c.life != null && c.life < 50);
-add('trait', 'Empire builder or ruler', c => c.tags.includes('empire'));
-
-add('name', 'Single-word name', c => !/\s/.test(c.n.trim()));
-add('name', 'Name of 2+ words', c => /\s/.test(c.n.trim()));
-add('name', 'Name has 12+ letters', c => c.k.length >= 12);
-add('name', 'Name starts with A–G', c => /^[a-g]/.test(c.k));
-add('name', 'Name starts with H–Z', c => /^[h-z]/.test(c.k));
+add('trait', 'Monarch or emperor', c => c.tg.includes('monarch'));
+add('trait', 'Nobel Prize laureate', c => c.tg.includes('nobel'));
+add('trait', 'Assassinated or executed', c => c.tg.includes('assassinated') || c.tg.includes('executed'));
+add('trait', 'Lived 75+ years', c => c.lifeMax != null && c.lifeMax >= 75);
+add('trait', 'Died under age 50', c => c.lifeMin != null && c.lifeMin < 50);
 
 CATS.forEach(k => { k.set = C.map(c => !!k.test(c)); k.count = k.set.filter(Boolean).length; });
 const setMode = () => 'set';
 
 function describe(k) {
   const D = {
-    'Ancient or Classical (pre-500 CE)': 'Primary historical impact before 500 CE (Ancient World or Classical Antiquity).',
-    'Middle Ages (500–1499)': 'Primary historical impact between 500 and 1499 CE.',
-    'Early Modern (1500–1799)': 'Primary historical impact between 1500 and 1799.',
-    'Modern Era (1800–1945)': 'Primary historical impact between 1800 and 1945.',
-    'Contemporary (1945+)': 'Primary historical impact from 1945 onward.',
+    'Lived before 500 CE': 'Was alive at any point before the year 500 CE.',
+    'Lived in the Middle Ages (500–1499)': 'Was alive at any point between 500 and 1499 (any part of their life counts).',
+    'Lived in 1500–1799': 'Was alive at any point between 1500 and 1799 (any part of their life counts).',
+    'Lived in 1800–1945': 'Was alive at any point between 1800 and 1945 (any part of their life counts).',
+    'Lived after 1945': 'Was alive at any point after 1945, including people alive today.',
     'Born BCE': 'Born before the year 1 CE.',
-    'Died before 1800': 'Died prior to the year 1800.',
-    'Lived into the 1900s': 'Died in 1900 or later.',
-    'From Europe': 'Originated in or primarily active in Europe.',
-    'From Asia': 'Originated in or primarily active in Asia.',
-    'From Middle East & N. Africa': 'Originated in or primarily active in the Middle East or North Africa.',
-    'From the Americas': 'Originated in or primarily active in North, Central, or South America.',
-    'From Africa (Sub-Saharan) or MENA': 'Originated in or primarily active on the African continent or Middle East.',
-    'Ruler or head of state': 'Monarch, emperor, pharaoh, president, prime minister, or sovereign ruler.',
-    'Military leader': 'Commanded armies or major military campaigns.',
-    'Scientist or inventor': 'Mathematician, physicist, chemist, biologist, physician, or inventor.',
-    'Artist, writer, or musician': 'Painter, sculptor, poet, novelist, composer, or playwright.',
-    'Philosopher or reformer': 'Philosopher, theologian, political theorist, or social reformer.',
-    'Explorer or navigator': 'Navigator, traveler, or expedition pioneer.',
+    'Died before 1800': 'Died before the year 1800.',
+    'Alive in 1900 or later': 'Was still alive in 1900 or later, including people alive today.',
+    'Born or died in Europe': 'Birthplace or place of death in Europe (where they were active elsewhere does not count).',
+    'Born or died in Asia': 'Birthplace or place of death in Asia, outside the Middle East.',
+    'Born or died in the Middle East & N. Africa': 'Birthplace or place of death in the Middle East or North Africa.',
+    'Born or died in the Americas': 'Birthplace or place of death in North, Central, or South America.',
+    'Born or died in Africa or the Middle East': 'Birthplace or place of death anywhere in Africa or the Middle East.',
+    'Ruler or head of state': 'Monarch, emperor, president, prime minister, or another head of state or government.',
+    'Military leader': 'Commanded armies, fleets, or major military campaigns.',
+    'Scientist or inventor': 'Mathematician, physicist, chemist, biologist, physician, engineer, economist, or inventor.',
+    'Artist, writer, or musician': 'Painter, sculptor, architect, poet, writer, composer, musician, actor, or filmmaker.',
+    'Philosopher, religious figure, or reformer': 'Philosopher, theologian, religious founder or leader, activist, or social reformer.',
+    'Explorer or navigator': 'Navigator, explorer, traveler, aviator, or astronaut.',
+    'Athlete or sports figure': 'Athlete or sports figure.',
     'Woman in history': 'Female historical figure.',
-    'Monarch or emperor': 'Hereditary or sovereign monarch, emperor, king, queen, sultan, or pharaoh.',
+    'Monarch or emperor': 'Reigned as king, queen, emperor, pharaoh, sultan, tsar, or another monarch.',
     'Nobel Prize laureate': 'Awarded a Nobel Prize in any category.',
-    'Assassinated or executed': 'Killed by assassination or state execution.',
-    'Lived 75+ years': 'Lifespan of at least 75 years (death year minus birth year).',
-    'Died under age 50': 'Lifespan shorter than 50 years.',
-    'Empire builder or ruler': 'Founded, expanded, or ruled a major historical empire.',
-    'Single-word name': 'Shown in the game as a single word (e.g. Socrates, Napoleon? — e.g. Cleopatra, Voltaire).',
-    'Name of 2+ words': 'Shown in the game as two or more words.',
-    'Name has 12+ letters': 'At least 12 letters in the English name shown (ignoring spaces and punctuation).',
-    'Name starts with A–G': 'First letter of the displayed name is A through G.',
-    'Name starts with H–Z': 'First letter of the displayed name is H through Z.'
+    'Assassinated or executed': 'Killed by assassination, murder, or state execution.',
+    'Lived 75+ years': 'Lifespan of at least 75 years (death year minus birth year). When the dates are uncertain, any lifespan the sources allow counts.',
+    'Died under age 50': 'Lifespan shorter than 50 years. When the dates are uncertain, any lifespan the sources allow counts.'
   };
   return D[k.label] || k.label + '.';
 }
 const SHORT = {
-  'Ancient or Classical (pre-500 CE)': 'Pre-500 CE',
-  'Middle Ages (500–1499)': 'Medieval (500–1499)',
-  'Early Modern (1500–1799)': 'Early Mod. (1500–1799)',
-  'Modern Era (1800–1945)': 'Modern (1800–1945)',
-  'Contemporary (1945+)': 'Contemp. (1945+)',
-  'From Middle East & N. Africa': 'Middle East & N. Africa',
-  'From Africa (Sub-Saharan) or MENA': 'Africa & Middle East',
+  'Lived before 500 CE': 'Lived pre-500 CE',
+  'Lived in the Middle Ages (500–1499)': 'Lived 500–1499',
+  'Lived in 1500–1799': 'Lived 1500–1799',
+  'Lived in 1800–1945': 'Lived 1800–1945',
+  'Lived after 1945': 'Lived after 1945',
+  'Alive in 1900 or later': 'Alive 1900+',
+  'Born or died in Europe': 'Europe',
+  'Born or died in Asia': 'Asia',
+  'Born or died in the Middle East & N. Africa': 'Middle East & N. Africa',
+  'Born or died in the Americas': 'The Americas',
+  'Born or died in Africa or the Middle East': 'Africa & Middle East',
   'Scientist or inventor': 'Scientist / Inventor',
   'Artist, writer, or musician': 'Arts & Literature',
-  'Philosopher or reformer': 'Thinker / Reformer',
+  'Philosopher, religious figure, or reformer': 'Thinker / Faith / Reform',
   'Explorer or navigator': 'Explorer / Pioneer',
-  'Assassinated or executed': 'Assassinated / Executed',
-  'Empire builder or ruler': 'Empire Ruler',
-  'Name has 12+ letters': '12+ letters',
-  'Name starts with A–G': 'Starts A–G',
-  'Name starts with H–Z': 'Starts H–Z'
+  'Athlete or sports figure': 'Sports',
+  'Assassinated or executed': 'Assassinated / Executed'
 };
 CATS.forEach(k => { k.desc = EUT(describe(k)); k.short = EUT(SHORT[k.label] || k.label); });
 const POOL = CATS.filter(k => k.count >= 4);
@@ -202,18 +213,23 @@ function searchGrid(n, r, restarts) {
 }
 function generate(n, seed) { return searchGrid(n, rngFrom(seed), 120); }
 
+const ROLE_TAG = { ruler: 'Ruler', military: 'Military', science: 'Science', arts: 'Arts', thought: 'Thought', explorer: 'Explorer', sport: 'Sport', business: 'Business' };
+const roleTag = c => ROLE_TAG[c.roles[0]] || '';
 const stampCell = (c, cell, cls) => {
   const pts = (cell.p || 0) + (cell.sb || 0);
-  return Histomingo.stampHTML(c.n, '', (cls || '') + ' wf').replace(/<\/span>$/, '<span class="pts">+' + pts + '</span><span class="cc">' + c.era + '</span></span>');
+  return Histomingo.stampHTML(c.n, '', (cls || '') + ' wf').replace(/<\/span>$/, '<span class="pts">+' + pts + '</span><span class="cc">' + esc(roleTag(c)) + '</span></span>');
 };
+// Search: the name, any alias, any word of them, or any part of a name ("spanish armada" finds "Defeat of the Spanish Armada")
 function matches(q) {
   const k = N(q); if (k.length < 2) return [];
-  const starts = [], words = [];
+  const hit = [[], [], [], []];
   for (const c of C) {
-    if (c.ak.some(a => a.startsWith(k)) || c.k.startsWith(k)) starts.push(c);
-    else if (c.wk.some(w => w.startsWith(k))) words.push(c);
+    if (c.k.startsWith(k)) hit[0].push(c);
+    else if (c.ak.some(a => a.startsWith(k))) hit[1].push(c);
+    else if (c.wk.some(w => w.startsWith(k))) hit[2].push(c);
+    else if (k.length >= 4 && (c.k.includes(k) || c.ak.some(a => a.includes(k)))) hit[3].push(c);
   }
-  return [...starts, ...words].slice(0, 8);
+  return hit.flat().slice(0, 8);
 }
 
 const GRID = {
@@ -221,14 +237,15 @@ const GRID = {
   seed: 'histo-figures-', fb: '/figures', lb: 'lb/figures', profiles: 'hprofiles/figures/', room: 'figures',
   one: 'historical figure', many: 'historical figures', items: C, code: c => c.c, onlineStamp: false,
   answer: c => `<span>${esc(c.n)}</span>`,
-  tag: c => `<span class="co">${esc(c.era)} · ${esc(fmtYear(c.born))}–${esc(fmtYear(c.died))}</span>`,
+  // no dates in the suggestions: they would answer the time categories for you
+  tag: c => `<span class="co">${esc(roleTag(c))}</span>`,
   credits: () => `<div class="infoscrim" id="credscrim"></div><div class="infobox helpbox credits" role="dialog" aria-modal="true" aria-labelledby="credt"><div class="dlg-head"><h2 id="credt">Credits</h2><button class="dlg-x" id="credok">Close</button></div><p>Figures is part of Histomingo, daily world history games.</p></div>`,
   help() {
     const ks = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 17, 20, 25, 32, 45], ev = plainValues(ks.map(k => Array(k).fill(0)), true);
     return `<div class="infoscrim" id="helpscrim"></div><div class="infobox helpbox" role="dialog" aria-modal="true" aria-labelledby="helpt">
       <div class="dlg-head"><h2 id="helpt">How to play</h2><button class="dlg-x" id="helpok">Close</button></div>
       <h3>The idea</h3><ul>
-      <li>Every row and column has a historical category (era, region, role, trait, or name).</li>
+      <li>Every row and column has a historical category: when they lived, where they were born or died, their role, or a trait. Any of about 2,000 historical figures counts (everyone on Wikipedia's Vital articles list of people, facts from Wikidata).</li>
       <li>Fill each of the 16 squares with a historical figure that matches <b>both</b> its row and column.</li>
       <li>Each figure can only be used once per grid. Tap any category's <span class="ib">i</span> for its exact definition.</li></ul>
       <h3>Years</h3><ul>

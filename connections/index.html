@@ -79,14 +79,16 @@ const CATS = [];
 const add = (fam, tier, label, desc, test) => CATS.push({ id: CATS.length, fam, tier, label, desc, test });
 
 // Tier 0 (Easy: eras & clear regions)
-add('era', 0, 'Ancient or Classical (pre-500 CE)', 'Primary impact before 500 CE.', c => c.era === 'ANC' || c.era === 'CLA');
-add('era', 0, 'Middle Ages (500–1499)', 'Primary impact in the Middle Ages (500–1499).', c => c.era === 'MED');
-add('era', 0, 'Early Modern (1500–1799)', 'Primary impact between 1500 and 1799.', c => c.era === 'EAR');
-add('era', 0, 'Modern Era (1800–1945)', 'Primary impact between 1800 and 1945.', c => c.era === 'MOD');
-add('era', 0, 'Contemporary (1945+)', 'Primary impact from 1945 onward.', c => c.era === 'CON');
-add('reg', 0, 'From the Americas', 'Originated in North, Central, or South America.', c => c.r === 'AM');
-add('reg', 0, 'From Asia', 'Originated in or primarily active in Asia.', c => c.r === 'AS');
-add('reg', 0, 'From Middle East & N. Africa', 'Originated in the Middle East or North Africa.', c => c.r === 'ME');
+// when they lived (any part of their life counts) and where they were born: facts a player can check anywhere
+const livedIn = (x, y) => c => c.born <= y && c.died >= x;
+add('era', 0, 'Lived before 500 CE', 'Alive at any point before 500 CE.', livedIn(-99999, 499));
+add('era', 0, 'Lived in the Middle Ages (500–1499)', 'Alive at any point between 500 and 1499.', livedIn(500, 1499));
+add('era', 0, 'Lived in 1500–1799', 'Alive at any point between 1500 and 1799.', livedIn(1500, 1799));
+add('era', 0, 'Lived in 1800–1945', 'Alive at any point between 1800 and 1945.', livedIn(1800, 1945));
+add('era', 0, 'Lived after 1945', 'Alive at any point after 1945.', livedIn(1946, 2026));
+add('reg', 0, 'Born in the Americas', 'Born in North, Central, or South America.', c => c.r === 'AM');
+add('reg', 0, 'Born in Asia', 'Born in Asia (outside the Middle East).', c => c.r === 'AS');
+add('reg', 0, 'Born in the Middle East & N. Africa', 'Born in the Middle East or North Africa.', c => c.r === 'ME');
 
 // Tier 1 (Green: clear professions / nationalities)
 add('nat', 1, 'Ancient Greek thinkers & rulers', 'Classical or Hellenistic Greek figures.', c => /Greek|Macedonian/.test(c.nat));
@@ -111,14 +113,10 @@ add('trait', 2, 'Assassinated or executed', 'Killed by assassination or state ex
 add('trait', 2, 'Monarchs & emperors', 'Hereditary or sovereign monarchs, emperors, or pharaohs.', c => c.tags.includes('monarch'));
 
 // Tier 3 (Purple: clever cross-era facts & names)
-add('deep', 3, 'Lived 80+ years', 'Reached age 80 or older.', c => c.life != null && c.life >= 80);
-add('deep', 3, 'Died before age 40', 'Died before reaching age 40.', c => c.life != null && c.life < 40);
+add('deep', 3, 'Lived 80+ years', 'Reached age 80 or older (people with uncertain dates are never in this group).', c => !c.ap && c.life != null && c.life >= 80);
+add('deep', 3, 'Died before age 40', 'Died before reaching age 40 (people with uncertain dates are never in this group).', c => !c.ap && c.life != null && c.life < 40);
 add('deep', 3, 'Classical composers', 'Composed music (Bach, Mozart, Beethoven, Chopin, Hildegard).', c => ['BACH', 'MOZART', 'BEETHOVEN', 'CHOPIN', 'HILDEGARD'].includes(c.c));
-add('deep', 3, 'Born in the 1400s', 'Born between 1400 and 1499.', c => c.born >= 1400 && c.born < 1500);
-add('deep', 3, 'Single-word names', 'Displayed as a single word.', c => !/\s/.test(c.n.trim()));
-add('deep', 3, 'Name starts with "M"', 'First letter of the displayed name is M.', c => c.k[0] === 'm');
-add('deep', 3, 'Name starts with "A"', 'First letter of the displayed name is A.', c => c.k[0] === 'a');
-add('deep', 3, 'Empire founders & conquerors', 'Built or conquered vast empires.', c => c.tags.includes('empire') && c.role.includes('military'));
+add('deep', 3, 'Born in the 1400s', 'Born between 1400 and 1499.', c => !c.ap && c.born >= 1400 && c.born < 1500);
 
 CATS.forEach(k => { k.set = C.map(c => !!k.test(c)); k.count = k.set.filter(Boolean).length; });
 const POOLS = [0, 1, 2, 3].map(t => CATS.filter(k => k.tier === t && k.count >= 4));
@@ -131,6 +129,8 @@ const gcol = g => g.c == null ? g.t : g.c;
 function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+// a hidden category may hold at most 3 of the 16 figures, so it cannot pass for a fifth group; for when they lived
+// the cap is 4 (everyone lived in some era, so 16 figures always crowd one), which only makes a red herring
 function buildPuzzle(seed) {
   const r = rngFrom(seed);
   for (let attempt = 0; attempt < 1600; attempt++) {
@@ -144,7 +144,7 @@ function buildPuzzle(seed) {
       const cnt = new Uint8Array(CATS.length), tmp = [[], [], [], []], cand = ex.map(e => shuffle(e, r));
       let ok = true;
       for (let n = 0; n < 4 && ok; n++) for (let g = 0; g < 4 && ok; g++) {
-        const pick = cand[g].find(i => !tmp[g].includes(i) && CHECK_OF[i].every(k => own.has(k.id) || cnt[k.id] < 3));
+        const pick = cand[g].find(i => !tmp[g].includes(i) && CHECK_OF[i].every(k => own.has(k.id) || cnt[k.id] < (k.fam === 'era' ? 4 : 3)));
         if (pick == null) { ok = false; break; }
         tmp[g].push(pick); CHECK_OF[pick].forEach(k => cnt[k.id]++);
       }
@@ -364,11 +364,11 @@ const groupBy = g => { if (!TT || !S || S.mode !== 'online' || !S.by || !room) r
 const groupHTML = (g, miss) => {
   const k = CATS[g.k], w = miss ? null : groupBy(g);
   return `<div class="grp g${gcol(g)}${miss ? ' miss' : ''}${g === popped ? ' new' : ''}"${w && !w.none ? ` style="box-shadow:0 0 0 3px var(--p${w.k})"` : ''}>${w ? `<span class="gby">${w.none ? 'Nobody · 0' : `<span class="pin" style="${pinStyle(w.k)}"></span>${esc(w.n)} <b>+25</b>`}</span>` : ''}<span class="gl">${esc(k.label)}<button class="ib" data-info="${k.id}" aria-label="What this category means">i</button></span>
-    <span class="gm">${g.m.map(c => `<span class="gi"><small>${esc(byCode[c].era)}</small><span>${esc(byCode[c].n)}</span></span>`).join('')}</span></div>`;
+    <span class="gm">${g.m.map(c => `<span class="gi"><small>${esc(fmtYear(byCode[c].born))}–${esc(fmtYear(byCode[c].died))}</small><span>${esc(byCode[c].n)}</span></span>`).join('')}</span></div>`;
 };
 const tileHTML = (c, attr) => {
   const f = byCode[c], n = f.n, on = attr === 'data-c' && sel.includes(c);
-  return `<button class="tile${on ? ' on' : ''}${n.length > 12 || n.split(' ').some(w => w.length >= 10) ? ' long' : ''}${n.length > 18 ? ' xl' : ''}" ${attr}="${c}" aria-pressed="${on}" lang="en"><span class="tera">${esc(f.era)}</span><span class="tn">${esc(n)}</span></button>`;
+  return `<button class="tile${on ? ' on' : ''}${n.length > 12 || n.split(' ').some(w => w.length >= 10) ? ' long' : ''}${n.length > 18 ? ' xl' : ''}" ${attr}="${c}" aria-pressed="${on}" lang="en"><span class="tn">${esc(n)}</span></button>`;
 };
 
 function cxAverage(h) { const known = Object.values(h).map(e => e.w ? 4 : e.f).filter(f => f != null); return known.length ? EU(known.reduce((a, b) => a + b, 0) / known.length, 1) + '/4' : '–'; }
