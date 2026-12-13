@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Events Quiz · Events lab · Histomingo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151E30">
+<link rel="icon" href="../../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<script src="../../brand/mingo.js?v=2026120501"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/style.css?v=2026120501">
+<link rel="stylesheet" href="../../brand/histomingo.css?v=2026120501">
+<link rel="stylesheet" href="../lab.css?v=2026121301">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="../../data/history.js?v=2026121301"></script>
+<script src="../lab.js?v=2026121301"></script>
+<script>
+const { esc, EV, byCode, rngFrom, seedOf, shuffle, load, store } = LAB;
+const PER = 5, ORDER = ['when', 'who', 'what'];
+const POOL = EVENTS.filter(e => e.who && e.ctx && e.ctx.length > 1);
+const eraIx = y => y < -500 ? 0 : y < 500 ? 1 : y < 1500 ? 2 : y < 1800 ? 3 : y < 1945 ? 4 : 5;
+function yearOpts(e, r) {
+  const step = e.y < -500 ? 300 : e.y < 500 ? 120 : e.y < 1500 ? 70 : e.y < 1800 ? 35 : 12;
+  const out = new Set([e.y]);
+  for (const k of shuffle([-3, -2, -1, 1, 2, 3], r)) {
+    if (out.size >= 4) break;
+    let y = e.y + k * step + Math.round((r() - .5) * step * .5);
+    if (y === 0) y = 1; if (y > 2025) continue; out.add(y);
+  }
+  return shuffle([...out], r).map(y => ({ t: (e.ap ? 'c. ' : '') + fmtYear(y), ok: y === e.y }));
+}
+function pickOthers(e, r, f, near) {
+  const seen = new Set([f(e)]), out = [];
+  const cands = shuffle(POOL.filter(x => x.c !== e.c), r).sort((a, b) => near(a) - near(b));
+  for (const x of cands) { const v = f(x); if (seen.has(v)) continue; seen.add(v); out.push(v); if (out.length === 3) break; }
+  return out;
+}
+function makeQ(e, r) {
+  const near = x => Math.abs(eraIx(x.y) - eraIx(e.y)) + r() * 1.5;
+  const sameType = x => (x.type.some(t => e.type.includes(t)) ? 0 : 2) + near(x);
+  return {
+    c: e.c,
+    when: { ask: 'When did it happen?', o: yearOpts(e, r) },
+    who: { ask: 'Who was behind it?', o: shuffle([{ t: e.who, ok: true }, ...pickOthers(e, r, x => x.who, near).map(t => ({ t, ok: false }))], r) },
+    what: { ask: 'Which of these is true about it?', o: shuffle([{ t: e.ctx[1], ok: true }, ...pickOthers(e, r, x => x.ctx[1], sameType).map(t => ({ t, ok: false }))], r) },
+    a: {}
+  };
+}
+function makeGame(seed, daily) {
+  const r = rngFrom(seedOf(seed));
+  let evs;
+  if (daily) { const n = Math.floor(Date.parse(LAB.dayKey() + 'T12:00Z') / 864e5), days = Math.floor(POOL.length / PER), cyc = Math.floor(n / days), i = n % days;
+    evs = shuffle(POOL.map(e => e.c).sort(), rngFrom(seedOf('lab-quiz-cycle-' + cyc))).slice(i * PER, (i + 1) * PER).map(c => byCode[c]); }
+  else evs = shuffle(POOL, r).slice(0, PER);
+  return { qs: evs.map(e => makeQ(e, r)), cur: 0, over: false };
+}
+const today = LAB.dayKey(), KEY = 'hlab-quiz';
+let practice = false, S = null;
+function start() {
+  const saved = load(KEY, null);
+  S = saved && saved.date === today && !practice ? saved.S : makeGame(practice ? 'p' + Math.random() : 'lab-quiz-' + today, !practice);
+  draw();
+}
+function save() { if (!practice) store(KEY, { date: today, S }); }
+const score = () => S.qs.reduce((n, q) => n + ORDER.filter(k => q.a[k] != null && q[k].o[q.a[k]].ok).length, 0);
+function answer(k, i) {
+  const q = S.qs[S.cur]; if (q.a[k] != null) return; q.a[k] = i;
+  if (ORDER.every(x => q.a[x] != null) && S.cur === PER - 1) { S.over = true; if (!practice) LAB.done('quiz', score() + '/15'); }
+  save(); draw();
+}
+function draw() {
+  const app = document.getElementById('app');
+  let h = LAB.head('Events <span>Quiz</span>', practice ? 'Practice' : 'Daily · ' + LAB.dayLabel());
+  h += `<p class="hint">5 events, 3 questions each: when, who, and what is true about it. <span class="lab-tag">LAB</span></p>`;
+  h += '<div class="dots">' + S.qs.flatMap((q, n) => ORDER.map(k => `<i class="${q.a[k] == null ? (n === S.cur ? 'cur' : '') : q[k].o[q.a[k]].ok ? 'ok' : 'bad'}"></i>`)).join('') + `</div>`;
+  if (S.over && S.cur === PER) {
+    h += `<section class="panel result"><b class="big">${score()}/15</b><span>${score() >= 13 ? 'Historian level.' : score() >= 9 ? 'Well travelled.' : 'Keep exploring.'}</span>
+      <div class="rowbtns"><button class="ghost" id="again">Practice quiz</button>${LAB.homeLink()}</div></section>`;
+  } else {
+    const q = S.qs[S.cur], e = byCode[q.c], all = ORDER.every(k => q.a[k] != null);
+    h += `<section class="panel qcard"><span class="label">Event ${S.cur + 1} of ${PER}</span><h2>${esc(e.n)}</h2>`;
+    for (const k of ORDER) {
+      const it = q[k], a = q.a[k];
+      h += `<p class="ask">${esc(it.ask)}</p><div class="opts">` + it.o.map((o, i) => `<button data-k="${k}" data-i="${i}" class="${a == null ? '' : o.ok ? 'ok' : a === i ? 'bad' : ''}" ${a != null ? 'disabled' : ''}>${esc(o.t)}</button>`).join('') + '</div>';
+    }
+    if (all) h += `<p class="ctx">${esc(e.hint)}. ${esc(e.where)}, ${esc(LAB.yearText(e))}.</p><button class="primary" id="next">${S.cur === PER - 1 ? 'See result' : 'Next event'}</button>`;
+    h += '</section>';
+    h += `<div class="rowbtns">${practice ? '<button class="ghost" id="daily">Back to daily</button>' : '<button class="ghost" id="again">Practice quiz</button>'}${LAB.homeLink()}</div>`;
+  }
+  app.innerHTML = h;
+  app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => answer(b.dataset.k, +b.dataset.i));
+  const nx = document.getElementById('next'); if (nx) nx.onclick = () => { S.cur++; save(); draw(); window.scrollTo(0, 0); };
+  const ag = document.getElementById('again'); if (ag) ag.onclick = () => { practice = true; start(); };
+  const dl = document.getElementById('daily'); if (dl) dl.onclick = () => { practice = false; start(); };
+}
+start();
+</script>
+</body>
+</html>

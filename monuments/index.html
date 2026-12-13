@@ -69,8 +69,8 @@
 <footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
 <div id="layer"></div>
 
-<script src="monuments.js?v=2026120501"></script>
-<script src="../data/history.js?v=2026120501"></script>
+<script src="monuments.js?v=2026121301"></script>
+<script src="../data/history.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
 <script src="../shared/minigames.js?v=2026120501"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -80,9 +80,10 @@
 const LIVES = 5, DIFF_NAME = { easy: 'Easy', normal: 'Normal', hard: 'Hard' };
 const DAILY_FIRST = '2026-12-05', DAILY_N = 9, DAILY_LV = 'normal';
 const newQ = c => ({ c, tries: [], st: 'play' });
-const byCode = Object.fromEntries(MONUMENTS.map(m => [m.c, m]));
+const SITES = MONUMENTS.concat(typeof OTHER_SITES === 'undefined' ? [] : OTHER_SITES);  // guesses can be any famous site, not only the ones drawn
+const byCode = Object.fromEntries(SITES.map(m => [m.c, m]));
 const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-MONUMENTS.forEach(m => {
+SITES.forEach(m => {
   m.k = N(m.n);
   m.ak = (m.al || []).map(N);
   m.wk = m.n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i, a) => a.slice(i).join('')).slice(1);
@@ -97,7 +98,7 @@ function searchMonuments(q, limit = 6) {
   const k = N(q);
   if (k.length < 2) return [];
   const ex = [], st = [], wd = [], ins = [];
-  for (const m of MONUMENTS) {
+  for (const m of SITES) {
     if (m.k === k || m.ak.includes(k)) ex.push(m);
     else if (m.k.startsWith(k) || m.ak.some(a => a.startsWith(k))) st.push(m);
     else if (m.wk.some(w => w.startsWith(k))) wd.push(m);
