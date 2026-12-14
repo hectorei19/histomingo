@@ -18,6 +18,10 @@ All games run as static HTML, CSS, and vanilla JavaScript with zero build step â
 | **Impostor** | `impostor/` | 5 rounds of 6 historical figures: 5 true facts vs. 1 plausible myth |
 | **Time Compass** | `compass/` | Chronometer dial plotting earlier (left) and later (right) events by exact year offset |
 
+## Lab
+
+Trial games on the home screen, kept apart from the 9 games' stats: three Events formats (`lab/bank`, `lab/place`, `lab/quiz`) and **Portraits** (`lab/portraits`): name 9 historical figures from public-domain portraits that start pixelated and sharpen with each miss. Portraits data is built by `tools/portraits/fetch.py` + `build.py` (rules in `build.py`); images are copied to `img/portraits/`, with author and licence in `data/portraits.js`.
+
 ## ChronoPass & Almanac
 
 Every daily game awards **yrs** (*years travelled*), progression ranks (`Observer` â†’ `Immortal`), a daily streak tracker, and a 60-entry **Time Almanac** spanning six historical eras (`ANC`, `CLA`, `MED`, `EAR`, `MOD`, `CON`).
