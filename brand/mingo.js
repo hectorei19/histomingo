@@ -577,6 +577,12 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
   }
 
   function archListBtn() { const g = GAMES.find(x => x.path === PAGE + '/'); return '<button type="button" class="gm-text" id="archlist">All ' + esc(g ? g.name : '') + ' days</button>'; }
+  // the three buttons under a day opened from the Archive: the calendar of all games, this game's days, Share (as in Geomingo, Héctor 2026-12-18)
+  const ABAR_ICO = { c: '<rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"/>', l: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', s: '<path d="M12 15V3M8 7l4-4 4 4M5 12v7h14v-7"/>' };
+  function archBar(share) {
+    const g = GAMES.find(x => x.path === PAGE + '/'), seg = (id, k, t) => '<button type="button" id="' + id + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ABAR_ICO[k] + '</svg>' + t + '</button>';
+    return '<div class="gm-abar">' + seg('archback', 'c', 'Calendar') + seg('archlist', 'l', esc(g ? g.name : '') + ' days') + (share ? seg('copy', 's', 'Share') : '') + '</div>';
+  }
   function archTicket(o) {
     o = o || {}; const g = GAMES.find(x => x.id === o.id);
     if (o.note === undefined && o.day) {
@@ -629,7 +635,7 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
     const coord = pt && o.coord ? String(o.coord).replace(/(^|\s*·\s*)room [A-Z]{4}/i, '').replace(/^\s*·\s*/, '') : o.coord;
     const g = GAMES.find(x => x.name === o.game), gate = g ? 'Trip ' + g.gate : '', sub = o.practice ? '' : [gate, coord].filter(Boolean).join(' · ');
     return '<header class="gm-top"><a class="gm-home" href="' + HOME + '" aria-label="All Histomingo games">' + ICO.back + logo + '<span class="gm-beta" title="Beta preview">BETA</span></a><span class="gm-spacer"></span>' + passBtn() + acctSlot() + '</header>' +
-      '<div class="gm-bar"><h2 class="gm-title" id="brand" role="link" tabindex="0" title="' + esc(o.game) + ' home">' + esc(o.game) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h2><span class="gm-spacer"></span>' + (o.menu || '') + '</div>' + (pt ? pt.slot() : '');
+      '<div class="gm-bar"><h2 class="gm-title" id="brand" role="link" tabindex="0" title="' + esc(o.game) + ' home">' + esc(o.game) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h2><span class="gm-spacer"></span><button type="button" class="qhelp gm-how">How to play</button>' + (o.menu || '') + '</div>' + (pt ? pt.slot() : '');
   }
   document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-gm-pass]'); if (!t) return; e.preventDefault(); openPass(); });
 
@@ -888,7 +894,7 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
     HOME, GAMES, live, game, dayKey, fairRows, madridParts, msToMidnight, dateText, result, playedToday, nextGame,
     days, streak, streakInfo, tried, openDay, dayInfo, pass, stamp, stamps, stampHTML, openPass, atlas, atlasFromList,
     country, countriesMine, countriesSeen, countriesKnown, EXPERT, CORE: 0, TIERS, gameVisas, specialVisas, challengeVisas,
-    ATLAS, GBIT, ABIT, LEVELS, ALL5, ALLN, ALLW, pts, cxPts, clPts, soloTicket, archTicket, archListBtn, KM, YRS: KM, KM_FROM, KMSQ_FROM,
+    ATLAS, GBIT, ABIT, LEVELS, ALL5, ALLN, ALLW, pts, cxPts, clPts, soloTicket, archTicket, archListBtn, archBar, KM, YRS: KM, KM_FROM, KMSQ_FROM,
     newKm, imp3, impNew, IMP3, impRound, imp5, IMP5_FROM, cl3, clNew, CL3, clFlag, ledger, ARL, archDone, rowKm, rowYrs: rowKm, dayTotal, level, geo, visas,
     clock, secText, mmss, mingo, hello, tk, ticket, doneTicket, traveller, header, passBtn,
     openWindow, closeWindow, esc, refreshPass, room, where, mode, askedDay, ARCH_FROM, archNo, lives, setLives, stat, statTo, PAGE,

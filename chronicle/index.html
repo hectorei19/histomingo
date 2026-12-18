@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#151E30">
 <link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
 <link rel="manifest" href="../brand/site.webmanifest?v=1">
-<script src="../brand/mingo.js?v=2026120501"></script>
+<script src="../brand/mingo.js?v=2026121801"></script>
 <script src="../brand/account.js?v=2026120501"></script>
 <script src="../brand/party.js?v=2026120501"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<link rel="stylesheet" href="../shared/style.css?v=2026121801">
 <style>
 .play{display:flex;flex-direction:column;gap:12px;width:100%}
 .piecard{display:flex;align-items:center;gap:16px;background:var(--sheet);border:2px solid var(--gold);border-radius:16px;padding:14px}
@@ -73,7 +73,7 @@
 .frow .rn small{color:var(--ink-2);font-size:.85rem}
 .frow .rpts{margin-left:auto;font-family:var(--mono);color:var(--gold);white-space:nowrap}
 </style>
-<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026121801">
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -82,7 +82,7 @@
 
 <script src="../data/history.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
-<script src="../shared/minigames.js?v=2026120501"></script>
+<script src="../shared/minigames.js?v=2026121801"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="../brand/firebase-config.js?v=2026120501"></script>
@@ -226,8 +226,8 @@ function playHTML(G) {
   if (G.left != null) return `<div class="play">${h}${leftHTML(G, G.left)}</div>`;
   if (G.over) return `<div class="play">${h}</div>`;
   const q = G.qs[G.sel], more = CLUES - q.k;
-  return `<div class="play">${h}${dialCardHTML(q.c)}${cluesHTML(q)}
-    <div class="locked">${more ? '🔒 ' + more + ' more clue' + (more === 1 ? '' : 's') + ' locked' : 'All five clues are open'}<button class="linkbtn" id="nextclue">${more ? 'Next clue' : "I don't know"}</button></div>
+  return `<div class="play">${h}<div class="cl-head"><span>Clue ${q.k} of ${CLUES}</span><b>Worth ${worth(q)} ${unit(G, worth(q))}</b></div>${dialCardHTML(q.c)}${cluesHTML(q)}
+    <button class="nextbtn" id="nextclue">${more ? 'Next clue ↓' : "I don't know"}</button>
     ${q.tries.length ? `<p class="missed"><b>✗ Not ${q.tries.map(c => esc(evByCode[c].n)).join(', not ')}.</b><span>Clue ${q.k} is open. Now worth ${worth(q)}.</span></p>` : ''}${answerBoxHTML(q)}${giveUpHTML()}</div>`;
 }
 function advance(G) { if (G.qs[G.sel].st === 'play') return; G.left = G.sel; const n = G.qs.findIndex(q => q.st === 'play'); if (n < 0) G.over = true; else G.sel = n; }
@@ -267,7 +267,7 @@ const dailyShare = G => dailyShareText(G) + "\n\nPlay today's Chronicle: " + pag
 const soloShare = G => `${Histomingo.share('Chronicle')} (practice) — ${pointsOf(G)} points\n${G.qs.map(sq).join('')}\n\nPlay Chronicle: ` + pageLink();
 function resultHTML(G) {
   const p = pointsOf(G);
-  if (G.mode === 'archive') return `${Histomingo.archTicket({ id: 'chronicle', num: G.num, day: G.date, state: G, score: p + ' yrs', detail: rightOf(G) + ' of 5 stamped', body: summaryHTML(G) })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  if (G.mode === 'archive') return `${Histomingo.archTicket({ id: 'chronicle', num: G.num, day: G.date, state: G, score: p + ' yrs', detail: rightOf(G) + ' of 5 stamped', body: summaryHTML(G) })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre>${Histomingo.archBar(true)}`;
   return `${Histomingo.doneTicket('chronicle', G.num, p + ' yrs', 'next in ' + nextIn(), summaryHTML(G))}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns">${nextGameBtn('chronicle')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
 }
 const rankingHTML = () => Histomingo.account.rankingHTML('chronicle', { what: 'game', score: r => [EU(Histomingo.rowKm('chronicle', r, todayKey())) + ' yrs', (r.r || 0) + '/5' + ((+r.s || 0) >= 100 ? ' +20' : '')] });
@@ -322,7 +322,8 @@ function myStatsHTML() {
     friends: (fr => Object.assign(fr, { third: [fr.best || 0, 'best'] }))(friendsOf('hch-friends'))
   });
 }
-const quickRules = () => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Identify the historical event from its Era Dial and four progressive clues. Scoring: 20, 15, 10, 5, 3 ${view === 'train' ? 'points' : 'yrs'}.<button type="button" class="qhelp">How to play</button></p></section>`;
+/* the Quick rules box is gone: the gold How to play button next to the game name opens the full rules (as in Geomingo, Héctor 2026-12-18) */
+const quickRules = () => '';
 function rulesHTML() {
   return `<h3>The idea</h3><ul>
   <li>Five landmark historical events per day. Each starts with the <b>Era Dial</b> showing its historical era, region, domain, and an alive contemporary figure.</li>
