@@ -53,5 +53,57 @@
   "file": "Great Men and Famous Women Volume 1 - Cyrus the Great.png",
   "lic": "Public domain (PD-1923)",
   "why": "the Pasargadae relief shows no face at this size; this is his Wikidata image"
+ },
+ "KHUFU": {
+  "q": "Q161904",
+  "why": "not in data/people.js"
+ },
+ "WRIGHT_O": {
+  "q": "Q494455",
+  "why": "not in data/people.js"
+ },
+ "Q161904": {
+  "file": "Khufu.JPG",
+  "why": "Wikidata image: the ivory statuette"
+ },
+ "Q494455": {
+  "file": "Orville Wright 1905-crop.jpg",
+  "why": "Wikidata image"
+ },
+ "Q9061": {
+  "file": "Karl Marx 001 restored.jpg",
+  "lic": "Public domain (PD/1923)",
+  "by": "John Jabez Edwin Mayall",
+  "why": "licence template {{PD/1923}} not read by the script"
+ },
+ "Q56189": {
+  "file": "Lise Meitner (1878-1968), lecturing at Catholic University, Washington, D.C., 1946.jpg",
+  "lic": "Public domain (PD-USGov-DOE)",
+  "why": "licence in the permission field"
+ },
+ "Q9106": {
+  "file": "Dmitri Mendeleev.jpg",
+  "lic": "Public domain (PD-anon-expired)",
+  "why": "{{licensed-PD|PD-anon-expired|cc-by-sa-3.0}}"
+ },
+ "Q8620": {
+  "file": "Kwame Nkrumah Portrait in Colour, The National Archives UK.jpg",
+  "lic": "No known copyright restrictions (The National Archives UK)",
+  "by": "The National Archives UK",
+  "why": "{{WikiAfrica/TNA}}"
+ },
+ "Q7416": {
+  "file": "Margaret Thatcher (1983).jpg",
+  "lic": "CC0 (Nationaal Archief)",
+  "by": "Rob Bogaerts / Anefo",
+  "why": "{{Nationaal Archief-license|license=cc-zero}}"
+ },
+ "WU_ZETIAN": {
+  "skip": true,
+  "why": "the only free picture is a faded mural where no face can be made out"
+ },
+ "LI_BAI": {
+  "skip": true,
+  "why": "the free picture is a faint ink sketch, too pale to recognise at this size"
  }
 }

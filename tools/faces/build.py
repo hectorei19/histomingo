@@ -70,7 +70,8 @@ def download(f, out):
 
 faces, missing = {}, []
 for c in codes:
-    p = byf.get(c)
+    if choices.get(c, {}).get('skip'): missing.append((c, 'left out by eye')); continue
+    p = byf.get(c) or ({'q': choices[c]['q'], 'c': None} if c in choices else None)  # choices.json can name the Wikidata id
     if not p: missing.append((c, 'not in people.js')); continue
     q = p['q']
     if p['c'] in por and q not in choices:
