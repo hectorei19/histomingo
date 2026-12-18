@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#151E30">
 <link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
 <link rel="manifest" href="../brand/site.webmanifest?v=1">
-<script src="../brand/mingo.js?v=2026120501"></script>
+<script src="../brand/mingo.js?v=2026121801"></script>
 <script src="../brand/account.js?v=2026120501"></script>
 <script src="../brand/party.js?v=2026120501"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<link rel="stylesheet" href="../shared/style.css?v=2026121801">
 <style>
 .play{display:flex;flex-direction:column;gap:12px;width:100%}
 .locked{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink-2);font-size:.92rem}
@@ -63,7 +63,7 @@
 .claim.tried .cn{color:var(--bad)}
 .claim:disabled{cursor:default}
 </style>
-<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026121801">
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -72,7 +72,7 @@
 
 <script src="../data/history.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
-<script src="../shared/minigames.js?v=2026120501"></script>
+<script src="../shared/minigames.js?v=2026121801"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="../brand/firebase-config.js?v=2026120501"></script>
@@ -179,7 +179,7 @@ const soloShare = G => `${Histomingo.share('Impostor')} (practice) — ${pointsO
 const imAverage = () => { const v = Object.entries(load('him-hist', {})); return v.length ? EU(v.reduce((a, [d, e]) => a + Histomingo.KM.imp(e.r, e.p, d, e.x3), 0) / v.length, 1) : '–'; };
 function resultHTML(G) {
   const p = pointsOf(G);
-  if (G.mode === 'archive') return `${Histomingo.archTicket({ id: 'impostor', num: G.num, day: G.date, state: G, score: p + ' yrs', detail: rightOf(G) + ' of ' + nOf(G) + ' caught', body: summaryHTML(G).replace("Today's impostors", 'The impostors') })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  if (G.mode === 'archive') return `${Histomingo.archTicket({ id: 'impostor', num: G.num, day: G.date, state: G, score: p + ' yrs', detail: rightOf(G) + ' of ' + nOf(G) + ' caught', body: summaryHTML(G).replace("Today's impostors", 'The impostors') })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre>${Histomingo.archBar(true)}`;
   return `${Histomingo.doneTicket('impostor', G.num, p + ' yrs', 'next in ' + nextIn(), summaryHTML(G))}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns">${nextGameBtn('impostor')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
 }
 const rankingHTML = () => Histomingo.account.rankingHTML('impostor', { what: 'game', score: r => [EU(Histomingo.rowKm('impostor', r, todayKey())) + ' yrs', (r.r || 0) + '/5' + ((+r.s || 0) >= 100 ? ' +20' : '')] });
@@ -229,7 +229,8 @@ function myStatsHTML() {
     friends: (fr => Object.assign(fr, { third: [fr.best || 0, 'best'] }))(friendsOf('him-friends'))
   });
 }
-const quickRules = () => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Five rounds of six historical figures. Five statements are true; one is a historical myth. Find the impostor: 20, 15, 10, 5, 3 ${view === 'train' ? 'points' : 'yrs'}.<button type="button" class="qhelp">How to play</button></p></section>`;
+/* the Quick rules box is gone: the gold How to play button next to the game name opens the full rules (as in Geomingo, Héctor 2026-12-18) */
+const quickRules = () => '';
 function rulesHTML() {
   return `<h3>The idea</h3><ul>
   <li>Five rounds of six historical figures. Each speaks one historical claim in the first person.</li>
