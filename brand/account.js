@@ -639,13 +639,13 @@
     ['Can I play with friends?', 'With friends uses Firebase rooms (configure your Firebase credentials in brand/firebase-config.js when deploying).']
   ];
   function openFaq() {
-    mwin('FAQ', '<div class="faq"><div class="fqa"><h3>What is Histomingo?</h3><p>Histomingo is a daily world history game: nine short puzzles every day—from historical grids and connections to landmark monument silhouettes, lie detection, and a time compass—guided by Time-Traveler Mingo.</p></div>' +
+    mwin('FAQ', '<div class="faq"><div class="fqa"><h3>What is Histomingo?</h3><p>Histomingo is a daily world history game: nine short puzzles every day—from historical grids and connections to landmark monument photos, lie detection, and a time compass—guided by Time-Traveler Mingo.</p></div>' +
       '<div class="fql">' + FAQ.map((q, i) => '<details><summary><i>' + String(i + 1).padStart(2, '0') + '</i><span>' + esc(q[0]) + '</span></summary><p>' + esc(q[1]) + '</p></details>').join('') + '</div></div>');
   }
   function openCredits() {
     mwin('Sources', '<div class="credits"><ul>' +
       '<li>Historical figures, events, dates, rankings, and trivia: curated from standard encyclopedic reference timelines and historical records.</li>' +
-      '<li>Monument silhouettes: custom vector silhouettes crafted for Histomingo.</li>' +
+      '<li>Monument photos: Wikimedia Commons, each under its own free licence (credited in the game).</li>' +
       '<li>Fonts: Archivo, Public Sans and Courier Prime (Google Fonts, SIL Open Font License).</li></ul>' +
       '<p>Each game\'s Menu lists its own notes.</p></div>');
   }

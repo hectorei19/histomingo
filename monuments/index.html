@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Monuments · Histomingo</title>
-<meta name="description" content="Name the historic monument or landmark from its architectural silhouette. Nine new wonders every day. Daily world history games from Histomingo.">
+<meta name="description" content="Name the historic monument or landmark from a black-and-white photo. Nine new wonders every day. Daily world history games from Histomingo.">
 <meta name="theme-color" content="#151E30">
 <link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
 <link rel="manifest" href="../brand/site.webmanifest?v=1">
@@ -21,6 +21,16 @@
 .silbox{position:relative;width:100%;max-width:340px;align-self:center;aspect-ratio:1;background:var(--sheet);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:14px;
   background-image:linear-gradient(var(--sea-soft) 1px,transparent 1px),linear-gradient(90deg,var(--sea-soft) 1px,transparent 1px);background-size:25% 25%;background-position:-1px -1px}
 .silbox .sil{width:100%;height:100%;display:block;color:var(--ink)}
+.silbox:has(.photo){padding:0;overflow:hidden;background-image:none}.silbox .photo{object-fit:cover;border-radius:20px}
+/* photos: black and white until the monument is named (or revealed), then in colour */
+img.photo{object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .6s}
+.board9 button.right img.photo,.board9 button.wrong img.photo,.reveal img.photo,.recap img.photo,.silbox.right img.photo,.silbox.wrong img.photo{filter:none}
+.board9 button img.photo{top:0;left:0;width:100%;height:100%;border-radius:12px}
+.board9 button.right img.photo,.board9 button.wrong img.photo{opacity:.92}
+.board9:has(img.photo) .n{z-index:1;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;padding:0 4px}
+.reveal .mthumb img.photo,.sheet .q .ssil img.photo{width:100%;height:100%;border-radius:8px}
+.recap img.photo{width:40px;height:40px;flex:none;border-radius:6px}
+.credit{margin:2px 0 0;font-size:.72rem;color:var(--ink-2)}.credit a{color:inherit}
 .silbox.right{border-color:var(--good)}.silbox.right .sil{color:var(--good)}
 .silbox.wrong{border-color:var(--bad)}.silbox.wrong .sil{color:var(--bad)}
 .play{display:flex;flex-direction:column;gap:10px;width:100%}
@@ -91,6 +101,7 @@ SITES.forEach(m => {
 
 function silSVG(c) {
   const m = byCode[c];
+  if (m && m.img) return `<img class="sil photo" src="../${m.img}" alt="" draggable="false">`;
   if (!m) return '<svg class="sil" viewBox="0 0 100 100"></svg>';
   return `<svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor"${m.eo ? ' fill-rule="evenodd"' : ''} d="${m.d}"/></svg>`;
 }
@@ -133,7 +144,10 @@ function answerBoxHTML(q, extra) {
 }
 function revealHTML(q, note) {
   const m = byCode[q.c], ok = q.st === 'right';
-  return `<div class="reveal ${ok ? '' : 'wrong'}"><span class="mthumb">${silSVG(q.c)}</span><span class="rn"><b>${esc(m.n)}</b><small>${ok ? (q.tries.length ? 'Right, at try ' + (q.tries.length + 1) : 'Right, first try') : 'The answer'} · ${esc(m.loc)} (${esc(m.y)})</small></span>${note ? `<span class="rpts">${note}</span>` : ''}</div>`;
+  return `<div class="reveal ${ok ? '' : 'wrong'}"><span class="mthumb">${silSVG(q.c)}</span><span class="rn"><b>${esc(m.n)}</b><small>${ok ? (q.tries.length ? 'Right, at try ' + (q.tries.length + 1) : 'Right, first try') : 'The answer'} · ${esc(m.loc)} (${esc(m.y)})</small></span>${note ? `<span class="rpts">${note}</span>` : ''}</div>${photoCredit(m)}`;
+}
+function photoCredit(m) {
+  return m.src ? `<p class="credit">Photo: ${m.by ? esc(m.by) + ' · ' : ''}${esc(m.lic)} · <a href="${esc(m.src)}" target="_blank" rel="noopener">Wikimedia Commons</a></p>` : '';
 }
 function bindAnswer(q, onPick) {
   if (SHEETS) {
@@ -194,7 +208,7 @@ function trainHTML() {
   let h = header('Monu<span>ments</span>', '', 0, true);
   if (T.over) return h + Histomingo.soloTicket({ id: 'monuments', what: T.nolives ? 'Unlimited' : LIVES + ' lives', score: r + ' of 9', best: 'Best: ' + Math.max(s.best || 0, T.nolives ? 0 : r) + ' of 9', detail: m + ' mistake' + (m === 1 ? '' : 's'), body: `<section class="panel play">${boardHTML(T)}</section>` }) + `<div class="gm-done-btns gm-solo-btns"><button class="primary" id="tagain" style="flex:1">New game</button>${SHARE_BTN.replace('Share result', 'Share')}</div>`;
   const started = T.qs.some(q => q.st !== 'play');
-  h += Histomingo.ticket(moodHTML(silKey(), started ? 'think' : 'pass', started ? 'Keep going: ' + r + ' of 9 so far.' : 'Nine silhouettes to name.', started ? 'Tap any silhouette to jump to it.' : (T.nolives ? 'Unlimited: no game over, take your time.' : LIVES + ' lives for the whole board.')),
+  h += Histomingo.ticket(moodHTML(silKey(), started ? 'think' : 'pass', started ? 'Keep going: ' + r + ' of 9 so far.' : 'Nine monuments to name.', started ? 'Tap any photo to jump to it.' : (T.nolives ? 'Unlimited: no game over, take your time.' : LIVES + ' lives for the whole board.')),
     tk('Traveller', esc(Histomingo.traveller()), 'tk-name') + tk('Named', r + '/' + T.qs.length) + tk('Points', Histomingo.KM.sil(r, m), 'tk-pts') + (T.nolives ? tk('Mistakes', m, 'tk-gs') : tk('Lives', livesHTML(livesLeft(T.qs), LIVES), 'tk-gs')), { mode: 'practice' });
   return h + `<section class="panel">${dailyPlayHTML(T, true)}</section>` + quickRules('<button type="button" class="qhelp">How to play</button>');
 }
@@ -257,7 +271,7 @@ const archiveView = () => header('Monu<span>ments</span>', 'Archive') + archiveH
 
 function boardHTML(G) {
   const sel = G.over ? -1 : G.sel;
-  return `<div class="board9" role="group" aria-label="Today's nine silhouettes">${G.qs.map((q, i) => {
+  return `<div class="board9" role="group" aria-label="Today's nine monuments">${G.qs.map((q, i) => {
     const cls = [i === sel ? 'sel' : '', q.st === 'right' ? 'right' : q.st === 'wrong' ? 'wrong' : ''].join(' ');
     return `<button data-tile="${i}" class="${cls}" aria-label="Monument ${i + 1}${q.st === 'play' ? '' : ': ' + esc(byCode[q.c].n)}">${silSVG(q.c)}<span class="n">${i + 1}</span>${q.st !== 'play' ? `<span class="nm">${esc(byCode[q.c].n)}</span>` : ''}</button>`;
   }).join('')}</div>`;
@@ -301,18 +315,18 @@ function myStatsHTML() {
     friends: Object.assign(fr, { third: [fr.best, 'best'] })
   });
 }
-const quickRules = extra => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Name each historic monument from its architectural silhouette. ${LIVES} lives for the whole 3×3 board. 10 ${view === 'train' ? 'points' : 'yrs'} per monument.${extra || ''}</p></section>`;
+const quickRules = extra => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Name each historic monument from its black-and-white photo; it turns to colour when you name it. ${LIVES} lives for the whole 3×3 board. 10 ${view === 'train' ? 'points' : 'yrs'} per monument.${extra || ''}</p></section>`;
 function rulesHTML() {
   return `<h3>The idea</h3><ul>
-  <li>Each silhouette shows an iconic world monument, temple, tower, bridge, or archaeological wonder.</li>
+  <li>Each black-and-white photo shows one of the world's best-known monuments: a temple, tower, palace, bridge or archaeological wonder. Name it and the photo turns to colour.</li>
   <li>All nine monuments fill a 3×3 board and can be answered in any order.</li></ul>
   <h3>How to play</h3><ul>
   <li>Tap a tile, start typing the monument name, and choose it from the list.</li>
-  <li><b>${LIVES} lives</b> are shared across all nine silhouettes.</li></ul>
+  <li><b>${LIVES} lives</b> are shared across all nine monuments.</li></ul>
   <h3>Points</h3><ul>
-  <li>10 yrs for every silhouette you name (all nine: +10 bonus = 100 yrs). <b>Perfect game</b> (no wrong answer): +20 bonus.</li></ul>`;
+  <li>10 yrs for every monument you name (all nine: +10 bonus = 100 yrs). <b>Perfect game</b> (no wrong answer): +20 bonus.</li></ul>`;
 }
-function creditsHTML() { return '<p class="hint">Custom geometric architectural silhouettes designed for Histomingo. Architectural dates and locations verified from UNESCO World Heritage &amp; standard architectural history references.</p>' + DATA_CREDITS; }
+function creditsHTML() { return '<p class="hint">Photos from Wikimedia Commons, under the free licence shown with each one (author, licence and a link to the file appear when the monument is revealed). The 500 monuments are the best known by number of Wikipedia language editions (Wikidata); dates and places from Wikidata and the English Wikipedia.</p>' + DATA_CREDITS; }
 
 /* ---- Online With friends (turns) ---- */
 const FB_OK = () => typeof firebase !== 'undefined' && typeof firebase.database === 'function' && !!(window.FIREBASE_CONFIG && /^https:\/\//.test(FIREBASE_CONFIG.databaseURL || ''));

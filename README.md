@@ -12,7 +12,7 @@ All games run as static HTML, CSS, and vanilla JavaScript with zero build step â
 | **Events** | `events/` | 4Ã—4 matrix grid of 103 landmark historical events |
 | **Connections** | `connections/` | Group 16 historical figures into 4 hidden themes |
 | **Top 10** | `top10/` | Name the top 10 empires, monarchs, figures, or events for each prompt (5 lives) |
-| **Monuments** | `monuments/` | Identify 9 iconic world wonders & landmarks from their architectural silhouettes |
+| **Monuments** | `monuments/` | Identify 9 of the world's 500 best-known monuments from black-and-white photos |
 | **Time Desk** | `customs/` | 5 progressive clues (Era Stamp -> Signature Moment) per historical visitor |
 | **Chronicle** | `chronicle/` | Identify landmark events from a radial Era Dial & 4 progressive clues |
 | **Impostor** | `impostor/` | 5 rounds of 6 historical figures: 5 true facts vs. 1 plausible myth |

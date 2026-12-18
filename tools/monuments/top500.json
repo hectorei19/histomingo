@@ -1,0 +1,5827 @@
+[
+{
+"q": "Q12501",
+"n": "Great Wall of China",
+"al": [
+"Changcheng",
+"Great Wall",
+"The Great Wall of China",
+"Chinese Wall"
+],
+"loc": "Tianjin, People's Republic of China",
+"country": "People's Republic of China",
+"year": "700 BCE",
+"sl": 197
+},
+{
+"q": "Q243",
+"n": "Eiffel Tower",
+"al": [
+"the Eiffel Tower"
+],
+"loc": "7th arrondissement of Paris, France",
+"country": "France",
+"year": "1887",
+"sl": 193
+},
+{
+"q": "Q9141",
+"n": "Taj Mahal",
+"al": [
+"Crown of the Palace",
+"the Taj Mahal"
+],
+"loc": "Uttar Pradesh, India",
+"country": "India",
+"year": "1631",
+"sl": 188
+},
+{
+"q": "Q899",
+"n": "Suez Canal",
+"al": [],
+"loc": "Suez Governorate, Egypt",
+"country": "Egypt",
+"year": "",
+"sl": 177
+},
+{
+"q": "Q19675",
+"n": "Louvre",
+"al": [
+"The Louvre",
+"France. Musee du Louvre Paris",
+"France. Musée du Louvre Paris",
+"Musee Napoleon"
+],
+"loc": "Saint-Germain-l'Auxerrois, France",
+"country": "France",
+"year": "1793",
+"sl": 171
+},
+{
+"q": "Q7350",
+"n": "Panama Canal",
+"al": [],
+"loc": "Panamá Oeste Province, Panama",
+"country": "Panama",
+"year": "",
+"sl": 162
+},
+{
+"q": "Q9202",
+"n": "Statue of Liberty",
+"al": [],
+"loc": "New York City, United States",
+"country": "United States",
+"year": "1886",
+"sl": 159
+},
+{
+"q": "Q12506",
+"n": "Hagia Sophia",
+"al": [
+"Great Church",
+"Ayasofya",
+"Church of Saint Sophia",
+"Church of the Holy Wisdom"
+],
+"loc": "Istanbul, Turkey",
+"country": "Turkey",
+"year": "532",
+"sl": 152
+},
+{
+"q": "Q676203",
+"n": "Machu Picchu",
+"al": [
+"Huayna Picchu",
+"Wayna Picchu"
+],
+"loc": "Cusco Department, Peru",
+"country": "Peru",
+"year": "1450",
+"sl": 152
+},
+{
+"q": "Q10285",
+"n": "Colosseum",
+"al": [
+"Coliseum",
+"Flavian Amphitheater",
+"Flavian Amphitheatre",
+"Flavius amphitheatre"
+],
+"loc": "Roma Capitale, Italy",
+"country": "Italy",
+"year": "82",
+"sl": 148
+},
+{
+"q": "Q35525",
+"n": "White House",
+"al": [
+"President's House",
+"Executive Mansion",
+"Presidential Mansion",
+"the White House"
+],
+"loc": "Washington, D.C., United States",
+"country": "United States",
+"year": "1800",
+"sl": 143
+},
+{
+"q": "Q12495",
+"n": "Burj Khalifa",
+"al": [
+"1 Sheikh Mohammed bin Rashid Boulevard",
+"Khalifa Tower"
+],
+"loc": "Dubai, United Arab Emirates",
+"country": "United Arab Emirates",
+"year": "2004",
+"sl": 142
+},
+{
+"q": "Q43473",
+"n": "Angkor Wat",
+"al": [
+"City of Temples",
+"Brah Bisnulok",
+"Brah Bisnulōk",
+"Nokor Wat"
+],
+"loc": "Siem Reap Province, Cambodia",
+"country": "Cambodia",
+"year": "802",
+"sl": 140
+},
+{
+"q": "Q5086",
+"n": "Berlin Wall",
+"al": [],
+"loc": "East Berlin, East Germany",
+"country": "East Germany",
+"year": "1961",
+"sl": 140
+},
+{
+"q": "Q10288",
+"n": "Parthenon",
+"al": [
+"Pathenonas",
+"The Parthenon"
+],
+"loc": "Athens Municipality, Greece",
+"country": "Greece",
+"year": "500 BCE",
+"sl": 139
+},
+{
+"q": "Q39671",
+"n": "Stonehenge",
+"al": [
+"Stonehenge, the Avenue, and Three Barrows Adjacent to the Avenue Forming Part of a Round Barrow Cemetery on Countess Farm"
+],
+"loc": "Amesbury, United Kingdom",
+"country": "United Kingdom",
+"year": "3000 BCE",
+"sl": 136
+},
+{
+"q": "Q29466",
+"n": "Kaaba",
+"al": [
+"Kaba",
+"The Cube",
+"Sacred House",
+"The Kaaba"
+],
+"loc": "Mecca, Saudi Arabia",
+"country": "Saudi Arabia",
+"year": "680",
+"sl": 135
+},
+{
+"q": "Q12512",
+"n": "St. Peter's Basilica",
+"al": [
+"St Peter's",
+"St. Peter's",
+"Saint Peter's",
+"Basilica of Saint Peter"
+],
+"loc": "Vatican City",
+"country": "Vatican City",
+"year": "1506",
+"sl": 133
+},
+{
+"q": "Q37200",
+"n": "Great Pyramid of Giza",
+"al": [
+"Pyramid of Cheops",
+"Pyramid of Khufu"
+],
+"loc": "Giza Governorate, Egypt",
+"country": "Egypt",
+"year": "2559 BCE",
+"sl": 127
+},
+{
+"q": "Q5684",
+"n": "Babylon",
+"al": [
+"Mint of Babylon"
+],
+"loc": "Babylon Governorate, Neo-Assyrian Empire",
+"country": "Neo-Assyrian Empire, Neo-Babylonian Empire, Rashidun Caliphate, Achaemenid Empire, Parthian Empire, Ancient Rome, Sasanian Empire, Seleucid Empire, Macedonia, Babylonia, Iraq",
+"year": "2200 BCE",
+"sl": 127
+},
+{
+"q": "Q2981",
+"n": "Notre-Dame de Paris",
+"al": [
+"Notre Dame de Paris",
+"Cathedral Basilica of Our Lady of Paris",
+"Cathedral Notre Dame de Paris",
+"Notre Dame cathedral"
+],
+"loc": "4th arrondissement of Paris, France",
+"country": "France",
+"year": "1163",
+"sl": 125
+},
+{
+"q": "Q9188",
+"n": "Empire State Building",
+"al": [
+"350 Fifth Avenue",
+"350 5th Avenue"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1931",
+"sl": 125
+},
+{
+"q": "Q22647",
+"n": "Troy",
+"al": [
+"Ancient Troy",
+"Teukroi",
+"City of Troia",
+"Ilion"
+],
+"loc": "Çanakkale, Turkey",
+"country": "Turkey",
+"year": "2999 BCE",
+"sl": 123
+},
+{
+"q": "Q43332",
+"n": "Pompeii",
+"al": [],
+"loc": "Pompei, Italy",
+"country": "Italy",
+"year": "600 BCE",
+"sl": 122
+},
+{
+"q": "Q6343",
+"n": "Carthage",
+"al": [
+"Carthago",
+"Mint of Carthage",
+"Colonia Julia Carthago"
+],
+"loc": "Exarchate of Africa, Tunisia",
+"country": "Tunisia",
+"year": "801 BCE",
+"sl": 121
+},
+{
+"q": "Q39054",
+"n": "Leaning Tower of Pisa",
+"al": [
+"The Leaning Tower",
+"Tower of Pisa",
+"Leaning Tower",
+"Leaning Tower (Pisa)"
+],
+"loc": "Pisa, Italy",
+"country": "Italy",
+"year": "1173",
+"sl": 119
+},
+{
+"q": "Q5788",
+"n": "Petra",
+"al": [
+"Mint of Petra",
+"Petra, Jordan"
+],
+"loc": "Ma'an Governorate, Jordan",
+"country": "Jordan",
+"year": "799 BCE",
+"sl": 117
+},
+{
+"q": "Q44440",
+"n": "Golden Gate Bridge",
+"al": [
+"Golden Gate",
+"The Golden Gate",
+"The bridge that couldn't be built"
+],
+"loc": "San Francisco, United States",
+"country": "United States",
+"year": "1937",
+"sl": 111
+},
+{
+"q": "Q48435",
+"n": "Sagrada Família",
+"al": [
+"Basilica and Expiatory Church of the Holy Family",
+"Expiatory Temple of the Holy Family",
+"Temple of the Holy Family",
+"Holy Family",
+"La Sagrada Familia"
+],
+"loc": "Sagrada Família, Spain",
+"country": "Spain",
+"year": "1882",
+"sl": 110
+},
+{
+"q": "Q5859",
+"n": "Chichen Itza",
+"al": [
+"Chichén Itzá"
+],
+"loc": "Yucatán, Mexico",
+"country": "Mexico",
+"year": "455",
+"sl": 110
+},
+{
+"q": "Q11235",
+"n": "World Trade Center (1973–2001)",
+"al": [
+"World Trade Center",
+"Original World Trade Center"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1966",
+"sl": 109
+},
+{
+"q": "Q2946",
+"n": "Palace of Versailles",
+"al": [
+"Versailles",
+"Chateau de Versailles",
+"Château de Versailles",
+"France. Chateau Versailles"
+],
+"loc": "Versailles, France",
+"country": "France",
+"year": "1661",
+"sl": 109
+},
+{
+"q": "Q428858",
+"n": "Masjid al-Haram",
+"al": [
+"Al-Masjid Al-Haram",
+"al-Haram Mosque",
+"Al-Masjid Al-Ḥarām",
+"Sacred Mosque",
+"Great Mosque of Mecca"
+],
+"loc": "Mecca, Saudi Arabia",
+"country": "Saudi Arabia",
+"year": "",
+"sl": 109
+},
+{
+"q": "Q5747",
+"n": "Palmyra",
+"al": [
+"Palmira",
+"Tadmor",
+"Mint of Palmyra"
+],
+"loc": "Tadmur, Syria",
+"country": "Syria",
+"year": "",
+"sl": 109
+},
+{
+"q": "Q80290",
+"n": "Forbidden City",
+"al": [
+"Imperial Palace",
+"Gugong",
+"Old Palace (Beijing)",
+"Zijin Cheng"
+],
+"loc": "Donghuamen Subdistrict, People's Republic of China",
+"country": "People's Republic of China",
+"year": "1420",
+"sl": 108
+},
+{
+"q": "Q12514",
+"n": "Three Gorges Dam",
+"al": [
+"3 Gorges Dam",
+"Three Gorges"
+],
+"loc": "Sandouping Town, People's Republic of China",
+"country": "People's Republic of China",
+"year": "1994",
+"sl": 107
+},
+{
+"q": "Q129072",
+"n": "Persepolis",
+"al": [
+"Mint of Persepolis",
+"Chehel Menar",
+"Chel Menar",
+"Chelmenar"
+],
+"loc": "Kenareh Rural District, Iran",
+"country": "Iran",
+"year": "510 BCE",
+"sl": 104
+},
+{
+"q": "Q42798",
+"n": "Borobudur",
+"al": [
+"Boro Budor",
+"Borobudur Temple",
+"Candi Borobudur"
+],
+"loc": "Magelang, Indonesia",
+"country": "Indonesia",
+"year": "800",
+"sl": 104
+},
+{
+"q": "Q12192963",
+"n": "Al-Aqsa Mosque",
+"al": [
+"Al Aqsa Mosque",
+"Al-Aqṣā mosque",
+"Al-Qibli Chapel",
+"Al-Qibli Mosque"
+],
+"loc": "Jerusalem, Palestine",
+"country": "Palestine",
+"year": "710",
+"sl": 103
+},
+{
+"q": "Q11208",
+"n": "The Pentagon",
+"al": [
+"Headquarters of the United States Department of Defense",
+"Pentagon",
+"Pentagon Office Building Complex",
+"Headquarters of the United States Department of Defense (1947–2025)"
+],
+"loc": "Arlington County, United States",
+"country": "United States",
+"year": "1941",
+"sl": 102
+},
+{
+"q": "Q41116",
+"n": "Red Square",
+"al": [],
+"loc": "Moscow, Russia",
+"country": "Russia",
+"year": "1500",
+"sl": 102
+},
+{
+"q": "Q38891",
+"n": "Aswan High Dam",
+"al": [
+"Aswan Dam",
+"Aswan elu Dam"
+],
+"loc": "Aswan Governorate, Egypt",
+"country": "Egypt",
+"year": "1960",
+"sl": 100
+},
+{
+"q": "Q133274",
+"n": "Kremlin",
+"al": [
+"Moscow Kremlin"
+],
+"loc": "Moscow, Russia",
+"country": "Russia",
+"year": "1420",
+"sl": 99
+},
+{
+"q": "Q45178",
+"n": "Sydney Opera House",
+"al": [
+"Opera House",
+"Sydney Opera"
+],
+"loc": "City of Sydney, Australia",
+"country": "Australia",
+"year": "1973",
+"sl": 99
+},
+{
+"q": "Q47611",
+"n": "Ephesus",
+"al": [
+"Ephesos",
+"Mint of Ephesus",
+"Efes",
+"ephesus"
+],
+"loc": "Selçuk, Achaemenid Empire",
+"country": "Achaemenid Empire, Ptolemaic Kingdom, Kingdom of Pergamon, Seljuk Empire, Seleucid Empire, Roman Republic, Ottoman Empire, Byzantine Empire, Roman Empire, Turkey",
+"year": "1000 BCE",
+"sl": 99
+},
+{
+"q": "Q5725",
+"n": "Mohenjo-daro",
+"al": [
+"Mound of Dead Men",
+"Mohenjo Daro",
+"Mound of the Dead",
+"Mound of dead"
+],
+"loc": "Larkana District, Pakistan",
+"country": "Pakistan",
+"year": "",
+"sl": 99
+},
+{
+"q": "Q131013",
+"n": "Acropolis of Athens",
+"al": [
+"Acropolis (Athens)"
+],
+"loc": "Athens Municipality, Greece",
+"country": "Greece",
+"year": "500 BCE",
+"sl": 97
+},
+{
+"q": "Q29294",
+"n": "Willis Tower",
+"al": [
+"233 S Wacker Drive",
+"233 S. Wacker Drive",
+"233 South Wacker Drive"
+],
+"loc": "Chicago, United States",
+"country": "United States",
+"year": "1971",
+"sl": 97
+},
+{
+"q": "Q20892",
+"n": "Mont-Saint-Michel",
+"al": [
+"Mont-Michel",
+"Mont Saint-Michel",
+"Mont-Libre",
+"Mont St. Michel"
+],
+"loc": "arrondissement of Avranches, France",
+"country": "France",
+"year": "",
+"sl": 97
+},
+{
+"q": "Q43244",
+"n": "Lighthouse of Alexandria",
+"al": [
+"Alexandria Lighthouse",
+"Lighthouse Wonder of the Ancient World",
+"Pharos of Alexandria"
+],
+"loc": "Alexandria, Egypt",
+"country": "Egypt",
+"year": "278 BCE",
+"sl": 96
+},
+{
+"q": "Q47476",
+"n": "Alhambra",
+"al": [
+"La Alhambra",
+"The Alhambra",
+"Alhambra fortress"
+],
+"loc": "Granada, Spain",
+"country": "Spain",
+"year": "1239",
+"sl": 96
+},
+{
+"q": "Q83497",
+"n": "Mount Rushmore",
+"al": [
+"Mt. Rushmore"
+],
+"loc": "South Dakota, United States",
+"country": "United States",
+"year": "",
+"sl": 96
+},
+{
+"q": "Q42182",
+"n": "Buckingham Palace",
+"al": [
+"Buck House"
+],
+"loc": "City of Westminster, United Kingdom",
+"country": "United Kingdom",
+"year": "1703",
+"sl": 95
+},
+{
+"q": "Q134140",
+"n": "Abu Simbel",
+"al": [
+"Abu Simbel temples",
+"Great and Small Temples of Abu Simbel",
+"Temples at Abu Simbel"
+],
+"loc": "Aswan Governorate, Egypt",
+"country": "Egypt",
+"year": "1273 BCE",
+"sl": 94
+},
+{
+"q": "Q43018",
+"n": "Temple of Artemis",
+"al": [
+"Temple of Ephesian Artemis",
+"Temple of Artemis at Ephesus"
+],
+"loc": "Selçuk, Turkey",
+"country": "Turkey",
+"year": "322 BCE",
+"sl": 94
+},
+{
+"q": "Q41553",
+"n": "Colossus of Rhodes",
+"al": [],
+"loc": "Rhodes, Greece",
+"country": "Greece",
+"year": "283 BCE",
+"sl": 94
+},
+{
+"q": "Q79961",
+"n": "Christ the Redeemer",
+"al": [
+"Christ the Redeemer statue"
+],
+"loc": "Alto da Boa Vista, Brazil",
+"country": "Brazil",
+"year": "1920",
+"sl": 94
+},
+{
+"q": "Q4152",
+"n": "Neuschwanstein Castle",
+"al": [
+"Neuschwanstein"
+],
+"loc": "Schwangau, Germany",
+"country": "Germany",
+"year": "1869",
+"sl": 93
+},
+{
+"q": "Q46239",
+"n": "Statue of Zeus at Olympia",
+"al": [],
+"loc": "Ancient Olympia Municipality, Greece",
+"country": "Greece",
+"year": "430 BCE",
+"sl": 93
+},
+{
+"q": "Q47672",
+"n": "Terracotta Army",
+"al": [
+"Terracotta warriors",
+"mausoleum of Emperor Qin Shihuang"
+],
+"loc": "Lintong District, People's Republic of China",
+"country": "People's Republic of China",
+"year": "247 BCE",
+"sl": 93
+},
+{
+"q": "Q12508",
+"n": "Giza pyramid complex",
+"al": [
+"Giza Pyramids"
+],
+"loc": "Giza Governorate, Egypt",
+"country": "Egypt",
+"year": "",
+"sl": 92
+},
+{
+"q": "Q132564",
+"n": "Mycenae",
+"al": [
+"archaeological site of Mycenae",
+"Mycenæ",
+"Mykenai"
+],
+"loc": "Argos-Mykines Municipality, Greece",
+"country": "Greece",
+"year": "",
+"sl": 91
+},
+{
+"q": "Q5933",
+"n": "Westminster Abbey",
+"al": [
+"Collegiate Church of St Peter at Westminster"
+],
+"loc": "City of Westminster, United Kingdom",
+"country": "United Kingdom",
+"year": "901",
+"sl": 91
+},
+{
+"q": "Q2943",
+"n": "Sistine Chapel",
+"al": [],
+"loc": "Vatican City",
+"country": "Vatican City",
+"year": "1473",
+"sl": 90
+},
+{
+"q": "Q45368",
+"n": "Mausoleum at Halicarnassus",
+"al": [
+"Mausoleion",
+"Mausoleon",
+"Mausoleum, the",
+"the Mausoleum"
+],
+"loc": "Bodrum, Turkey",
+"country": "Turkey",
+"year": "350 BCE",
+"sl": 90
+},
+{
+"q": "Q38888",
+"n": "Olympia",
+"al": [
+"Olympia, Greece",
+"Longanico",
+"Longavico",
+"Olympia Pissa"
+],
+"loc": "Ancient Olympia Municipality, Greece",
+"country": "Greece",
+"year": "",
+"sl": 90
+},
+{
+"q": "Q83063",
+"n": "Petronas Towers",
+"al": [
+"KLCC Tower",
+"KLCC Twin Towers",
+"Menara Berkembar Petronas",
+"Petronas Twin Towers"
+],
+"loc": "Kuala Lumpur, Malaysia",
+"country": "Malaysia",
+"year": "1993",
+"sl": 90
+},
+{
+"q": "Q133423",
+"n": "Valley of the Kings",
+"al": [
+"Valley of the Gates of the Kings"
+],
+"loc": "Qurnah District, Egypt",
+"country": "Egypt",
+"year": "",
+"sl": 89
+},
+{
+"q": "Q80541",
+"n": "Blue Mosque",
+"al": [
+"Sultan Ahmed Mosque",
+"Sultan Ahmet Camii",
+"The Blue Mosque",
+"Sultan Ahmed I Mosque"
+],
+"loc": "Eminönü, Turkey",
+"country": "Turkey",
+"year": "1609",
+"sl": 89
+},
+{
+"q": "Q178835",
+"n": "Baalbek",
+"al": [
+"Heliopolis",
+"Mint of Heliopolis",
+"Baalbeck",
+"Baalbec"
+],
+"loc": "Baalbek District, Lebanon",
+"country": "Lebanon",
+"year": "",
+"sl": 88
+},
+{
+"q": "Q41225",
+"n": "Big Ben",
+"al": [
+"Clock Tower",
+"Elizabeth Tower",
+"Big Ben (bell)",
+"Big Ben Tower"
+],
+"loc": "City of Westminster, United Kingdom",
+"country": "United Kingdom",
+"year": "1843",
+"sl": 88
+},
+{
+"q": "Q62378",
+"n": "Tower of London",
+"al": [
+"The Tower",
+"The Tower of London",
+"Her Majesty's Royal Palace and Fortress",
+"His Majesty's Royal Palace and Fortress"
+],
+"loc": "London Borough of Tower Hamlets, United Kingdom",
+"country": "United Kingdom",
+"year": "1066",
+"sl": 88
+},
+{
+"q": "Q75459",
+"n": "Delphi",
+"al": [
+"Mint of Delphi",
+"ancient Delphi",
+"Ancient Delphi",
+"Delphi (Samian Ware Discovery Site)"
+],
+"loc": "Delfi Municipality, Greece",
+"country": "Greece",
+"year": "",
+"sl": 88
+},
+{
+"q": "Q172077",
+"n": "Dome of the Rock",
+"al": [],
+"loc": "Old City of Jerusalem, Palestine",
+"country": "Palestine",
+"year": "691",
+"sl": 87
+},
+{
+"q": "Q484458",
+"n": "Buddhas of Bamiyan",
+"al": [
+"Salsal",
+"Shahmama"
+],
+"loc": "Bamyan Province, Afghanistan",
+"country": "Afghanistan",
+"year": "",
+"sl": 87
+},
+{
+"q": "Q5699",
+"n": "Ur",
+"al": [
+"Tell al-Muqayyar"
+],
+"loc": "Dhi Qar Governorate, Third Dynasty of Ur",
+"country": "Third Dynasty of Ur, Isin, Elam, Iraq",
+"year": "3799 BCE",
+"sl": 87
+},
+{
+"q": "Q71229",
+"n": "Potala Palace",
+"al": [
+"Potala",
+"Budala",
+"Botala",
+"Budala Gong"
+],
+"loc": "Lhasa District, People's Republic of China",
+"country": "People's Republic of China",
+"year": "637",
+"sl": 87
+},
+{
+"q": "Q180422",
+"n": "Golden Temple",
+"al": [
+"Harmandir Sahib",
+"The Golden Temple",
+"Darbar Sahib",
+"Darbār Sahib",
+"Harimandar"
+],
+"loc": "Amritsar, India",
+"country": "India",
+"year": "1589",
+"sl": 87
+},
+{
+"q": "Q1865480",
+"n": "Bastille",
+"al": [
+"Bastille Saint-Antoine"
+],
+"loc": "4th arrondissement of Paris, France",
+"country": "France",
+"year": "1370",
+"sl": 86
+},
+{
+"q": "Q179046",
+"n": "Fatehpur Sikri",
+"al": [
+"Fatehpur Sikri Old",
+"Fatepur Sikri",
+"Fathpur Sikri",
+"Futtehpore Sikri"
+],
+"loc": "Agra district, India",
+"country": "India",
+"year": "1569",
+"sl": 86
+},
+{
+"q": "Q4176",
+"n": "Cologne Cathedral",
+"al": [
+"High Cathedral of St. Peter"
+],
+"loc": "Cologne, Germany",
+"country": "Germany",
+"year": "1248",
+"sl": 86
+},
+{
+"q": "Q486080",
+"n": "Prophet's Mosque",
+"al": [
+"Al-Masjid Al-Nabawī Al-Sharīf",
+"Mosque of the Prophet"
+],
+"loc": "Medina, Saudi Arabia",
+"country": "Saudi Arabia",
+"year": "622",
+"sl": 86
+},
+{
+"q": "Q64436",
+"n": "Arc de Triomphe",
+"al": [
+"Arc de triomphe de l'Étoile"
+],
+"loc": "16th arrondissement of Paris, France",
+"country": "France",
+"year": "1836",
+"sl": 86
+},
+{
+"q": "Q62408",
+"n": "Palace of Westminster",
+"al": [
+"Westminster Palace",
+"St. Stephen's",
+"Houses of Parliament"
+],
+"loc": "City of Westminster, United Kingdom",
+"country": "United Kingdom",
+"year": "",
+"sl": 86
+},
+{
+"q": "Q83125",
+"n": "Tower Bridge",
+"al": [],
+"loc": "London Borough of Tower Hamlets, United Kingdom",
+"country": "United Kingdom",
+"year": "1886",
+"sl": 86
+},
+{
+"q": "Q82425",
+"n": "Brandenburg Gate",
+"al": [
+"Brandenburger Tor"
+],
+"loc": "Berlin, Germany",
+"country": "Germany",
+"year": "1791",
+"sl": 86
+},
+{
+"q": "Q130958",
+"n": "Great Sphinx of Giza",
+"al": [
+"The Great Sphinx",
+"Sphinx"
+],
+"loc": "Giza, Egypt",
+"country": "Egypt",
+"year": "2559 BCE",
+"sl": 85
+},
+{
+"q": "Q42646",
+"n": "Windsor Castle",
+"al": [],
+"loc": "Windsor, United Kingdom",
+"country": "United Kingdom",
+"year": "1070",
+"sl": 85
+},
+{
+"q": "Q83101",
+"n": "Taipei 101",
+"al": [
+"No. 7, Section 5, Xinyi Road",
+"Táiběi yī líng yī",
+"Taipei 101 Tower",
+"Taipei World Financial Center"
+],
+"loc": "Xicun Village, Taiwan",
+"country": "Taiwan",
+"year": "2005",
+"sl": 85
+},
+{
+"q": "Q134821",
+"n": "Western Wall",
+"al": [
+"Wailing Wall",
+"Kotel",
+"Al-Buraq Wall",
+"Buraq Wall"
+],
+"loc": "Jerusalem, Palestine",
+"country": "Palestine",
+"year": "18 BCE",
+"sl": 84
+},
+{
+"q": "Q125006",
+"n": "Brooklyn Bridge",
+"al": [
+"East River Bridge",
+"New York and Brooklyn Bridge"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "",
+"sl": 84
+},
+{
+"q": "Q214619",
+"n": "The Little Mermaid",
+"al": [
+"Little Mermaid",
+"Den lille Havfrue"
+],
+"loc": "Copenhagen Municipality, Denmark",
+"country": "Denmark",
+"year": "1913",
+"sl": 84
+},
+{
+"q": "Q184427",
+"n": "Ajanta Caves",
+"al": [],
+"loc": "Aurangabad district, India",
+"country": "India",
+"year": "200 BCE",
+"sl": 83
+},
+{
+"q": "Q57357",
+"n": "Hadrian's Wall",
+"al": [
+"Roman Wall",
+"Hadrians Wall",
+"Picts' Wall",
+"Vallum Aelium"
+],
+"loc": "Cumbria, United Kingdom",
+"country": "United Kingdom",
+"year": "122",
+"sl": 83
+},
+{
+"q": "Q29317",
+"n": "Bagan",
+"al": [
+"Pagan"
+],
+"loc": "Mandalay Region, Myanmar",
+"country": "Myanmar",
+"year": "200",
+"sl": 82
+},
+{
+"q": "Q28471",
+"n": "El Escorial",
+"al": [
+"Escurial",
+"Monastery of El Escorial",
+"Royal Monastery of San Lorenzo de El Escorial",
+"Royal Palace, El Escorial"
+],
+"loc": "San Lorenzo de El Escorial, Spain",
+"country": "Spain",
+"year": "1563",
+"sl": 82
+},
+{
+"q": "Q5724",
+"n": "Anuradhapura",
+"al": [],
+"loc": "Anuradhapura District, Sri Lanka",
+"country": "Sri Lanka",
+"year": "",
+"sl": 81
+},
+{
+"q": "Q99309",
+"n": "Pantheon",
+"al": [
+"Basilica of Our Lady of the Martyrs",
+"Basilica of Santa Maria",
+"Santa Maria ad Martyres",
+"Basilica of Santa Maria ad Martyres"
+],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "128",
+"sl": 81
+},
+{
+"q": "Q214944",
+"n": "Göbekli Tepe",
+"al": [
+"Portasar",
+"Potbelly Hill"
+],
+"loc": "Haliliye, Turkey",
+"country": "Turkey",
+"year": "9999 BCE",
+"sl": 81
+},
+{
+"q": "Q134883",
+"n": "CN Tower",
+"al": [
+"Canada's National Tower",
+"Canadian National Tower",
+"Tour CN"
+],
+"loc": "Toronto, Canada",
+"country": "Canada",
+"year": "1976",
+"sl": 80
+},
+{
+"q": "Q173148",
+"n": "Delos",
+"al": [
+"Mint of Delos"
+],
+"loc": "Mykonos Municipality, Greece",
+"country": "Greece",
+"year": "",
+"sl": 80
+},
+{
+"q": "Q172613",
+"n": "Teotihuacan",
+"al": [
+"City of the Sun",
+"City of the Gods",
+"archeological site of Teotihuacan",
+"Place of Reeds"
+],
+"loc": "State of Mexico, Mexico",
+"country": "Mexico",
+"year": "179 BCE",
+"sl": 80
+},
+{
+"q": "Q129846",
+"n": "Saint Basil's Cathedral",
+"al": [
+"St. Basil's Cathedral",
+"Cathedral of the Intercession of the Most Holy Theotokos on the Moat",
+"Cathedral of Vasily the Blessed"
+],
+"loc": "Tverskoy District, Russia",
+"country": "Russia",
+"year": "1555",
+"sl": 79
+},
+{
+"q": "Q170495",
+"n": "Topkapı Palace",
+"al": [
+"Topkapi Museum",
+"Topkapi Palace Museum",
+"Topkapı",
+"Topkapı Museum"
+],
+"loc": "Istanbul, Turkey",
+"country": "Turkey",
+"year": "1460",
+"sl": 79
+},
+{
+"q": "Q164055",
+"n": "Tiananmen Square",
+"al": [
+"Tian'anmen Square",
+"Tiān’ānmén Guǎngchǎng"
+],
+"loc": "Donghuamen Subdistrict, People's Republic of China",
+"country": "People's Republic of China",
+"year": "1417",
+"sl": 79
+},
+{
+"q": "Q188754",
+"n": "Himeji Castle",
+"al": [
+"Hakuro Castle",
+"Shirasagi Castle",
+"White Egret Castle",
+"White Heron Castle"
+],
+"loc": "Himeji, Japan",
+"country": "Japan",
+"year": "1347",
+"sl": 79
+},
+{
+"q": "Q20350",
+"n": "Moai",
+"al": [
+"moai",
+"Easter Island heads",
+"mo'ai",
+"moyai",
+"moʻai"
+],
+"loc": "Isla de Pascua, Chile",
+"country": "Chile",
+"year": "1250",
+"sl": 79
+},
+{
+"q": "Q130206",
+"n": "London Bridge",
+"al": [],
+"loc": "London, United Kingdom",
+"country": "United Kingdom",
+"year": "1973",
+"sl": 78
+},
+{
+"q": "Q18068",
+"n": "Milan Cathedral",
+"al": [
+"Duomo di Milano",
+"Duomo of Milan",
+"Cathedral of Milan"
+],
+"loc": "Milan, Italy",
+"country": "Italy",
+"year": "1386",
+"sl": 78
+},
+{
+"q": "Q183562",
+"n": "Umayyad Mosque",
+"al": [
+"Archbasilica of Saint John",
+"Archbasilica of St. John",
+"Great Mosque of Damascus",
+"Shrine of John the Baptist"
+],
+"loc": "Damascus, Syria",
+"country": "Syria",
+"year": "706",
+"sl": 78
+},
+{
+"q": "Q177549",
+"n": "Krak des Chevaliers",
+"al": [
+"Castle Alhsn",
+"Crac de l'Ospital",
+"Crac des Chevaliers"
+],
+"loc": "Syria",
+"country": "Syria",
+"year": "1031",
+"sl": 78
+},
+{
+"q": "Q171857",
+"n": "Agra Fort",
+"al": [
+"Red Fort",
+"Agra's Red Fort"
+],
+"loc": "Agra, India",
+"country": "India",
+"year": "1565",
+"sl": 78
+},
+{
+"q": "Q62939",
+"n": "Burj Al Arab",
+"al": [
+"Jumeirah Burj Al Arab",
+"Buri Al Arab",
+"Burj al arab",
+"Burj al Arab",
+"Burj al Arab Hotel"
+],
+"loc": "Emirate of Dubai, United Arab Emirates",
+"country": "United Arab Emirates",
+"year": "1999",
+"sl": 78
+},
+{
+"q": "Q160659",
+"n": "London Eye",
+"al": [
+"Coca-Cola London Eye",
+"lastminute.com London Eye",
+"The London Eye"
+],
+"loc": "Lambeth, United Kingdom",
+"country": "United Kingdom",
+"year": "1999",
+"sl": 78
+},
+{
+"q": "Q11274",
+"n": "Chrysler Building",
+"al": [
+"405 Lexington Avenue",
+"The Chrysler Building"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1930",
+"sl": 77
+},
+{
+"q": "Q187702",
+"n": "Church of the Holy Sepulchre",
+"al": [
+"Church of the Resurrection",
+"Church of the Anastasis"
+],
+"loc": "Old City of Jerusalem, Palestine",
+"country": "Palestine, Israel",
+"year": "335",
+"sl": 77
+},
+{
+"q": "Q185562",
+"n": "Harappa",
+"al": [],
+"loc": "Sahiwal District, Pakistan",
+"country": "Pakistan",
+"year": "",
+"sl": 77
+},
+{
+"q": "Q189616",
+"n": "Ellora Caves",
+"al": [
+"Elora"
+],
+"loc": "Aurangabad district, India",
+"country": "India",
+"year": "",
+"sl": 77
+},
+{
+"q": "Q221716",
+"n": "Kiyomizu-dera",
+"al": [
+"Kiyomizu Temple"
+],
+"loc": "Higashiyama-ku, Japan",
+"country": "Japan",
+"year": "778",
+"sl": 77
+},
+{
+"q": "Q54109",
+"n": "United States Capitol",
+"al": [
+"Capitol",
+"Punchbowl",
+"Capitol building",
+"U.S. Capitol"
+],
+"loc": "Washington, D.C., United States",
+"country": "United States",
+"year": "1793",
+"sl": 77
+},
+{
+"q": "Q9213",
+"n": "Lumbini",
+"al": [
+"Lumbini sal park lumbini sal park"
+],
+"loc": "Rupandehi District, Nepal",
+"country": "Nepal",
+"year": "",
+"sl": 77
+},
+{
+"q": "Q138908",
+"n": "Bolshoi Theatre",
+"al": [],
+"loc": "Tverskoy District, Russia",
+"country": "Russia",
+"year": "1776",
+"sl": 76
+},
+{
+"q": "Q182147",
+"n": "Winter Palace",
+"al": [],
+"loc": "Dvortsovy Municipal Okrug, Russia",
+"country": "Russia",
+"year": "1754",
+"sl": 76
+},
+{
+"q": "Q193163",
+"n": "Temple Mount",
+"al": [
+"Al Aqsa",
+"Masjid Aqsa",
+"Masjid-e-Aqsa",
+"Al Aqsa Compound"
+],
+"loc": "Jerusalem, Palestine",
+"country": "Palestine, Israel",
+"year": "",
+"sl": 76
+},
+{
+"q": "Q192981",
+"n": "Minaret of Jam",
+"al": [],
+"loc": "Shahrak District, Afghanistan",
+"country": "Afghanistan",
+"year": "1194",
+"sl": 76
+},
+{
+"q": "Q45957",
+"n": "Red Fort",
+"al": [
+"Lal Qila"
+],
+"loc": "Chandni Chowk tehsil, Mughal Empire",
+"country": "Mughal Empire, India",
+"year": "1648",
+"sl": 76
+},
+{
+"q": "Q156093",
+"n": "Taxila",
+"al": [
+"Mint of Taxila"
+],
+"loc": "Rawalpindi District, Pakistan",
+"country": "Pakistan",
+"year": "",
+"sl": 75
+},
+{
+"q": "Q151897",
+"n": "Reichstag building",
+"al": [
+"Reichstag"
+],
+"loc": "Berlin, Germany",
+"country": "Germany",
+"year": "1894",
+"sl": 75
+},
+{
+"q": "Q185362",
+"n": "Saint Catherine's Monastery",
+"al": [
+"Saint Catherine Monastery",
+"St Catherine's Monastery",
+"Monastery of the Burning Bush",
+"St. Catherine's Monastery",
+"Monastery of the Transfiguration"
+],
+"loc": "South Sinai Governorate, Egypt",
+"country": "Egypt",
+"year": "",
+"sl": 75
+},
+{
+"q": "Q181172",
+"n": "Tikal",
+"al": [
+"Mutal",
+"Mutul",
+"Yax Mutul"
+],
+"loc": "Petén Department, Guatemala",
+"country": "Guatemala",
+"year": "400 BCE",
+"sl": 75
+},
+{
+"q": "Q192541",
+"n": "Ctesiphon",
+"al": [
+"Mint of Ctesiphon",
+"Al-Mada'in",
+"Mahoze",
+"Mahuza"
+],
+"loc": "Baghdad Governorate, Iraq",
+"country": "Iraq",
+"year": "120 BCE",
+"sl": 75
+},
+{
+"q": "Q209217",
+"n": "Great Zimbabwe",
+"al": [
+"Zimbabye"
+],
+"loc": "Masvingo Province, Zimbabwe",
+"country": "Zimbabwe",
+"year": "",
+"sl": 75
+},
+{
+"q": "Q44112",
+"n": "Cyrene",
+"al": [
+"Mint of Cyrene",
+"Cyrene, Libya"
+],
+"loc": "Jabal al Akhdar, Libya",
+"country": "Libya",
+"year": "629 BCE",
+"sl": 75
+},
+{
+"q": "Q47721",
+"n": "Prambanan",
+"al": [
+"Prambanan Temple"
+],
+"loc": "Sleman, Indonesia",
+"country": "Indonesia",
+"year": "850",
+"sl": 75
+},
+{
+"q": "Q11245",
+"n": "One World Trade Center",
+"al": [
+"1 World Trade Center",
+"Freedom Tower",
+"New One World Trade Center",
+"One WTC"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "2014",
+"sl": 74
+},
+{
+"q": "Q187635",
+"n": "Qutb Minar",
+"al": [
+"Qutab Minar",
+"Dhruv Stambh",
+"Dhurva Stambha",
+"Qutub Minar"
+],
+"loc": "Delhi, India",
+"country": "India",
+"year": "",
+"sl": 74
+},
+{
+"q": "Q173882",
+"n": "St Paul's Cathedral",
+"al": [
+"St Paul's",
+"London Cathedral",
+"Cathedral of London",
+"Cathedral Church of St Paul the Apostle"
+],
+"loc": "London, United Kingdom",
+"country": "United Kingdom",
+"year": "1675",
+"sl": 74
+},
+{
+"q": "Q5471",
+"n": "La Scala",
+"al": [
+"Scala",
+"La Scala Theatre",
+"Milan Scala",
+"New Royal-Ducal Theatre at La Scala"
+],
+"loc": "Milan, Italy",
+"country": "Italy",
+"year": "1778",
+"sl": 74
+},
+{
+"q": "Q99236",
+"n": "Millau Viaduct",
+"al": [],
+"loc": "Millau, France",
+"country": "France",
+"year": "2001",
+"sl": 74
+},
+{
+"q": "Q11259",
+"n": "Times Square",
+"al": [],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1905",
+"sl": 73
+},
+{
+"q": "Q129143",
+"n": "Trafalgar Square",
+"al": [],
+"loc": "City of Westminster, United Kingdom",
+"country": "United Kingdom",
+"year": "1840",
+"sl": 73
+},
+{
+"q": "Q18986",
+"n": "Pergamon",
+"al": [
+"Pergamos",
+"Mint of Pergamum",
+"Pergamum"
+],
+"loc": "Asia, Turkey",
+"country": "Turkey",
+"year": "800 BCE",
+"sl": 73
+},
+{
+"q": "Q180274",
+"n": "Chartres Cathedral",
+"al": [
+"Notre-Dame de Chartres",
+"Our Lady of Chartres"
+],
+"loc": "Chartres, France",
+"country": "France",
+"year": "1145",
+"sl": 73
+},
+{
+"q": "Q172822",
+"n": "Hoover Dam",
+"al": [
+"Boulder Dam"
+],
+"loc": "Mohave County, United States",
+"country": "United States",
+"year": "1931",
+"sl": 73
+},
+{
+"q": "Q216243",
+"n": "Nalanda mahavihara",
+"al": [
+"Mahavihara of Nalanda",
+"Nālandā Mahāvihāra"
+],
+"loc": "Nalanda, India",
+"country": "India",
+"year": "",
+"sl": 73
+},
+{
+"q": "Q125445",
+"n": "Temple of Heaven",
+"al": [
+"Imperial temple of heaven",
+"Temple of Heaven, Bejing"
+],
+"loc": "Tiantan Subdistrict, People's Republic of China",
+"country": "People's Republic of China",
+"year": "",
+"sl": 72
+},
+{
+"q": "Q186312",
+"n": "Masada",
+"al": [],
+"loc": "Tamar Regional Council, Judaea",
+"country": "Judaea, Israel",
+"year": "",
+"sl": 72
+},
+{
+"q": "Q178813",
+"n": "Herculaneum",
+"al": [],
+"loc": "Ercolano, Italy",
+"country": "Italy",
+"year": "",
+"sl": 72
+},
+{
+"q": "Q173527",
+"n": "Knossos",
+"al": [
+"Cnossus",
+"Mint of Cnossus"
+],
+"loc": "Heraklion Municipality, Greece",
+"country": "Greece",
+"year": "6999 BCE",
+"sl": 72
+},
+{
+"q": "Q180212",
+"n": "Roman Forum",
+"al": [],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "800 BCE",
+"sl": 72
+},
+{
+"q": "Q181007",
+"n": "Hattusa",
+"al": [
+"Hattuşa",
+"Ḫattuša",
+"Hattusas",
+"Hattusha"
+],
+"loc": "Boğazkale district, Turkey",
+"country": "Turkey",
+"year": "",
+"sl": 72
+},
+{
+"q": "Q193325",
+"n": "Merv",
+"al": [
+"Marv",
+"Merw",
+"Marw",
+"Margush"
+],
+"loc": "Baýramaly District, Turkmenistan",
+"country": "Turkmenistan",
+"year": "",
+"sl": 72
+},
+{
+"q": "Q231140",
+"n": "Hiroshima Peace Memorial",
+"al": [
+"A-Bomb Dome",
+"Atomic Bomb Dome",
+"Genbaku Dome"
+],
+"loc": "Ōtemachi, Japan",
+"country": "Japan",
+"year": "1915",
+"sl": 72
+},
+{
+"q": "Q297871",
+"n": "Øresund Bridge",
+"al": [
+"Öresund Bridge"
+],
+"loc": "Tårnby Municipality, Denmark",
+"country": "Denmark, Sweden",
+"year": "1999",
+"sl": 72
+},
+{
+"q": "Q7604504",
+"n": "Statue of Unity",
+"al": [
+"Sardar Patel Statue"
+],
+"loc": "Gujarat, India",
+"country": "India",
+"year": "2018",
+"sl": 72
+},
+{
+"q": "Q192522",
+"n": "Çatalhöyük",
+"al": [
+"Bienvenue dans le presse-papiers Gboard. Le texte que vous copiez est enregistré ici.",
+"Catal Höyük",
+"Catal hüyük",
+"Catal Hüyük"
+],
+"loc": "Meram district, Turkey",
+"country": "Turkey",
+"year": "7499 BCE",
+"sl": 72
+},
+{
+"q": "Q184213",
+"n": "Akashi Kaikyo Bridge",
+"al": [
+"Akashi Kaikyō Bridge",
+"Akashi-Kaikyo Bridge",
+"Pearl Bridge"
+],
+"loc": "Awaji, Japan",
+"country": "Japan",
+"year": "1996",
+"sl": 71
+},
+{
+"q": "Q191739",
+"n": "Florence Cathedral",
+"al": [
+"Cathedral of Our Lady of the Flower, Duomo in Florence",
+"Duomo di Firenze"
+],
+"loc": "Florence, Italy",
+"country": "Italy",
+"year": "1296",
+"sl": 71
+},
+{
+"q": "Q191763",
+"n": "Itsukushima Shrine",
+"al": [
+"Itsukushima Shrine (Aizuwakamatsu)",
+"Aki Ichinomiya",
+"Itsukushima Shinto Shrine",
+"Itsukushima Shrine (Sumoto City)"
+],
+"loc": "Hatsukaichi, Japan",
+"country": "Japan",
+"year": "593",
+"sl": 71
+},
+{
+"q": "Q26732",
+"n": "Hampi",
+"al": [
+"Group of Monuments at Hampi",
+"Hampe",
+"Bhaskara-kshetra",
+"Hampi Group of Monuments"
+],
+"loc": "Vijayanagara District, India",
+"country": "India",
+"year": "",
+"sl": 71
+},
+{
+"q": "Q311",
+"n": "Père Lachaise Cemetery",
+"al": [
+"Père Lachaise",
+"Pere Lachaise",
+"Cimetiere du Pere-Lachaise",
+"Cimetière du Père-Lachaise"
+],
+"loc": "20th arrondissement of Paris, France",
+"country": "France",
+"year": "1804",
+"sl": 71
+},
+{
+"q": "Q57965",
+"n": "Tokyo Skytree",
+"al": [
+"New Tokyo Tower",
+"TOKYO SKYTREE"
+],
+"loc": "Oshiage, Japan",
+"country": "Japan",
+"year": "2012",
+"sl": 71
+},
+{
+"q": "Q3125051",
+"n": "Meteora",
+"al": [
+"Meteora monasteries"
+],
+"loc": "Meteora Municipality, Greece",
+"country": "Greece",
+"year": "",
+"sl": 71
+},
+{
+"q": "Q180012",
+"n": "Behistun inscription",
+"al": [
+"Bagastana",
+"Bisitun inscription",
+"Bisotun Inscriptions",
+"Bistun"
+],
+"loc": "Harsin County, Iran",
+"country": "Iran",
+"year": "600 BCE",
+"sl": 71
+},
+{
+"q": "Q178114",
+"n": "Washington Monument",
+"al": [
+"WAMO",
+"Washington National Monument"
+],
+"loc": "Washington, D.C., United States",
+"country": "United States",
+"year": "1848",
+"sl": 70
+},
+{
+"q": "Q183536",
+"n": "Tokyo Tower",
+"al": [
+"Tōkyō Tower"
+],
+"loc": "Shibakōen, Japan",
+"country": "Japan",
+"year": "1957",
+"sl": 70
+},
+{
+"q": "Q189648",
+"n": "Humayun's tomb",
+"al": [
+"Maqbara e Humayun"
+],
+"loc": "Jangpura tehsil, India",
+"country": "India",
+"year": "1560",
+"sl": 70
+},
+{
+"q": "Q31347",
+"n": "Grand Canal",
+"al": [
+"The Grand Canal",
+"Beijing-Hangzhou Grand Canal"
+],
+"loc": "People's Republic of China",
+"country": "People's Republic of China",
+"year": "",
+"sl": 70
+},
+{
+"q": "Q4513",
+"n": "Mahabodhi Temple",
+"al": [
+"Maha Bodhi Temple",
+"Mahabodhi",
+"Mahabodhi Temple Complex",
+"Mahabodhi Temple Complex at Bodh Gaya"
+],
+"loc": "Bodh Gaya, India",
+"country": "India",
+"year": "",
+"sl": 70
+},
+{
+"q": "Q61750",
+"n": "Tiwanaku",
+"al": [
+"Tiahuanaco",
+"Tiahuanacu"
+],
+"loc": "Tiwanaku Municipality, Bolivia",
+"country": "Bolivia",
+"year": "",
+"sl": 70
+},
+{
+"q": "Q178643",
+"n": "Süleymaniye Mosque",
+"al": [
+"Suleymaniye Mosque",
+"Süleymaniye complex",
+"Süleymaniye Camii"
+],
+"loc": "Fatih, Turkey",
+"country": "Turkey",
+"year": "1550",
+"sl": 69
+},
+{
+"q": "Q191504",
+"n": "Leptis Magna",
+"al": [
+"Mint of Leptis Magna",
+"Labdah",
+"Ulpia Traiana"
+],
+"loc": "Al Khums, Libya",
+"country": "Libya",
+"year": "700 BCE",
+"sl": 69
+},
+{
+"q": "Q2652980",
+"n": "Crimean Bridge",
+"al": [
+"Crimea Bridge"
+],
+"loc": "Russia, Ukraine",
+"country": "Ukraine, Russia",
+"year": "2015",
+"sl": 69
+},
+{
+"q": "Q54495",
+"n": "Sydney Harbour Bridge",
+"al": [],
+"loc": "Sydney, Australia",
+"country": "Australia",
+"year": "1932",
+"sl": 69
+},
+{
+"q": "Q152072",
+"n": "Manneken Pis",
+"al": [
+"Little Man Piss",
+"Ketje of Brussels",
+"Little Peeing Man",
+"Little Pissing Man"
+],
+"loc": "Brussels, Belgium",
+"country": "Belgium",
+"year": "1619",
+"sl": 68
+},
+{
+"q": "Q184534",
+"n": "Selimiye Mosque",
+"al": [],
+"loc": "Edirne, Turkey",
+"country": "Turkey",
+"year": "1575",
+"sl": 68
+},
+{
+"q": "Q179199",
+"n": "Guggenheim Museum Bilbao",
+"al": [
+"Guggenheim Museum",
+"Museo Guggenheim Bilbao"
+],
+"loc": "Bilbao, Spain",
+"country": "Spain",
+"year": "1997",
+"sl": 68
+},
+{
+"q": "Q185382",
+"n": "Trevi Fountain",
+"al": [
+"Fontana di Trevi"
+],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "1732",
+"sl": 68
+},
+{
+"q": "Q242711",
+"n": "Kyiv Pechersk Lavra",
+"al": [
+"Kyievo-Pecherska lavra",
+"Kyivan Cave Monastery"
+],
+"loc": "Kyiv, Ukraine",
+"country": "Ukraine",
+"year": "1051",
+"sl": 68
+},
+{
+"q": "Q2620036",
+"n": "Nazca lines",
+"al": [
+"Nazca Lines",
+"Nasca lines",
+"ray roads (Nazca)"
+],
+"loc": "Ica Department, Peru",
+"country": "Peru",
+"year": "199 BCE",
+"sl": 68
+},
+{
+"q": "Q309436",
+"n": "Aït Benhaddou",
+"al": [
+"Ksar of Aït Benhaddou"
+],
+"loc": "Ait Zineb, Morocco",
+"country": "Morocco",
+"year": "",
+"sl": 68
+},
+{
+"q": "Q330872",
+"n": "Badshahi Mosque",
+"al": [],
+"loc": "Lahore, Pakistan",
+"country": "Pakistan",
+"year": "1671",
+"sl": 68
+},
+{
+"q": "Q4519",
+"n": "Naqsh-e Jahan Square",
+"al": [
+"Emam Sq.",
+"Imam Square",
+"Meidan Emam",
+"Naghsh-e jahan"
+],
+"loc": "District 3, Iran",
+"country": "Iran",
+"year": "1591",
+"sl": 68
+},
+{
+"q": "Q4523",
+"n": "Chogha Zanbil",
+"al": [
+"Choghazanbil",
+"Choqa Zanbil",
+"Choqazanbil",
+"Dur Untash"
+],
+"loc": "Khuzestan Province, Iran",
+"country": "Iran",
+"year": "",
+"sl": 68
+},
+{
+"q": "Q16318627",
+"n": "Abeno Harukas",
+"al": [
+"Abenobashi Terminal Building Tower"
+],
+"loc": "Abenosuji, Japan",
+"country": "Japan",
+"year": "2014",
+"sl": 67
+},
+{
+"q": "Q144825",
+"n": "Kiel Canal",
+"al": [
+"Kaiser-Wilhelm-Kanal",
+"Nord-Ostsee-Kanal",
+"North Baltic Canal"
+],
+"loc": "Schleswig-Holstein, Germany",
+"country": "Germany",
+"year": "",
+"sl": 67
+},
+{
+"q": "Q181427",
+"n": "Palenque",
+"al": [],
+"loc": "Palenque Municipality, Mexico",
+"country": "Mexico",
+"year": "225 BCE",
+"sl": 67
+},
+{
+"q": "Q230025",
+"n": "Pasargadae",
+"al": [],
+"loc": "Pasargad County, Iran",
+"country": "Iran",
+"year": "",
+"sl": 67
+},
+{
+"q": "Q522862",
+"n": "Karnak",
+"al": [
+"Karnak Temple Complex",
+"Temple of Karnak"
+],
+"loc": "Karnak, Egypt",
+"country": "Egypt",
+"year": "1899 BCE",
+"sl": 67
+},
+{
+"q": "Q131330",
+"n": "Schönbrunn Palace",
+"al": [
+"Schönbrunn"
+],
+"loc": "Hietzing, Austria",
+"country": "Austria",
+"year": "1638",
+"sl": 66
+},
+{
+"q": "Q192134",
+"n": "Saqqara",
+"al": [
+"Saccara"
+],
+"loc": "Markaz al Badrashayn, Egypt",
+"country": "Egypt",
+"year": "",
+"sl": 66
+},
+{
+"q": "Q188190",
+"n": "Élysée Palace",
+"al": [
+"Elysee Palace",
+"Elysée Palace"
+],
+"loc": "8th arrondissement of Paris, France",
+"country": "France",
+"year": "1722",
+"sl": 66
+},
+{
+"q": "Q205136",
+"n": "Santiago de Compostela Cathedral",
+"al": [
+"Cathedral of Santiago de Compostela",
+"Metropolitan Cathedral Basilica of St. James the Apostle"
+],
+"loc": "Santiago de Compostela, Spain",
+"country": "Spain",
+"year": "801",
+"sl": 66
+},
+{
+"q": "Q205131",
+"n": "Leshan Giant Buddha",
+"al": [
+"Giant Buddha of Leshan"
+],
+"loc": "Shizhong District, People's Republic of China",
+"country": "People's Republic of China",
+"year": "803",
+"sl": 66
+},
+{
+"q": "Q193369",
+"n": "Prague Castle",
+"al": [],
+"loc": "Hradčany, Czech Republic",
+"country": "Czech Republic",
+"year": "900",
+"sl": 66
+},
+{
+"q": "Q29265",
+"n": "Canterbury Cathedral",
+"al": [
+"Cathedral and Metropolitical Church of Christ at Canterbury"
+],
+"loc": "Canterbury, United Kingdom",
+"country": "United Kingdom",
+"year": "597",
+"sl": 66
+},
+{
+"q": "Q43286",
+"n": "Mogao Caves",
+"al": [
+"Mogao ku"
+],
+"loc": "Dunhuang, People's Republic of China",
+"country": "People's Republic of China",
+"year": "",
+"sl": 66
+},
+{
+"q": "Q5780",
+"n": "Meroë",
+"al": [
+"Meroe",
+"Ahramat Bagrawiya"
+],
+"loc": "River Nile, Sudan",
+"country": "Sudan",
+"year": "2500 BCE",
+"sl": 66
+},
+{
+"q": "Q83425",
+"n": "St. Peter's Square",
+"al": [
+"Saint Peter's Square",
+"St Peter's Square"
+],
+"loc": "Vatican City",
+"country": "Vatican City",
+"year": "",
+"sl": 66
+},
+{
+"q": "Q272153",
+"n": "Sigiriya",
+"al": [
+"Lion Rock",
+"Sigiri",
+"Sigiri, Ceylon"
+],
+"loc": "Matale District, Sri Lanka",
+"country": "Sri Lanka",
+"year": "",
+"sl": 66
+},
+{
+"q": "Q169101",
+"n": "10 Downing Street",
+"al": [
+"Number 10",
+"#10 Downing Street",
+"No 10 Downing Street",
+"No. 10 Downing Street"
+],
+"loc": "City of Westminster, United Kingdom",
+"country": "United Kingdom",
+"year": "1684",
+"sl": 65
+},
+{
+"q": "Q172988",
+"n": "St Mark's Basilica",
+"al": [
+"Basilica San Marco",
+"Patriarchal Cathedral Basilica of Saint Mark",
+"Saint Mark's Basilica",
+"Saint Marks Basilica"
+],
+"loc": "Venice, Italy",
+"country": "Italy",
+"year": "828",
+"sl": 65
+},
+{
+"q": "Q459578",
+"n": "Erie Canal",
+"al": [
+"Clinton's Ditch",
+"New York State Barge Canal"
+],
+"loc": "New York, United States",
+"country": "United States",
+"year": "",
+"sl": 65
+},
+{
+"q": "Q638445",
+"n": "Chersonesus",
+"al": [
+"Korsun",
+"Kherson",
+"Chersonesus, Tauric",
+"Mint of Chersonesus, Tauric"
+],
+"loc": "Sevastopol, Ukraine",
+"country": "Ukraine",
+"year": "500 BCE",
+"sl": 65
+},
+{
+"q": "Q830054",
+"n": "Saint Sophia Cathedral",
+"al": [
+"St Sophia Cathedral",
+"St. Sophia Cathedral",
+"Saint Sophia's Cathedral",
+"Sofiiskyi sobor"
+],
+"loc": "Kyiv, Ukraine",
+"country": "Ukraine",
+"year": "1011",
+"sl": 65
+},
+{
+"q": "Q213232",
+"n": "Uxmal",
+"al": [
+"Óoxmáal"
+],
+"loc": "Yucatán, Mexico",
+"country": "Mexico",
+"year": "",
+"sl": 64
+},
+{
+"q": "Q216344",
+"n": "Arlington National Cemetery",
+"al": [],
+"loc": "Arlington County, United States",
+"country": "United States",
+"year": "1854",
+"sl": 64
+},
+{
+"q": "Q466614",
+"n": "Hatra",
+"al": [],
+"loc": "Nineveh Governorate, Iraq",
+"country": "Iraq",
+"year": "",
+"sl": 64
+},
+{
+"q": "Q5908",
+"n": "Aachen Cathedral",
+"al": [
+"Imperial Cathedral"
+],
+"loc": "Aachen, Germany",
+"country": "Germany",
+"year": "801",
+"sl": 64
+},
+{
+"q": "Q9278",
+"n": "Abu Mena",
+"al": [
+"Abu Mina"
+],
+"loc": "Alexandria, Egypt",
+"country": "Egypt",
+"year": "400",
+"sl": 64
+},
+{
+"q": "Q131354",
+"n": "Alcatraz Island",
+"al": [],
+"loc": "San Francisco, United States",
+"country": "United States",
+"year": "",
+"sl": 64
+},
+{
+"q": "Q156591",
+"n": "Yad Vashem",
+"al": [
+"The Holocaust Martyrs' and Heroes' Remembrance Authority"
+],
+"loc": "Jerusalem, Israel",
+"country": "Israel",
+"year": "1953",
+"sl": 63
+},
+{
+"q": "Q187840",
+"n": "Palais Garnier",
+"al": [
+"Grand Opera House in Paris",
+"Opéra Garnier"
+],
+"loc": "Quartier de la Chaussée-d'Antin, France",
+"country": "France",
+"year": "1861",
+"sl": 63
+},
+{
+"q": "Q182873",
+"n": "Corinth Canal",
+"al": [
+"Corinthian canal"
+],
+"loc": "Corinthia Regional Unit, Greece",
+"country": "Greece",
+"year": "1893",
+"sl": 63
+},
+{
+"q": "Q200642",
+"n": "Palatine Hill",
+"al": [
+"Palatine"
+],
+"loc": "Municipio I, Italy",
+"country": "Italy",
+"year": "",
+"sl": 63
+},
+{
+"q": "Q231606",
+"n": "Seville Cathedral",
+"al": [
+"Catedral de Sevilla",
+"Cathedral of Seville",
+"La propia",
+"Santa Metropolitana y Patriarcal Iglesia Catedral de Santa María de la Sede de Sevilla"
+],
+"loc": "Seville, Spain",
+"country": "Spain",
+"year": "1402",
+"sl": 63
+},
+{
+"q": "Q272680",
+"n": "Bosra",
+"al": [
+"Bostra"
+],
+"loc": "Daraa Governorate, Syria",
+"country": "Syria",
+"year": "",
+"sl": 63
+},
+{
+"q": "Q48472",
+"n": "Konye-Urgench",
+"al": [
+"Köneürgenç",
+"Konya-Urgench",
+"Konye Urgench",
+"Old Urgench",
+"Urganj"
+],
+"loc": "Köneürgenç District, Turkmenistan",
+"country": "Turkmenistan",
+"year": "",
+"sl": 63
+},
+{
+"q": "Q84090",
+"n": "Archbasilica of Saint John Lateran",
+"al": [
+"Archbasilica of St. John Lateran",
+"Saint John Lateran",
+"St John Lateran",
+"St. John Lateran"
+],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "",
+"sl": 63
+},
+{
+"q": "Q189417",
+"n": "Appian Way",
+"al": [
+"Via Appia"
+],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "311 BCE",
+"sl": 63
+},
+{
+"q": "Q188694",
+"n": "Butrint",
+"al": [
+"Buthrotum",
+"Mint of Buthrotum",
+"Bouthroton"
+],
+"loc": "Vlorë County, Albania",
+"country": "Albania",
+"year": "",
+"sl": 62
+},
+{
+"q": "Q191414",
+"n": "Lenin's Mausoleum",
+"al": [],
+"loc": "Tverskoy District, Russia",
+"country": "Russia",
+"year": "1930",
+"sl": 62
+},
+{
+"q": "Q189503",
+"n": "Place de la Concorde",
+"al": [
+"place de la Concorde",
+"Place de la Révolution",
+"Place de la Concorde, Paris",
+"Place de la Revolution",
+"Place Louis XV"
+],
+"loc": "Quartier de la Madeleine, France",
+"country": "France",
+"year": "1772",
+"sl": 62
+},
+{
+"q": "Q204871",
+"n": "Charles Bridge",
+"al": [],
+"loc": "Old Town, Czech Republic",
+"country": "Czech Republic",
+"year": "1357",
+"sl": 62
+},
+{
+"q": "Q194504",
+"n": "Church of the Nativity",
+"al": [
+"Basilica of the Nativity",
+"Church of the Holy Cradle"
+],
+"loc": "Bethlehem, Palestine",
+"country": "Palestine",
+"year": "327",
+"sl": 62
+},
+{
+"q": "Q207917",
+"n": "Mount Nemrut",
+"al": [
+"Nemrud Dagh"
+],
+"loc": "Adıyaman Province, Turkey",
+"country": "Turkey",
+"year": "",
+"sl": 62
+},
+{
+"q": "Q211818",
+"n": "Belvedere",
+"al": [
+"Schloss Belvedere (Vídeň, Rakousko)"
+],
+"loc": "Vienna, Austria",
+"country": "Austria",
+"year": "1714",
+"sl": 62
+},
+{
+"q": "Q194474",
+"n": "Cathedral of Christ the Saviour",
+"al": [],
+"loc": "Khamovniki District, Russia",
+"country": "Russia",
+"year": "2000",
+"sl": 62
+},
+{
+"q": "Q270983",
+"n": "Kinkaku-ji",
+"al": [
+"Kinkaku-ji Temple",
+"Rokuon-ji"
+],
+"loc": "Kita-ku, Japan",
+"country": "Japan",
+"year": "1397",
+"sl": 62
+},
+{
+"q": "Q33200",
+"n": "Mosque–Cathedral of Córdoba",
+"al": [
+"Mosque-Cathedral of Cordoba"
+],
+"loc": "Córdoba, Spain",
+"country": "Spain",
+"year": "786",
+"sl": 62
+},
+{
+"q": "Q4132",
+"n": "Summer Palace",
+"al": [
+"Yiheyuan",
+"New Summer Palace",
+"Yi He Yuan"
+],
+"loc": "Haidian District, People's Republic of China",
+"country": "People's Republic of China",
+"year": "",
+"sl": 62
+},
+{
+"q": "Q42049",
+"n": "Balmoral Castle",
+"al": [
+"Balmoral",
+"Balmoral Castle With Parterre And Terrace Walls"
+],
+"loc": "Aberdeenshire, United Kingdom",
+"country": "United Kingdom",
+"year": "1390",
+"sl": 62
+},
+{
+"q": "Q188528",
+"n": "Stari Most",
+"al": [
+"Old Bridge",
+"Mostar bridge",
+"Old bridge with towers, the architectural ensemble",
+"Mostar Köprüsü"
+],
+"loc": "Herzegovina-Neretva Canton, Bosnia and Herzegovina",
+"country": "Bosnia and Herzegovina",
+"year": "1566",
+"sl": 61
+},
+{
+"q": "Q18536",
+"n": "The Shard",
+"al": [
+"London Bridge Tower",
+"Shard London Bridge",
+"Shard of Glass"
+],
+"loc": "London, United Kingdom",
+"country": "United Kingdom",
+"year": "",
+"sl": 61
+},
+{
+"q": "Q188856",
+"n": "Panthéon",
+"al": [
+"Pantheon",
+"Eglise Sainte-Genevieve",
+"Eglise Sainte-Geneviève",
+"Pantheon (Paris)"
+],
+"loc": "Quartier de la Sorbonne, France",
+"country": "France",
+"year": "1758",
+"sl": 61
+},
+{
+"q": "Q181324",
+"n": "Ostankino Tower",
+"al": [],
+"loc": "Ostankinsky District, Russia",
+"country": "Russia",
+"year": "1960",
+"sl": 61
+},
+{
+"q": "Q201469",
+"n": "Solomon R. Guggenheim Museum",
+"al": [
+"Guggenheim",
+"Guggenheim Museum",
+"Guggenheim Museum New York",
+"The Guggenheim"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1937",
+"sl": 61
+},
+{
+"q": "Q233678",
+"n": "Jama Masjid",
+"al": [
+"Jama Masjid, Delhi",
+"Jummah Musjid",
+"masjid-i-jahan",
+"Masjid-i-Jehan-Numa"
+],
+"loc": "Chandni Chowk tehsil, India",
+"country": "India",
+"year": "1656",
+"sl": 61
+},
+{
+"q": "Q237128",
+"n": "Mesa Verde National Park",
+"al": [
+"MEVE"
+],
+"loc": "Montezuma County, United States",
+"country": "United States",
+"year": "1906",
+"sl": 61
+},
+{
+"q": "Q232771",
+"n": "Shaolin Monastery",
+"al": [
+"Shaolin Temple",
+"Shaolin Si"
+],
+"loc": "Dengfeng, People's Republic of China",
+"country": "People's Republic of China",
+"year": "495",
+"sl": 61
+},
+{
+"q": "Q28785",
+"n": "Sacré-Cœur",
+"al": [
+"Basilique du Sacré-Cœur de Paris"
+],
+"loc": "18th arrondissement of Paris, France",
+"country": "France",
+"year": "1875",
+"sl": 61
+},
+{
+"q": "Q276569",
+"n": "Quba Mosque",
+"al": [
+"Masjid Quba"
+],
+"loc": "Medina, Saudi Arabia",
+"country": "Saudi Arabia",
+"year": "622",
+"sl": 61
+},
+{
+"q": "Q305044",
+"n": "Somapura Mahavihara",
+"al": [],
+"loc": "Badalgachhi Upazila, Bangladesh",
+"country": "Bangladesh",
+"year": "",
+"sl": 61
+},
+{
+"q": "Q463179",
+"n": "Fallingwater",
+"al": [],
+"loc": "Stewart Township, United States",
+"country": "United States",
+"year": "1936",
+"sl": 61
+},
+{
+"q": "Q610961",
+"n": "Mexico City Metropolitan Cathedral",
+"al": [
+"Mexico City Cathedral",
+"Metropolitan Cathedral of Mexico City",
+"Metropolitan Cathedral, Mexico City"
+],
+"loc": "Cuauhtémoc, Mexico",
+"country": "Mexico",
+"year": "1570",
+"sl": 61
+},
+{
+"q": "Q80852",
+"n": "Shanghai World Financial Center",
+"al": [
+"bottle opener"
+],
+"loc": "Pudong New Area, People's Republic of China",
+"country": "People's Republic of China",
+"year": "2008",
+"sl": 61
+},
+{
+"q": "Q145093",
+"n": "Apostolic Palace",
+"al": [
+"Papal Palace",
+"Palace of Sixtus V",
+"Palazzi Pontifici",
+"Palazzí Pontificí"
+],
+"loc": "Vatican City",
+"country": "Vatican City",
+"year": "1589",
+"sl": 60
+},
+{
+"q": "Q189476",
+"n": "The Clock Towers",
+"al": [
+"Abraj Al Bait",
+"Abraj Al-Bait Towers",
+"Mecca Royal Hotel Clock Tower"
+],
+"loc": "Mecca, Saudi Arabia",
+"country": "Saudi Arabia",
+"year": "2012",
+"sl": 60
+},
+{
+"q": "Q184407",
+"n": "Basilica of Saint-Denis",
+"al": [
+"Basilica of St Denis"
+],
+"loc": "Saint-Denis, France",
+"country": "France",
+"year": "1101",
+"sl": 60
+},
+{
+"q": "Q189883",
+"n": "Doge's Palace",
+"al": [
+"Palazzo Ducale",
+"Palazzo ducale"
+],
+"loc": "Venice, Italy",
+"country": "Italy",
+"year": "1340",
+"sl": 60
+},
+{
+"q": "Q210610",
+"n": "Golestan Palace",
+"al": [],
+"loc": "Tehran, Iran",
+"country": "Iran",
+"year": "",
+"sl": 60
+},
+{
+"q": "Q206823",
+"n": "Reims Cathedral",
+"al": [
+"Notre-Dame de Reims"
+],
+"loc": "Reims, France",
+"country": "France",
+"year": "1201",
+"sl": 60
+},
+{
+"q": "Q233576",
+"n": "Epidaurus",
+"al": [
+"Epidauros",
+"Mint of Epidaurus"
+],
+"loc": "Epidavros Municipality, Greece",
+"country": "Greece",
+"year": "",
+"sl": 60
+},
+{
+"q": "Q459629",
+"n": "Timgad",
+"al": [],
+"loc": "Timgad, Algeria",
+"country": "Algeria",
+"year": "",
+"sl": 60
+},
+{
+"q": "Q5943",
+"n": "St. Stephen's Cathedral",
+"al": [
+"St Stephen's Cathedral",
+"St Stephen's Cathedral, Vienna",
+"Stephansdom"
+],
+"loc": "Innere Stadt, Austria",
+"country": "Austria",
+"year": "1137",
+"sl": 60
+},
+{
+"q": "Q5949",
+"n": "St. Vitus Cathedral",
+"al": [
+"Cathedral of Saint Vitus",
+"Cathedral of Saints Vitus, Wenceslaus and Adalbert",
+"Metropolitan Cathedral of Saints Vitus, Wenceslaus and Adalbert",
+"Saint Vitus Cathedral"
+],
+"loc": "Hradčany, Czech Republic",
+"country": "Czech Republic",
+"year": "1344",
+"sl": 60
+},
+{
+"q": "Q836531",
+"n": "Hawa Mahal",
+"al": [
+"Hawa Mahal, Jaipur"
+],
+"loc": "Jaipur district, India",
+"country": "India",
+"year": "1799",
+"sl": 60
+},
+{
+"q": "Q189764",
+"n": "Pont du Gard",
+"al": [],
+"loc": "Vers-Pont-du-Gard, France",
+"country": "France",
+"year": "50",
+"sl": 59
+},
+{
+"q": "Q208559",
+"n": "Drottningholm Palace",
+"al": [
+"Drottningholms slott"
+],
+"loc": "Ekerö Municipality, Sweden",
+"country": "Sweden",
+"year": "1699",
+"sl": 59
+},
+{
+"q": "Q234364",
+"n": "Tuileries Palace",
+"al": [
+"Palais des Tuileries",
+"Tuileries"
+],
+"loc": "Saint-Germain-l'Auxerrois, France",
+"country": "France",
+"year": "1564",
+"sl": 59
+},
+{
+"q": "Q319841",
+"n": "Luxor Temple",
+"al": [],
+"loc": "Luxor, Egypt",
+"country": "Egypt",
+"year": "1399 BCE",
+"sl": 59
+},
+{
+"q": "Q27356",
+"n": "Hegra",
+"al": [
+"Mint of Hegra",
+"Al-Hijr",
+"Al-Hijr Archaeological Site",
+"el Hijr"
+],
+"loc": "Medina Province, Saudi Arabia",
+"country": "Saudi Arabia",
+"year": "",
+"sl": 59
+},
+{
+"q": "Q546010",
+"n": "Ani",
+"al": [
+"Abnicum"
+],
+"loc": "Kars Province, Turkey",
+"country": "Turkey",
+"year": "",
+"sl": 59
+},
+{
+"q": "Q91274",
+"n": "Galata Tower",
+"al": [
+"Galata Kulesi"
+],
+"loc": "Beyoğlu, Turkey",
+"country": "Turkey",
+"year": "1349",
+"sl": 59
+},
+{
+"q": "Q151545",
+"n": "Wartburg",
+"al": [
+"Schloss Wartburg",
+"Wartburg Castle"
+],
+"loc": "Eisenach, Germany",
+"country": "Germany",
+"year": "1067",
+"sl": 58
+},
+{
+"q": "Q151356",
+"n": "Fernsehturm Berlin",
+"al": [
+"Berliner Fernsehturm",
+"Telespargel"
+],
+"loc": "Berlin, Germany",
+"country": "Germany",
+"year": "1968",
+"sl": 58
+},
+{
+"q": "Q18547",
+"n": "Shanghai Tower",
+"al": [
+"Shanghai Center"
+],
+"loc": "Shanghai, People's Republic of China",
+"country": "People's Republic of China",
+"year": "2014",
+"sl": 58
+},
+{
+"q": "Q186282",
+"n": "Santa Maria Maggiore",
+"al": [
+"Basilica di Santa Maria Maggiore",
+"church of Santa Maria Maggiore"
+],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "401",
+"sl": 58
+},
+{
+"q": "Q193193",
+"n": "Sainte-Chapelle",
+"al": [
+"Sainte Chapelle"
+],
+"loc": "1st arrondissement of Paris, France",
+"country": "France",
+"year": "1245",
+"sl": 58
+},
+{
+"q": "Q212065",
+"n": "Edinburgh Castle",
+"al": [],
+"loc": "City of Edinburgh, United Kingdom",
+"country": "United Kingdom",
+"year": "1200",
+"sl": 58
+},
+{
+"q": "Q202494",
+"n": "Canal du Midi",
+"al": [
+"Canal de las Doas Mars",
+"canal of the two seas",
+"Canal Royal en Languedoc"
+],
+"loc": "Sallèles-d'Aude, France",
+"country": "France",
+"year": "",
+"sl": 58
+},
+{
+"q": "Q231699",
+"n": "Basilica of Saint Paul Outside the Walls",
+"al": [
+"Saint Paul Outside the Walls",
+"Basilica di San Paolo fuori le mura"
+],
+"loc": "Roma Capitale, Italy",
+"country": "Italy",
+"year": "386",
+"sl": 58
+},
+{
+"q": "Q244947",
+"n": "Aqueduct of Segovia",
+"al": [
+"Old Town of Segovia and its Aqueduct"
+],
+"loc": "Segovia, Spain",
+"country": "Spain",
+"year": "200",
+"sl": 58
+},
+{
+"q": "Q215897",
+"n": "Castel del Monte",
+"al": [],
+"loc": "Andria, Italy",
+"country": "Italy",
+"year": "1240",
+"sl": 58
+},
+{
+"q": "Q29272",
+"n": "Ryugyong Hotel",
+"al": [
+"Ryu-Gyong Hotel",
+"Yu-Kyung Hotel"
+],
+"loc": "Pyongyang, North Korea",
+"country": "North Korea",
+"year": "",
+"sl": 58
+},
+{
+"q": "Q4484",
+"n": "Bosphorus Bridge",
+"al": [
+"Bosporus Bridge",
+"Bogazici Bridge",
+"Boğaziçi Bridge",
+"First Bosphorus Bridge"
+],
+"loc": "Istanbul, Turkey",
+"country": "Turkey",
+"year": "1973",
+"sl": 58
+},
+{
+"q": "Q486382",
+"n": "Castel Sant'Angelo",
+"al": [
+"Castel Sant'Angelo in Rome",
+"Mausoleum of Hadrian",
+"Castel Sant'Angelo Rome",
+"mausolée d'Hadrien"
+],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "139",
+"sl": 58
+},
+{
+"q": "Q71279",
+"n": "Malbork Castle",
+"al": [
+"Castle of the Teutonic Order in Malbork"
+],
+"loc": "Malbork, Poland",
+"country": "Poland",
+"year": "1270",
+"sl": 58
+},
+{
+"q": "Q11819",
+"n": "Hungarian Parliament Building",
+"al": [
+"Országház"
+],
+"loc": "Budapest District V, Hungary",
+"country": "Hungary",
+"year": "2000",
+"sl": 57
+},
+{
+"q": "Q1373583",
+"n": "Registan",
+"al": [],
+"loc": "Samarkand, Uzbekistan",
+"country": "Uzbekistan",
+"year": "1417",
+"sl": 57
+},
+{
+"q": "Q106934",
+"n": "Amiens Cathedral",
+"al": [
+"Notre-Dame d'Amiens"
+],
+"loc": "Amiens, France",
+"country": "France",
+"year": "1220",
+"sl": 57
+},
+{
+"q": "Q192268",
+"n": "Abydos",
+"al": [],
+"loc": "Sohag Governorate, Egypt",
+"country": "Egypt",
+"year": "",
+"sl": 57
+},
+{
+"q": "Q188977",
+"n": "Les Invalides",
+"al": [
+"Hôtel des Invalides",
+"Hotel des Invalides",
+"Hotel national des Invalides",
+"Hôtel national des Invalides"
+],
+"loc": "Invalides, France",
+"country": "France",
+"year": "1671",
+"sl": 57
+},
+{
+"q": "Q22720",
+"n": "Speyer Cathedral",
+"al": [
+"Mariendom",
+"Cathedral of Speyer",
+"Imperial Cathedral of Speyer",
+"Speyerer Dom"
+],
+"loc": "Germany",
+"country": "Germany",
+"year": "1080",
+"sl": 57
+},
+{
+"q": "Q215423",
+"n": "Saint Isaac's Cathedral",
+"al": [],
+"loc": "Saint Petersburg, Russia",
+"country": "Russia",
+"year": "1818",
+"sl": 57
+},
+{
+"q": "Q215003",
+"n": "Belém Tower",
+"al": [
+"Belem Tower"
+],
+"loc": "Belém, Portugal",
+"country": "Portugal",
+"year": "1515",
+"sl": 57
+},
+{
+"q": "Q214827",
+"n": "Copán",
+"al": [],
+"loc": "Copán Ruinas, Honduras",
+"country": "Honduras",
+"year": "427",
+"sl": 57
+},
+{
+"q": "Q244169",
+"n": "Itaipu Dam",
+"al": [
+"Itaipu Hydroelectric Power Plant",
+"Central Hidroeléctrica ITAIPU",
+"ITAIPU Dam",
+"Itaipu Power Plant",
+"Itaipu HPP"
+],
+"loc": "Foz do Iguaçu, Paraguay",
+"country": "Paraguay, Brazil",
+"year": "1970",
+"sl": 57
+},
+{
+"q": "Q319242",
+"n": "Caesarea Maritima",
+"al": [
+"Caesarea in Palaestina",
+"Caesarea National Park"
+],
+"loc": "Syria Palaestina, Israel",
+"country": "Israel",
+"year": "12 BCE",
+"sl": 57
+},
+{
+"q": "Q309426",
+"n": "Kasubi Tombs",
+"al": [
+"Kampala Kasubi Tombs",
+"Kasubi Royal Tombs",
+"The Tombs of Buganda Kings at Kasubi"
+],
+"loc": "Kampala, Uganda",
+"country": "Uganda",
+"year": "",
+"sl": 57
+},
+{
+"q": "Q329967",
+"n": "Paestum",
+"al": [
+"Mint of Paestum",
+"Poseidonia",
+"Pesto",
+"Pæstum"
+],
+"loc": "Paestum, Italy",
+"country": "Italy",
+"year": "599 BCE",
+"sl": 57
+},
+{
+"q": "Q2854543",
+"n": "Catherine Palace",
+"al": [],
+"loc": "Pushkin, Russia",
+"country": "Russia",
+"year": "1717",
+"sl": 57
+},
+{
+"q": "Q683632",
+"n": "Great Mosque of Djenné",
+"al": [
+"Great Mosque of Djenne"
+],
+"loc": "Djenné, Mali",
+"country": "Mali",
+"year": "1906",
+"sl": 57
+},
+{
+"q": "Q752091",
+"n": "Konark Sun Temple",
+"al": [
+"Sun Temple",
+"Temple of the Sun",
+"Surya Temple",
+"Good Black Pagoda"
+],
+"loc": "Puri district, India",
+"country": "India",
+"year": "1201",
+"sl": 57
+},
+{
+"q": "Q394443",
+"n": "Polonnaruwa",
+"al": [],
+"loc": "North Central Province, Sri Lanka",
+"country": "Sri Lanka",
+"year": "",
+"sl": 57
+},
+{
+"q": "Q192418",
+"n": "Pyramid of Djoser",
+"al": [
+"step pyramid",
+"Pyramid of Zoser"
+],
+"loc": "Giza Governorate, Egypt",
+"country": "Egypt",
+"year": "2639 BCE",
+"sl": 56
+},
+{
+"q": "Q192784",
+"n": "Trajan's Column",
+"al": [
+"Trajan’s Column"
+],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "113",
+"sl": 56
+},
+{
+"q": "Q201428",
+"n": "Palace of Fontainebleau",
+"al": [
+"castle of Fontainebleau",
+"chateau de Fontainebleau",
+"château de Fontainebleau",
+"musée de Fontainebleau"
+],
+"loc": "Fontainebleau, France",
+"country": "France",
+"year": "",
+"sl": 56
+},
+{
+"q": "Q391406",
+"n": "Mỹ Sơn Sanctuary",
+"al": [
+"My Son Sanctuary"
+],
+"loc": "Da Nang, Vietnam",
+"country": "Vietnam",
+"year": "",
+"sl": 56
+},
+{
+"q": "Q457362",
+"n": "Djémila",
+"al": [
+"Djemila",
+"Cuicul",
+"Roman ruins of Djémila"
+],
+"loc": "Sétif Province, Algeria",
+"country": "Algeria",
+"year": "",
+"sl": 56
+},
+{
+"q": "Q55018",
+"n": "Royal Opera House",
+"al": [
+"ROH",
+"Covent Garden",
+"Covent Garden Opera",
+"ROH Covent Garden"
+],
+"loc": "London, United Kingdom",
+"country": "United Kingdom",
+"year": "1732",
+"sl": 56
+},
+{
+"q": "Q695604",
+"n": "Sheikh Zayed Grand Mosque",
+"al": [
+"Sheikh Zayed Mosque"
+],
+"loc": "Abu Dhabi, United Arab Emirates",
+"country": "United Arab Emirates",
+"year": "2007",
+"sl": 56
+},
+{
+"q": "Q940843",
+"n": "Lotus Temple",
+"al": [],
+"loc": "Delhi, India",
+"country": "India",
+"year": "1986",
+"sl": 56
+},
+{
+"q": "Q916943",
+"n": "Brihadisvara Temple",
+"al": [
+"Prahadisvarar Temple",
+"Big Temple at Thanjavur",
+"Brhadisvara Temple",
+"Brihadeshvara Temple",
+"Brihadishvara Temple"
+],
+"loc": "Thanjavur, India",
+"country": "India",
+"year": "1010",
+"sl": 56
+},
+{
+"q": "Q215429",
+"n": "Grand-Place",
+"al": [],
+"loc": "Brussels, Belgium",
+"country": "Belgium",
+"year": "",
+"sl": 56
+},
+{
+"q": "Q235884",
+"n": "Chhatrapati Shivaji Terminus",
+"al": [
+"Chhatrapati Shivaji Maharaj Terminus",
+"Bombay VT",
+"Chhatrapati Shivaji Terminus railway station",
+"Mumbai CSMT"
+],
+"loc": "Mumbai City district, India",
+"country": "India",
+"year": "",
+"sl": 56
+},
+{
+"q": "Q125673",
+"n": "Verrazzano–Narrows Bridge",
+"al": [
+"Verrazzano-Narrows Bridge",
+"Verrazano Bridge",
+"Verrazano-Narrows Bridge",
+"Verrazzano Bridge"
+],
+"loc": "Brooklyn, United States",
+"country": "United States",
+"year": "1964",
+"sl": 55
+},
+{
+"q": "Q189358",
+"n": "Kronborg",
+"al": [
+"Elsinore",
+"Kronborg Castle"
+],
+"loc": "Helsingør Municipality, Denmark",
+"country": "Denmark",
+"year": "1585",
+"sl": 55
+},
+{
+"q": "Q181123",
+"n": "Sanchi Stupa",
+"al": [
+"Sanchi Tope",
+"Sanchi",
+"Buddhist monuments at Sanchi",
+"Great Sanchi Stupa"
+],
+"loc": "Raisen district, India",
+"country": "India",
+"year": "",
+"sl": 55
+},
+{
+"q": "Q189113",
+"n": "L'Anse aux Meadows",
+"al": [],
+"loc": "Newfoundland and Labrador, Canada",
+"country": "Canada",
+"year": "",
+"sl": 55
+},
+{
+"q": "Q205367",
+"n": "Château de Chambord",
+"al": [
+"Chambord",
+"castle of Chambord",
+"Chambord Castle",
+"château de Chambord"
+],
+"loc": "Chambord, France",
+"country": "France",
+"year": "1519",
+"sl": 55
+},
+{
+"q": "Q212867",
+"n": "Park Güell",
+"al": [
+"Park Guell"
+],
+"loc": "La Salut, Spain",
+"country": "Spain",
+"year": "",
+"sl": 55
+},
+{
+"q": "Q208379",
+"n": "Tel Megiddo",
+"al": [
+"Megiddo"
+],
+"loc": "Northern District, Israel",
+"country": "Israel",
+"year": "6999 BCE",
+"sl": 55
+},
+{
+"q": "Q209937",
+"n": "Vienna State Opera",
+"al": [
+"Vienna State Opera house",
+"K. K. Hof-Operntheater",
+"KK Hof Opera Theater",
+"Vienna Operahouse"
+],
+"loc": "Innere Stadt, Austria",
+"country": "Austria",
+"year": "1869",
+"sl": 55
+},
+{
+"q": "Q26082",
+"n": "Ishtar Gate",
+"al": [],
+"loc": "Hillah, Iraq",
+"country": "Iraq",
+"year": "574 BCE",
+"sl": 55
+},
+{
+"q": "Q217379",
+"n": "Tiryns",
+"al": [
+"Mint of Tiryns",
+"archaeological site of Tiryns"
+],
+"loc": "Nafplio Municipality, Greece",
+"country": "Greece",
+"year": "",
+"sl": 55
+},
+{
+"q": "Q244952",
+"n": "Santa Maria delle Grazie",
+"al": [
+"Santa Maria delle Grazie Church",
+"Basilica of Santa Maria Grazie",
+"Refectorio Convento dominico de Santa Maria delle Grazie (Milan)",
+"Santa Maria delle Grazie, Milan"
+],
+"loc": "Milan, Italy",
+"country": "Italy",
+"year": "1401",
+"sl": 55
+},
+{
+"q": "Q223665",
+"n": "Angkor Thom",
+"al": [
+"Nokor Thom"
+],
+"loc": "Siem Reap Municipality, Cambodia",
+"country": "Cambodia",
+"year": "",
+"sl": 55
+},
+{
+"q": "Q275",
+"n": "Forth Bridge",
+"al": [
+"The Forth Bridge",
+"Forth Rail Bridge"
+],
+"loc": "Fife, United Kingdom",
+"country": "United Kingdom",
+"year": "1890",
+"sl": 55
+},
+{
+"q": "Q46242",
+"n": "Hofburg",
+"al": [
+"Hofburg Palace"
+],
+"loc": "Innere Stadt, Austria",
+"country": "Austria",
+"year": "1279",
+"sl": 55
+},
+{
+"q": "Q503823",
+"n": "Tomb of Askia",
+"al": [],
+"loc": "Gao, Mali",
+"country": "Mali",
+"year": "1495",
+"sl": 55
+},
+{
+"q": "Q500983",
+"n": "Faisal Mosque",
+"al": [
+"King Faisal Mosque, Islamabad",
+"Shah Faisal Mosque"
+],
+"loc": "Islamabad, Pakistan",
+"country": "Pakistan",
+"year": "1986",
+"sl": 55
+},
+{
+"q": "Q464535",
+"n": "Shwedagon Pagoda",
+"al": [],
+"loc": "Dagon Township, Myanmar",
+"country": "Myanmar",
+"year": "",
+"sl": 55
+},
+{
+"q": "Q7428276",
+"n": "Hierapolis",
+"al": [
+"Mint of Hierapolis"
+],
+"loc": "Asia, Turkey",
+"country": "Turkey",
+"year": "",
+"sl": 55
+},
+{
+"q": "Q744420",
+"n": "Burgos Cathedral",
+"al": [
+"Cathedral of kdcsk",
+"Cathedral of St Mary, Burgos",
+"Diocesan Cathedral of Burgos"
+],
+"loc": "Burgos, Spain",
+"country": "Spain",
+"year": "1221",
+"sl": 55
+},
+{
+"q": "Q1256501",
+"n": "Jameh Mosque of Isfahan",
+"al": [
+"Masjed-e Jomeh, Isfahan"
+],
+"loc": "District 3, Iran",
+"country": "Iran",
+"year": "",
+"sl": 54
+},
+{
+"q": "Q1292442",
+"n": "Suomenlinna",
+"al": [
+"Sveaborg"
+],
+"loc": "Helsinki, Finland",
+"country": "Finland",
+"year": "1748",
+"sl": 54
+},
+{
+"q": "Q1601986",
+"n": "The Motherland Calls",
+"al": [
+"The Motherland",
+"Homeland-Mother",
+"Homeland-Mother Is Calling",
+"The Mamayev Monument"
+],
+"loc": "Tsentralny District, Russia",
+"country": "Russia",
+"year": "1959",
+"sl": 54
+},
+{
+"q": "Q19053",
+"n": "Mystras",
+"al": [
+"Mistra",
+"Mistras"
+],
+"loc": "Sparta Municipality, Greece",
+"country": "Greece",
+"year": "",
+"sl": 54
+},
+{
+"q": "Q204200",
+"n": "Cave of the Patriarchs",
+"al": [
+"Cavern of the Patriarchs",
+"Cave of Machpelah",
+"Ibrahami Mosque",
+"Sanctuary of Ibrahim",
+"Tomb of the Patriarchs"
+],
+"loc": "Hebron, Palestine",
+"country": "Palestine",
+"year": "",
+"sl": 54
+},
+{
+"q": "Q207385",
+"n": "Kensington Palace",
+"al": [
+"Nottingham House"
+],
+"loc": "Royal Borough of Kensington and Chelsea, United Kingdom",
+"country": "United Kingdom",
+"year": "1605",
+"sl": 54
+},
+{
+"q": "Q208181",
+"n": "Blenheim Palace",
+"al": [
+"Blenheim Park"
+],
+"loc": "Blenheim, United Kingdom",
+"country": "United Kingdom",
+"year": "1705",
+"sl": 54
+},
+{
+"q": "Q217527",
+"n": "Piazza San Marco",
+"al": [
+"St Mark's Square",
+"St. Mark's Square",
+"Saint Mark's Square"
+],
+"loc": "Venice, Italy",
+"country": "Italy",
+"year": "900",
+"sl": 54
+},
+{
+"q": "Q245151",
+"n": "Tower of Hercules",
+"al": [
+"Torre de Hércules",
+"Herkulesen Dorrea"
+],
+"loc": "A Coruña, Spain",
+"country": "Spain",
+"year": "100",
+"sl": 54
+},
+{
+"q": "Q261932",
+"n": "Hōryū-ji",
+"al": [
+"Hōryū-ji Temple",
+"Hōryūji"
+],
+"loc": "Ikaruga, Japan",
+"country": "Japan",
+"year": "607",
+"sl": 54
+},
+{
+"q": "Q309243",
+"n": "Grand Canal",
+"al": [
+"Canal Grande",
+"Canałasso",
+"Grand Canal (Venice)"
+],
+"loc": "Venice, Italy",
+"country": "Italy",
+"year": "",
+"sl": 54
+},
+{
+"q": "Q274141",
+"n": "Dolmabahçe Palace",
+"al": [
+"Dolma Bageheh",
+"Dolmabahçe Sarayı"
+],
+"loc": "Beşiktaş, Turkey",
+"country": "Turkey",
+"year": "1823",
+"sl": 54
+},
+{
+"q": "Q327983",
+"n": "Royal Palace of Caserta",
+"al": [
+"Caserta Palace",
+"Palace of Caserta",
+"Reggia di Caserta"
+],
+"loc": "Caserta, Italy",
+"country": "Italy",
+"year": "1752",
+"sl": 54
+},
+{
+"q": "Q333661",
+"n": "Cahokia",
+"al": [
+"Cahokia Mounds State Historic Site",
+"Cahokia Mounds State Park"
+],
+"loc": "Collinsville, United States",
+"country": "United States",
+"year": "1050",
+"sl": 54
+},
+{
+"q": "Q45949",
+"n": "Preah Vihear",
+"al": [
+"Preah Vihear Temple"
+],
+"loc": "Preah Vihear Province, Cambodia",
+"country": "Cambodia",
+"year": "893",
+"sl": 54
+},
+{
+"q": "Q41346",
+"n": "Hassan II Mosque",
+"al": [
+"Hassan II Mosque 1"
+],
+"loc": "Casablanca, Morocco",
+"country": "Morocco",
+"year": "1993",
+"sl": 54
+},
+{
+"q": "Q499527",
+"n": "Shalamar Gardens",
+"al": [
+"Shalamar Bagh",
+"Shalamar Gardens, Lahore",
+"Shalimar Gardens Lahore"
+],
+"loc": "Lahore, Pakistan",
+"country": "Pakistan",
+"year": "1642",
+"sl": 54
+},
+{
+"q": "Q499285",
+"n": "Geghard",
+"al": [
+"Geghard Monastery"
+],
+"loc": "Kotayk Province, Armenia",
+"country": "Armenia",
+"year": "1215",
+"sl": 54
+},
+{
+"q": "Q679979",
+"n": "Gelati Monastery",
+"al": [],
+"loc": "Kutaisi, Georgia",
+"country": "Georgia",
+"year": "1106",
+"sl": 54
+},
+{
+"q": "Q6812419",
+"n": "Melilla la Vieja",
+"al": [],
+"loc": "Melilla, Spain",
+"country": "Spain",
+"year": "",
+"sl": 54
+},
+{
+"q": "Q863759",
+"n": "Maidan Nezalezhnosti",
+"al": [
+"Independence Square"
+],
+"loc": "Kyiv, Ukraine",
+"country": "Ukraine",
+"year": "1900",
+"sl": 54
+},
+{
+"q": "Q12061",
+"n": "Tahrir Square",
+"al": [
+"Cairo/Midan Tahrir",
+"Martyrs Square"
+],
+"loc": "Cairo, Egypt",
+"country": "Egypt",
+"year": "",
+"sl": 53
+},
+{
+"q": "Q151330",
+"n": "Sanssouci",
+"al": [
+"Sanssouci Palace"
+],
+"loc": "Potsdam, Germany",
+"country": "Germany",
+"year": "1745",
+"sl": 53
+},
+{
+"q": "Q168400",
+"n": "Canton Tower",
+"al": [
+"Guangzhou Tower",
+"Guangzhou TV Astronomical and Sightseeing Tower"
+],
+"loc": "Chigang Subdistrict, People's Republic of China",
+"country": "People's Republic of China",
+"year": "2010",
+"sl": 53
+},
+{
+"q": "Q190060",
+"n": "Citadel of the Hồ Dynasty",
+"al": [
+"Citadel of Ho Dynasty"
+],
+"loc": "Thanh Hóa, Vietnam",
+"country": "Vietnam",
+"year": "",
+"sl": 53
+},
+{
+"q": "Q180901",
+"n": "Atomium",
+"al": [],
+"loc": "Brussels, Belgium",
+"country": "Belgium",
+"year": "1958",
+"sl": 53
+},
+{
+"q": "Q205666",
+"n": "Hampton Court Palace",
+"al": [
+"Hampton Court",
+"Hampton Court Palace, London",
+"Hampton Palace"
+],
+"loc": "London Borough of Richmond upon Thames, United Kingdom",
+"country": "United Kingdom",
+"year": "1515",
+"sl": 53
+},
+{
+"q": "Q208358",
+"n": "Pyramid of Khafre",
+"al": [
+"Khafre's Pyramid at Giza",
+"Pyramid of Chephren"
+],
+"loc": "Giza, Egypt",
+"country": "Egypt",
+"year": "",
+"sl": 53
+},
+{
+"q": "Q207028",
+"n": "Mariinsky Theatre",
+"al": [
+"Kirov Theatre",
+"Mariyinsky Theatre",
+"Maryinsky Theatre"
+],
+"loc": "Saint Petersburg, Russia",
+"country": "Russia",
+"year": "1783",
+"sl": 53
+},
+{
+"q": "Q213559",
+"n": "Lincoln Memorial",
+"al": [
+"LINC"
+],
+"loc": "Washington, D.C., United States",
+"country": "United States",
+"year": "1922",
+"sl": 53
+},
+{
+"q": "Q223079",
+"n": "Quirinal Palace",
+"al": [
+"Palazzo del Quirinale",
+"Quirinale"
+],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "1574",
+"sl": 53
+},
+{
+"q": "Q272781",
+"n": "Jerónimos Monastery",
+"al": [
+"Jeronimos Monastery"
+],
+"loc": "Belém, Portugal",
+"country": "Portugal",
+"year": "1502",
+"sl": 53
+},
+{
+"q": "Q329852",
+"n": "Luxembourg Palace",
+"al": [
+"Palais du Luxembourg",
+"Palais du Senat"
+],
+"loc": "6th arrondissement of Paris, France",
+"country": "France",
+"year": "1620",
+"sl": 53
+},
+{
+"q": "Q272771",
+"n": "Calakmul",
+"al": [],
+"loc": "Calakmul Municipality, Mexico",
+"country": "Mexico",
+"year": "",
+"sl": 53
+},
+{
+"q": "Q277540",
+"n": "Chan Chan",
+"al": [],
+"loc": "Trujillo province, Peru",
+"country": "Peru",
+"year": "850",
+"sl": 53
+},
+{
+"q": "Q38646",
+"n": "Peter and Paul Fortress",
+"al": [
+"Petropavlovskaya Krepost'"
+],
+"loc": "Petrogradsky District, Russia",
+"country": "Russia",
+"year": "1703",
+"sl": 53
+},
+{
+"q": "Q391215",
+"n": "Volubilis",
+"al": [
+"Mint of Volubilis"
+],
+"loc": "Oualili, Roman Empire",
+"country": "Roman Empire, Morocco",
+"year": "399 BCE",
+"sl": 53
+},
+{
+"q": "Q477157",
+"n": "Changdeokgung",
+"al": [
+"Ch'angdŏkkung",
+"Changdeok Palace",
+"Changdeokgung Palace",
+"Changdok-kung Palace"
+],
+"loc": "Seoul, South Korea",
+"country": "South Korea",
+"year": "",
+"sl": 53
+},
+{
+"q": "Q615404",
+"n": "Anıtkabir",
+"al": [
+"Anitkabir, Mausoleum of Atatürk"
+],
+"loc": "Ankara, Turkey",
+"country": "Turkey",
+"year": "1953",
+"sl": 53
+},
+{
+"q": "Q846967",
+"n": "Nan Madol",
+"al": [],
+"loc": "Madolenihmw, Federated States of Micronesia",
+"country": "Federated States of Micronesia",
+"year": "",
+"sl": 53
+},
+{
+"q": "Q535577",
+"n": "Itchan Kala",
+"al": [
+"Ichan Kala"
+],
+"loc": "Khiva, Uzbekistan",
+"country": "Uzbekistan",
+"year": "",
+"sl": 53
+},
+{
+"q": "Q11290",
+"n": "Grand Central Terminal",
+"al": [
+"Grand Central",
+"GCT",
+"Grand Central Station"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1913",
+"sl": 52
+},
+{
+"q": "Q131631",
+"n": "Nymphenburg Palace",
+"al": [
+"Schloss Nymphenburg"
+],
+"loc": "Munich, Germany",
+"country": "Germany",
+"year": "1664",
+"sl": 52
+},
+{
+"q": "Q193639",
+"n": "Royal Albert Hall",
+"al": [
+"Royal Albert Hall of Arts and Sciences"
+],
+"loc": "City of Westminster, United Kingdom",
+"country": "United Kingdom",
+"year": "1871",
+"sl": 52
+},
+{
+"q": "Q202902",
+"n": "The Crystal Palace",
+"al": [
+"Crystal Palace"
+],
+"loc": "London, United Kingdom",
+"country": "United Kingdom",
+"year": "1851",
+"sl": 52
+},
+{
+"q": "Q207808",
+"n": "Circus Maximus",
+"al": [],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "550 BCE",
+"sl": 52
+},
+{
+"q": "Q210957",
+"n": "Antonine Wall",
+"al": [
+"Graham's Dyke",
+"Severan Wall",
+"Wall of Antoninus"
+],
+"loc": "Scotland, United Kingdom",
+"country": "United Kingdom",
+"year": "142",
+"sl": 52
+},
+{
+"q": "Q210055",
+"n": "Mehmed Paša Sokolović Bridge",
+"al": [
+"Sokollu Mehmed Paşa Köprüsü"
+],
+"loc": "Republika Srpska, Bosnia and Herzegovina",
+"country": "Bosnia and Herzegovina",
+"year": "",
+"sl": 52
+},
+{
+"q": "Q223207",
+"n": "Oriental Pearl Tower",
+"al": [],
+"loc": "Shanghai, People's Republic of China",
+"country": "People's Republic of China",
+"year": "1998",
+"sl": 52
+},
+{
+"q": "Q233737",
+"n": "Vasco da Gama Bridge",
+"al": [],
+"loc": "Alcochete, Portugal",
+"country": "Portugal",
+"year": "1995",
+"sl": 52
+},
+{
+"q": "Q28964",
+"n": "Auditorio de Tenerife",
+"al": [
+"Auditorio de Tenerife Adán Martín"
+],
+"loc": "Santa Cruz de Tenerife, Spain",
+"country": "Spain",
+"year": "2003",
+"sl": 52
+},
+{
+"q": "Q321242",
+"n": "Osaka Castle",
+"al": [],
+"loc": "Ōsaka-jō, Japan",
+"country": "Japan",
+"year": "1583",
+"sl": 52
+},
+{
+"q": "Q322287",
+"n": "Diocletian's Palace",
+"al": [],
+"loc": "Split, Croatia",
+"country": "Croatia",
+"year": "293",
+"sl": 52
+},
+{
+"q": "Q272777",
+"n": "Hadrian's Villa",
+"al": [
+"Villa Adriana"
+],
+"loc": "Tivoli, Italy",
+"country": "Italy",
+"year": "",
+"sl": 52
+},
+{
+"q": "Q308805",
+"n": "Yungang Grottoes",
+"al": [],
+"loc": "Pingcheng District, People's Republic of China",
+"country": "People's Republic of China",
+"year": "",
+"sl": 52
+},
+{
+"q": "Q273834",
+"n": "Longmen Grottoes",
+"al": [
+"Longmen Caves",
+"Longmen National Park",
+"Long-men shih kʻu",
+"Longmen Shiku"
+],
+"loc": "Luolong District, People's Republic of China",
+"country": "People's Republic of China",
+"year": "",
+"sl": 52
+},
+{
+"q": "Q43282",
+"n": "Saint Alexander Nevsky Cathedral",
+"al": [
+"Alexander Nevsky Cathedral",
+"Snt. Alexander Nevsky Cathedral"
+],
+"loc": "Sofia, Bulgaria",
+"country": "Bulgaria",
+"year": "1882",
+"sl": 52
+},
+{
+"q": "Q52505",
+"n": "Rialto Bridge",
+"al": [
+"Ponte di Rialto"
+],
+"loc": "Venice, Italy",
+"country": "Italy",
+"year": "1588",
+"sl": 52
+},
+{
+"q": "Q476516",
+"n": "Rouen Cathedral",
+"al": [],
+"loc": "Rouen, France",
+"country": "France",
+"year": "1030",
+"sl": 52
+},
+{
+"q": "Q732489",
+"n": "Mariinskyi Palace",
+"al": [
+"Mariinsky Palace",
+"Mariyinsky Palace"
+],
+"loc": "Pecherskyi District, Ukraine",
+"country": "Ukraine",
+"year": "1752",
+"sl": 52
+},
+{
+"q": "Q80813",
+"n": "Jin Mao Tower",
+"al": [],
+"loc": "Shanghai, People's Republic of China",
+"country": "People's Republic of China",
+"year": "1998",
+"sl": 52
+},
+{
+"q": "Q838359",
+"n": "Imam Ali Shrine",
+"al": [
+"Imam Ali Mosque",
+"Masjid Ali",
+"Mosque of 'Alī"
+],
+"loc": "Najaf, Iraq",
+"country": "Iraq",
+"year": "977",
+"sl": 52
+},
+{
+"q": "Q207870",
+"n": "La Pedrera",
+"al": [
+"Casa Milà",
+"Casa Mila"
+],
+"loc": "Dreta de l'Eixample, Spain",
+"country": "Spain",
+"year": "1906",
+"sl": 52
+},
+{
+"q": "Q125821",
+"n": "George Washington Bridge",
+"al": [
+"GWB",
+"Geo Washington Bridge",
+"GW Bridge"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1962",
+"sl": 51
+},
+{
+"q": "Q115253",
+"n": "Takht-e Soleymān",
+"al": [
+"Takht-e Soleyman",
+"Takht-e Soleiman",
+"Takht-e Suleiman",
+"Takht-i-Suleiman"
+],
+"loc": "Chaman Rural District, Iran",
+"country": "Iran",
+"year": "",
+"sl": 51
+},
+{
+"q": "Q167566",
+"n": "Palace of Culture and Science",
+"al": [],
+"loc": "Warsaw, Poland",
+"country": "Poland",
+"year": "1955",
+"sl": 51
+},
+{
+"q": "Q154563",
+"n": "Berlin Cathedral",
+"al": [
+"Berlin Dome"
+],
+"loc": "Bezirk Mitte, Germany",
+"country": "Germany",
+"year": "1894",
+"sl": 51
+},
+{
+"q": "Q1771696",
+"n": "Charminar",
+"al": [
+"Char Minar"
+],
+"loc": "Hyderabad, India",
+"country": "India",
+"year": "1591",
+"sl": 51
+},
+{
+"q": "Q207945",
+"n": "Rila Monastery",
+"al": [
+"Monastery of Saint John of Rila",
+"Rila monastery",
+"Rilski manastir"
+],
+"loc": "Kyustendil Province, Bulgaria",
+"country": "Bulgaria",
+"year": "946",
+"sl": 51
+},
+{
+"q": "Q208633",
+"n": "Ponte Vecchio",
+"al": [
+"Vecchio Bridge"
+],
+"loc": "Florence, Italy",
+"country": "Italy",
+"year": "1335",
+"sl": 51
+},
+{
+"q": "Q207985",
+"n": "Bourges Cathedral",
+"al": [
+"Cathédrale Saint-Étienne de Bourges"
+],
+"loc": "Bourges, France",
+"country": "France",
+"year": "1195",
+"sl": 51
+},
+{
+"q": "Q220301",
+"n": "Cluny Abbey",
+"al": [],
+"loc": "Cluny, France",
+"country": "France",
+"year": "909",
+"sl": 51
+},
+{
+"q": "Q216357",
+"n": "Grande Arche",
+"al": [
+"Arche de la Defense",
+"Arche de la Défense",
+"Grande Arche de la Defense",
+"Grande Arche de la Défense"
+],
+"loc": "La Défense, France",
+"country": "France",
+"year": "1989",
+"sl": 51
+},
+{
+"q": "Q223399",
+"n": "Qumran",
+"al": [],
+"loc": "al-Ubeidiya, Palestine",
+"country": "Palestine",
+"year": "103 BCE",
+"sl": 51
+},
+{
+"q": "Q220728",
+"n": "Flatiron Building",
+"al": [
+"Fuller Building"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1902",
+"sl": 51
+},
+{
+"q": "Q245347",
+"n": "India Gate",
+"al": [],
+"loc": "New Delhi district, India",
+"country": "India",
+"year": "1931",
+"sl": 51
+},
+{
+"q": "Q242803",
+"n": "Yasukuni Shrine",
+"al": [
+"Tōkyō Shōkonsha",
+"Yasukuni Jinja"
+],
+"loc": "Kudankita, Japan",
+"country": "Japan",
+"year": "1869",
+"sl": 51
+},
+{
+"q": "Q266698",
+"n": "Karlštejn",
+"al": [
+"Karlštejn Castle",
+"Karlstejn",
+"Karlstejn castle"
+],
+"loc": "Karlštejn, Czech Republic",
+"country": "Czech Republic",
+"year": "1348",
+"sl": 51
+},
+{
+"q": "Q318422",
+"n": "Quiriguá",
+"al": [
+"Quirigua"
+],
+"loc": "Izabal Department, Guatemala",
+"country": "Guatemala",
+"year": "",
+"sl": 51
+},
+{
+"q": "Q272162",
+"n": "St James's Palace",
+"al": [
+"St. James's Palace",
+"Saint James's Palace"
+],
+"loc": "City of Westminster, United Kingdom",
+"country": "United Kingdom",
+"year": "1533",
+"sl": 51
+},
+{
+"q": "Q329948",
+"n": "Palais-Royal",
+"al": [
+"Palais Royal",
+"Palais-Cardinal"
+],
+"loc": "Quartier du Palais-Royal, France",
+"country": "France",
+"year": "1628",
+"sl": 51
+},
+{
+"q": "Q44562",
+"n": "Ulm Minster",
+"al": [
+"Ulm Cathedral",
+"Ulmer Münster",
+"Münster Unserer Lieben Frau in Ulm"
+],
+"loc": "Ulm, Germany",
+"country": "Germany",
+"year": "1377",
+"sl": 51
+},
+{
+"q": "Q461457",
+"n": "White Sea–Baltic Canal",
+"al": [
+"White Sea – Baltic Canal",
+"White Sea Canal",
+"White Sea-Baltic Waterway"
+],
+"loc": "Republic of Karelia, Russia",
+"country": "Russia",
+"year": "1931",
+"sl": 51
+},
+{
+"q": "Q37222",
+"n": "Bagrati Cathedral",
+"al": [
+"Cathedral of the Dormition",
+"Kutaisi Cathedral"
+],
+"loc": "Kutaisi, Georgia",
+"country": "Georgia",
+"year": "1003",
+"sl": 51
+},
+{
+"q": "Q461371",
+"n": "Casa Batlló",
+"al": [],
+"loc": "Dreta de l'Eixample, Spain",
+"country": "Spain",
+"year": "1877",
+"sl": 51
+},
+{
+"q": "Q500367",
+"n": "Qal'at Bani Hammad",
+"al": [
+"Al Qal'a of Beni Hammad",
+"बेनी हम्माद का अल क़ला"
+],
+"loc": "M'Sila Province, Algeria",
+"country": "Algeria",
+"year": "1007",
+"sl": 51
+},
+{
+"q": "Q464899",
+"n": "Monte Albán",
+"al": [],
+"loc": "Santa Cruz Xoxocotlán Municipality, Mexico",
+"country": "Mexico",
+"year": "",
+"sl": 51
+},
+{
+"q": "Q52517",
+"n": "Bridge of Sighs",
+"al": [],
+"loc": "Venice, Italy",
+"country": "Italy",
+"year": "1614",
+"sl": 51
+},
+{
+"q": "Q4706020",
+"n": "Alamut Castle",
+"al": [
+"Citadel of Alamut",
+"Qal‘eh-ye Alamūt"
+],
+"loc": "Alamut-e Bala Rural District, Iran",
+"country": "Iran",
+"year": "",
+"sl": 51
+},
+{
+"q": "Q622796",
+"n": "Milad Tower",
+"al": [],
+"loc": "District 2, Iran",
+"country": "Iran",
+"year": "",
+"sl": 51
+},
+{
+"q": "Q613720",
+"n": "Lahore Fort",
+"al": [],
+"loc": "Lahore, Pakistan",
+"country": "Pakistan",
+"year": "",
+"sl": 51
+},
+{
+"q": "Q677555",
+"n": "Rashtrapati Bhavan",
+"al": [],
+"loc": "New Delhi district, India",
+"country": "India",
+"year": "1929",
+"sl": 51
+},
+{
+"q": "Q656765",
+"n": "Babri Masjid",
+"al": [
+"Masjid-i Janmasthan",
+"Babri mosque"
+],
+"loc": "Ayodhya, British Raj",
+"country": "British Raj, Mughal Empire, India",
+"year": "1528",
+"sl": 51
+},
+{
+"q": "Q721817",
+"n": "Basilica of San Vitale",
+"al": [
+"Basilica di San Vitale"
+],
+"loc": "Ravenna, Italy",
+"country": "Italy",
+"year": "550",
+"sl": 51
+},
+{
+"q": "Q738015",
+"n": "Helsinki Cathedral",
+"al": [
+"St Nicholas' Church",
+"Hallituskatu 7",
+"Helsinki Lutheran Cathedral",
+"White Cathedral"
+],
+"loc": "Helsinki, Finland",
+"country": "Finland",
+"year": "1818",
+"sl": 51
+},
+{
+"q": "Q740104",
+"n": "Qal'at al-Bahrain",
+"al": [
+"Qal’at al Bahrain"
+],
+"loc": "Manama, Bahrain",
+"country": "Bahrain",
+"year": "",
+"sl": 51
+},
+{
+"q": "Q732463",
+"n": "Chaco Culture National Historical Park",
+"al": [
+"Chaco Culture",
+"CHCU"
+],
+"loc": "San Juan County, United States",
+"country": "United States",
+"year": "1980",
+"sl": 51
+},
+{
+"q": "Q745460",
+"n": "Strasbourg Cathedral",
+"al": [
+"Cathedral of Our Lady of Strasbourg",
+"Notre-Dame de Strasbourg",
+"Strasbourg Minster"
+],
+"loc": "Strasbourg, France",
+"country": "France",
+"year": "1015",
+"sl": 51
+},
+{
+"q": "Q11297",
+"n": "Headquarters of the United Nations",
+"al": [
+"UN Headquarters",
+"UN HQ",
+"UNHQ",
+"United Nations Headquarters"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1952",
+"sl": 50
+},
+{
+"q": "Q152252",
+"n": "Potsdamer Platz",
+"al": [],
+"loc": "Bezirk Mitte, Germany",
+"country": "Germany",
+"year": "",
+"sl": 50
+},
+{
+"q": "Q213962",
+"n": "Great Belt Bridge",
+"al": [
+"Great Belt Fixed Link",
+"Storebælts Bridge",
+"Storebæltsforbindelsen"
+],
+"loc": "Slagelse Municipality, Denmark",
+"country": "Denmark",
+"year": "1997",
+"sl": 50
+},
+{
+"q": "Q200959",
+"n": "Carnegie Hall",
+"al": [],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1891",
+"sl": 50
+},
+{
+"q": "Q242741",
+"n": "Erechtheion",
+"al": [],
+"loc": "Athens Municipality, Greece",
+"country": "Greece",
+"year": "500 BCE",
+"sl": 50
+},
+{
+"q": "Q244816",
+"n": "Dancing House",
+"al": [],
+"loc": "New Town, Czech Republic",
+"country": "Czech Republic",
+"year": "1996",
+"sl": 50
+},
+{
+"q": "Q29238",
+"n": "Pyramid of the Sun",
+"al": [],
+"loc": "State of Mexico, Mexico",
+"country": "Mexico",
+"year": "",
+"sl": 50
+},
+{
+"q": "Q276553",
+"n": "Boyana Church",
+"al": [
+"Church of St. Nicholas and St. Panteleimon in Boyana district"
+],
+"loc": "Sofia, Bulgaria",
+"country": "Bulgaria",
+"year": "980",
+"sl": 50
+},
+{
+"q": "Q338889",
+"n": "Palace of the Shirvanshahs",
+"al": [
+"Palace of the Shirvanshahs in Baku"
+],
+"loc": "Sabail raion, Azerbaijan",
+"country": "Azerbaijan",
+"year": "1500",
+"sl": 50
+},
+{
+"q": "Q390275",
+"n": "Bran Castle",
+"al": [],
+"loc": "Bran, Romania",
+"country": "Romania",
+"year": "1289",
+"sl": 50
+},
+{
+"q": "Q46069",
+"n": "Mausoleum of Khoja Ahmed Yasawi",
+"al": [],
+"loc": "Turkistan Region, Kazakhstan",
+"country": "Kazakhstan",
+"year": "1400",
+"sl": 50
+},
+{
+"q": "Q390150",
+"n": "Salisbury Cathedral",
+"al": [
+"Cathedral Church of the Blessed Virgin Mary"
+],
+"loc": "Salisbury, United Kingdom",
+"country": "United Kingdom",
+"year": "1220",
+"sl": 50
+},
+{
+"q": "Q391229",
+"n": "Tournai Cathedral",
+"al": [],
+"loc": "Tournai, Belgium",
+"country": "Belgium",
+"year": "1101",
+"sl": 50
+},
+{
+"q": "Q454019",
+"n": "Wieliczka Salt Mine",
+"al": [
+"Kopalnia soli (Wieliczka)",
+"Kopalnia soli Wieliczka",
+"Miniera di Sale Wieliczka",
+"Salt Mine Museum"
+],
+"loc": "Wieliczka, Poland",
+"country": "Poland",
+"year": "1300",
+"sl": 50
+},
+{
+"q": "Q648705",
+"n": "Naqsh-e Rostam",
+"al": [
+"Naqsh-e Rustam",
+"Naghsh-e Rostam",
+"Naghsh-e Rustam",
+"Naghsh-i Rustam",
+"Naqsh-i Rustam"
+],
+"loc": "Marvdasht County, Iran",
+"country": "Iran",
+"year": "",
+"sl": 50
+},
+{
+"q": "Q5786",
+"n": "Arch of Constantine",
+"al": [],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "",
+"sl": 50
+},
+{
+"q": "Q595768",
+"n": "Danyang–Kunshan Grand Bridge",
+"al": [],
+"loc": "Jiangsu, People's Republic of China",
+"country": "People's Republic of China",
+"year": "2011",
+"sl": 50
+},
+{
+"q": "Q736072",
+"n": "Taksim Square",
+"al": [
+"Taksim",
+"Taksim Meydanı"
+],
+"loc": "Beyoğlu, Turkey",
+"country": "Turkey",
+"year": "",
+"sl": 50
+},
+{
+"q": "Q750245",
+"n": "Piazza dei Miracoli",
+"al": [
+"Piazza del Duomo",
+"piazza dei Miracoli",
+"Piazza del Duomo, Pisa"
+],
+"loc": "Pisa, Italy",
+"country": "Italy",
+"year": "",
+"sl": 50
+},
+{
+"q": "Q68689",
+"n": "Checkpoint Charlie",
+"al": [
+"Check Point C",
+"Check Point Charlie"
+],
+"loc": "Friedrichshain-Kreuzberg, Germany",
+"country": "Germany",
+"year": "1961",
+"sl": 50
+},
+{
+"q": "Q1294648",
+"n": "Etchmiadzin Cathedral",
+"al": [],
+"loc": "Vagharshapat, Armenia",
+"country": "Armenia",
+"year": "303",
+"sl": 49
+},
+{
+"q": "Q1012797",
+"n": "Ostia Antica",
+"al": [
+"Ostia",
+"Ancient Ostia"
+],
+"loc": "Roma Capitale, Roman Empire",
+"country": "Roman Empire, Italy",
+"year": "700 BCE",
+"sl": 49
+},
+{
+"q": "Q153085",
+"n": "Rhine–Main–Danube Canal",
+"al": [
+"Rhine-Main-Danube Canal",
+"Europa Canal",
+"Main-Danube Canal",
+"RMD Canal",
+"Rhein-Main-Donau-Kanal"
+],
+"loc": "Bavaria, Germany",
+"country": "Germany",
+"year": "",
+"sl": 49
+},
+{
+"q": "Q154996",
+"n": "Schloss Charlottenburg",
+"al": [
+"Charlottenburg Palace"
+],
+"loc": "Berlin, Germany",
+"country": "Germany",
+"year": "1791",
+"sl": 49
+},
+{
+"q": "Q152339",
+"n": "Porta Nigra",
+"al": [],
+"loc": "Trier, Germany",
+"country": "Germany",
+"year": "180",
+"sl": 49
+},
+{
+"q": "Q152783",
+"n": "Alexanderplatz",
+"al": [],
+"loc": "Bezirk Mitte, Germany",
+"country": "Germany",
+"year": "",
+"sl": 49
+},
+{
+"q": "Q155188",
+"n": "Rohtas Fort",
+"al": [
+"Rotas Ghur"
+],
+"loc": "Jhelum District, Pakistan",
+"country": "Pakistan",
+"year": "1541",
+"sl": 49
+},
+{
+"q": "Q191161",
+"n": "The Gherkin",
+"al": [
+"30 St Mary Axe",
+"30 Saint Mary Axe",
+"Swiss Re Building",
+"the Gherkin"
+],
+"loc": "City of London, United Kingdom",
+"country": "United Kingdom",
+"year": "2004",
+"sl": 49
+},
+{
+"q": "Q205558",
+"n": "Spiš Castle",
+"al": [
+"Arx Scepusiensis",
+"Spišský Hrad",
+"Szepesi vár",
+"Zipser Burg"
+],
+"loc": "Žehra, Slovakia",
+"country": "Slovakia",
+"year": "1200",
+"sl": 49
+},
+{
+"q": "Q211962",
+"n": "Trinity Lavra of St. Sergius",
+"al": [],
+"loc": "Sergiyevo-Posadsky District, Russia",
+"country": "Russia",
+"year": "1337",
+"sl": 49
+},
+{
+"q": "Q207486",
+"n": "Basilica of Saint Francis of Assisi",
+"al": [
+"Basilica of San Francesco d'Assisi"
+],
+"loc": "Assisi, Italy",
+"country": "Italy",
+"year": "1228",
+"sl": 49
+},
+{
+"q": "Q209643",
+"n": "Mir Castle Complex",
+"al": [],
+"loc": "Mir, Belarus",
+"country": "Belarus",
+"year": "",
+"sl": 49
+},
+{
+"q": "Q210678",
+"n": "Urnes Stave Church",
+"al": [],
+"loc": "Luster Municipality, Norway",
+"country": "Norway",
+"year": "1101",
+"sl": 49
+},
+{
+"q": "Q209705",
+"n": "Roskilde Cathedral",
+"al": [],
+"loc": "Roskilde Municipality, Denmark",
+"country": "Denmark",
+"year": "1201",
+"sl": 49
+},
+{
+"q": "Q216862",
+"n": "Ġgantija",
+"al": [],
+"loc": "Xagħra, Malta",
+"country": "Malta",
+"year": "3599 BCE",
+"sl": 49
+},
+{
+"q": "Q321697",
+"n": "Juche Tower",
+"al": [
+"Tower of the Juche Idea"
+],
+"loc": "Pyongyang, North Korea",
+"country": "North Korea",
+"year": "1982",
+"sl": 49
+},
+{
+"q": "Q319296",
+"n": "Madara Rider",
+"al": [
+"Madara Horseman"
+],
+"loc": "Shumen Province, Bulgaria",
+"country": "Bulgaria",
+"year": "710",
+"sl": 49
+},
+{
+"q": "Q385086",
+"n": "Khirokitia",
+"al": [
+"Choirokoitia Neolithic Site"
+],
+"loc": "Larnaca District, Cyprus",
+"country": "Cyprus",
+"year": "7000 BCE",
+"sl": 49
+},
+{
+"q": "Q390169",
+"n": "Lincoln Cathedral",
+"al": [
+"St. Mary's Cathedral",
+"The Cathedral Church of the Blessed Virgin Mary of Lincoln"
+],
+"loc": "Lincoln, United Kingdom",
+"country": "United Kingdom",
+"year": "1201",
+"sl": 49
+},
+{
+"q": "Q456960",
+"n": "Westminster Bridge",
+"al": [],
+"loc": "City of Westminster, United Kingdom",
+"country": "United Kingdom",
+"year": "",
+"sl": 49
+},
+{
+"q": "Q464695",
+"n": "Fasil Ghebbi",
+"al": [],
+"loc": "Gondar, Ethiopia",
+"country": "Ethiopia",
+"year": "",
+"sl": 49
+},
+{
+"q": "Q643098",
+"n": "Shah Mosque",
+"al": [
+"Imam Mosque",
+"Masjed-e Shah, Isfahan",
+"Shah Mosque (Isfahan)"
+],
+"loc": "District 3, Iran",
+"country": "Iran",
+"year": "1611",
+"sl": 49
+},
+{
+"q": "Q603622",
+"n": "Kazan Kremlin",
+"al": [
+"Qazan Kremlin"
+],
+"loc": "Kazan, Russia",
+"country": "Russia",
+"year": "",
+"sl": 49
+},
+{
+"q": "Q685414",
+"n": "Dahshur",
+"al": [],
+"loc": "Markaz al Badrashayn, Egypt",
+"country": "Egypt",
+"year": "2588 BCE",
+"sl": 49
+},
+{
+"q": "Q816437",
+"n": "Skara Brae",
+"al": [
+"Skara Brae, settlement, mounds and other remains"
+],
+"loc": "Orkney Islands, United Kingdom",
+"country": "United Kingdom",
+"year": "3179 BCE",
+"sl": 49
+},
+{
+"q": "Q817250",
+"n": "Pattadakal",
+"al": [
+"Group of Monuments at Pattadakal",
+"Pattada-Kisuvolal",
+"Pattadakal Group of Monuments",
+"Petirgal"
+],
+"loc": "Bagalkot district, India",
+"country": "India",
+"year": "800",
+"sl": 49
+},
+{
+"q": "Q11277",
+"n": "Rockefeller Center",
+"al": [
+"Radio City",
+"The Radio City"
+],
+"loc": "Manhattan, United States",
+"country": "United States",
+"year": "1931",
+"sl": 48
+},
+{
+"q": "Q117623",
+"n": "Takht-i-Bahi",
+"al": [
+"Takht-i-Bhai"
+],
+"loc": "Takht Bhai Tehsil, Pakistan",
+"country": "Pakistan",
+"year": "",
+"sl": 48
+},
+{
+"q": "Q1258473",
+"n": "Peterhof Palace",
+"al": [
+"Peterhof Palaces and complex",
+"Peterhof palaces & park complex"
+],
+"loc": "Saint Petersburg, Russia",
+"country": "Russia",
+"year": "1711",
+"sl": 48
+},
+{
+"q": "Q1191515",
+"n": "Hong Kong–Zhuhai–Macau Bridge",
+"al": [
+"Gǎngzhū'ào Dàqiáo",
+"HKZMB",
+"Hong Kong-Macau bridge",
+"Hong Kong-Macau tunnel"
+],
+"loc": "Hong Kong, People's Republic of China",
+"country": "People's Republic of China",
+"year": "",
+"sl": 48
+},
+{
+"q": "Q1481968",
+"n": "Great Mosque of Aleppo",
+"al": [],
+"loc": "Aleppo, Syria",
+"country": "Syria",
+"year": "",
+"sl": 48
+},
+{
+"q": "Q157229",
+"n": "Frauenkirche",
+"al": [
+"Church of Our Lady",
+"Dresden Frauenkirche",
+"Dresdner Frauenkirche"
+],
+"loc": "Dresden, Germany",
+"country": "Germany",
+"year": "1726",
+"sl": 48
+},
+{
+"q": "Q155743",
+"n": "Centennial Hall",
+"al": [],
+"loc": "Wrocław, Poland",
+"country": "Poland",
+"year": "1911",
+"sl": 48
+},
+{
+"q": "Q223726",
+"n": "Hill of Crosses",
+"al": [],
+"loc": "Šiauliai District Municipality, Lithuania",
+"country": "Lithuania",
+"year": "",
+"sl": 48
+},
+{
+"q": "Q29019",
+"n": "Dendera",
+"al": [
+"Tentyris",
+"Dendera , Denderah, Dandarah",
+"Denderah",
+"Tentyra"
+],
+"loc": "Qena Governorate, Egypt",
+"country": "Egypt",
+"year": "",
+"sl": 48
+},
+{
+"q": "Q323767",
+"n": "Tour Montparnasse",
+"al": [
+"Maine-Montparnasse Tower",
+"Tour Maine-Montparnasse"
+],
+"loc": "15th arrondissement of Paris, France",
+"country": "France",
+"year": "1973",
+"sl": 48
+},
+{
+"q": "Q339503",
+"n": "Newgrange",
+"al": [
+"Newgrange Passage Tomb"
+],
+"loc": "County Meath, Republic of Ireland",
+"country": "Republic of Ireland",
+"year": "",
+"sl": 48
+},
+{
+"q": "Q390028",
+"n": "Independence Hall",
+"al": [],
+"loc": "Philadelphia, United States",
+"country": "United States",
+"year": "1753",
+"sl": 48
+},
+{
+"q": "Q44057",
+"n": "Millennium Bridge",
+"al": [],
+"loc": "City of London, United Kingdom",
+"country": "United Kingdom",
+"year": "2000",
+"sl": 48
+},
+{
+"q": "Q379080",
+"n": "Fort Jesus",
+"al": [
+"Fort Jesus Museum",
+"Fort Jesus National Monument",
+"Fort Jesus, Mombasa"
+],
+"loc": "Mombasa, Kenya",
+"country": "Kenya",
+"year": "1593",
+"sl": 48
+},
+{
+"q": "Q372647",
+"n": "Chillon Castle",
+"al": [
+"Castle of Chillon",
+"Chateau de Chillon"
+],
+"loc": "Veytaux, Switzerland",
+"country": "Switzerland",
+"year": "1160",
+"sl": 48
+},
+{
+"q": "Q465811",
+"n": "National Mall",
+"al": [
+"The Commons",
+"The Mall",
+"Downings Mall",
+"National Mall Historic District"
+],
+"loc": "Washington, D.C., United States",
+"country": "United States",
+"year": "1791",
+"sl": 48
+},
+{
+"q": "Q482485",
+"n": "Gyeongbokgung",
+"al": [
+"Gyeongbok Palace",
+"Gyeongbokgung Palace",
+"Kyŏngbok Palace"
+],
+"loc": "Jongno District, South Korea",
+"country": "South Korea",
+"year": "1395",
+"sl": 48
+},
+{
+"q": "Q46313",
+"n": "Buda Castle",
+"al": [],
+"loc": "Budapest District I, Hungary",
+"country": "Hungary",
+"year": "1244",
+"sl": 48
+},
+{
+"q": "Q505617",
+"n": "Villa Romana del Casale",
+"al": [],
+"loc": "Piazza Armerina, Italy",
+"country": "Italy",
+"year": "",
+"sl": 48
+},
+{
+"q": "Q625149",
+"n": "Aurelian Walls",
+"al": [
+"Gates of Rome"
+],
+"loc": "Rome, Italy",
+"country": "Italy",
+"year": "271",
+"sl": 48
+},
+{
+"q": "Q645157",
+"n": "Poblet Abbey",
+"al": [
+"Poblet Monastery"
+],
+"loc": "Poblet, Spain",
+"country": "Spain",
+"year": "1150",
+"sl": 48
+},
+{
+"q": "Q7784788",
+"n": "Yavuz Sultan Selim Bridge",
+"al": [
+"Third Bosphorus Bridge"
+],
+"loc": "Istanbul, Turkey",
+"country": "Turkey",
+"year": "2016",
+"sl": 48
+},
+{
+"q": "Q870258",
+"n": "Plain of Jars",
+"al": [],
+"loc": "Xiangkhouang Province, Laos",
+"country": "Laos",
+"year": "",
+"sl": 48
+},
+{
+"q": "Q842822",
+"n": "Maiden Tower",
+"al": [],
+"loc": "Sabail raion, Azerbaijan",
+"country": "Azerbaijan",
+"year": "1200",
+"sl": 48
+},
+{
+"q": "Q873769",
+"n": "Grand Palace",
+"al": [
+"The Grand Palace",
+"Phra Borom Maha Ratchawang",
+"Grand Palace Bangkok",
+"Phra Ratchawang Luang"
+],
+"loc": "Phra Borom Maha Ratchawang, Thailand",
+"country": "Thailand",
+"year": "1782",
+"sl": 48
+},
+{
+"q": "Q271928",
+"n": "Palazzo Vecchio",
+"al": [
+"Palazzo Vecchio Florence",
+"Palazzo Vecchio in Florence"
+],
+"loc": "Florence, Italy",
+"country": "Italy",
+"year": "1299",
+"sl": 48
+},
+{
+"q": "Q508634",
+"n": "Jantar Mantar",
+"al": [
+"Jyotish Yantralaya"
+],
+"loc": "Jaipur, India",
+"country": "India",
+"year": "1738",
+"sl": 48
+},
+{
+"q": "Q121198",
+"n": "Kul Sharif Mosque",
+"al": [
+"Qol Şärif Mosque"
+],
+"loc": "Kazan, Russia",
+"country": "Russia",
+"year": "1996",
+"sl": 47
+},
+{
+"q": "Q1140026",
+"n": "Azadi Tower",
+"al": [
+"Liberty Tower",
+"Freedom Tower",
+"Borj-e Azadi",
+"King Memorial Tower"
+],
+"loc": "Tehran, Iran",
+"country": "Iran",
+"year": "",
+"sl": 47
+},
+{
+"q": "Q1256223",
+"n": "Gur-e-Amir",
+"al": [
+"Gur-e Amir"
+],
+"loc": "Samarkand, Uzbekistan",
+"country": "Uzbekistan",
+"year": "1403",
+"sl": 47
+},
+{
+"q": "Q156457",
+"n": "Hohenzollern Castle",
+"al": [
+"Burg Hohenzollern"
+],
+"loc": "Bisingen, Germany",
+"country": "Germany",
+"year": "",
+"sl": 47
+}
+]
