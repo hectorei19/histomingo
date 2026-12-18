@@ -1,0 +1,57 @@
+{
+ "Q9038": {
+  "file": "Madrid - Ciudad Universitaria, Monumento a Muhammad al-Juarismi (cropped).jpg",
+  "lic": "CC0",
+  "why": "{{self|cc-zero}} with freedom of panorama in Spain; the build's licence regex misses the self| form"
+ },
+ "Q4604": {
+  "file": "Konfuzius-1770.jpg",
+  "lic": "Public domain (PD-Art-100)",
+  "why": "the Han fresco is too faded to make out a face; licence is in the permission field"
+ },
+ "Q7327": {
+  "file": "Yuri Gagarin with awards (cropped) 2.jpg",
+  "lic": "CC BY 4.0 (Mil.ru)",
+  "by": "Alexander Mokletsov",
+  "why": "{{Mil.ru}} is CC BY 4.0"
+ },
+ "Q30487": {
+  "file": "RIAN archive 850809 General Secretary of the CPSU CC M. Gorbachev (crop).jpg",
+  "lic": "CC BY-SA 3.0 (RIA Novosti)",
+  "by": "Vladimir Vyatkin",
+  "why": "{{RIAN-license}} is CC BY-SA 3.0"
+ },
+ "Q8581": {
+  "file": "Al-Nasir I Salah al-Din Yusuf (Saladin). AH 564-589 (1169-1193 CE) Æ Dirham (30.1mm, 13.28 g, 6h). Without mint-name. Dated AH 586 (AD 1190-91). Sultan sitting facing, cross-legged, on high-backed throne (obverse).jpg",
+  "lic": "CC BY-SA 3.0 (CNG)",
+  "by": "Classical Numismatic Group",
+  "why": "{{CNG}} is CC BY-SA 3.0; a coin of his own time"
+ },
+ "Q12154": {
+  "file": "Tutanchamun Maske.jpg",
+  "lic": "CC BY-SA 3.0 (GFDL relicensed)",
+  "by": "MykReeve",
+  "why": "{{GFDL|migration=relicense}} means also CC BY-SA 3.0"
+ },
+ "Q37594": {
+  "file": "Bayeux Tapestry William.jpg",
+  "lic": "Public domain (PD-Art)",
+  "why": "{{Licensed-PD-Art|PD-old-100-expired|CC-zero}}"
+ },
+ "Q81731": {
+  "file": "Murasaki Shikibu.jpg",
+  "lic": "Public domain (PD-Art)",
+  "why": "the infobox picture shows no person; this one (also in her article) shows her"
+ },
+ "Q8589": {
+  "file": "Kanaganahalli inscribed panel portraying Asoka (perspective).jpg",
+  "lic": "GODL-India",
+  "by": "Archaeological Survey of India",
+  "why": "the Sanchi relief is a crowd scene; this panel portrays him and is labelled as Asoka"
+ },
+ "Q8423": {
+  "file": "Great Men and Famous Women Volume 1 - Cyrus the Great.png",
+  "lic": "Public domain (PD-1923)",
+  "why": "the Pasargadae relief shows no face at this size; this is his Wikidata image"
+ }
+}
