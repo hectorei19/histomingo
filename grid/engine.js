@@ -872,7 +872,7 @@ function homeView(){
   </section>
   ${QRULES}`;
 }
-const QRULES=`<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Fill each square with a ${GRID.one} that fits its row and its column, each ${GRID.one} once. Tap <span class="ib">i</span> to see what a category means. Harder squares score more.<button type="button" class="qhelp">How to play</button></p></section>`;
+const QRULES=''; // the Quick rules box is gone: How to play sits next to the game name (Héctor 2026-12-18)
 function gameView(){
   // today's daily done: the grid goes inside the result ticket, Next trip and Share under it (Héctor 2026-11-12)
   const n=S.n,done=S.over&&S.daily&&!S.archive&&!S.dayof,solo=S.over&&S.mode==='solo';let h='',mark=0;
@@ -988,7 +988,7 @@ function resultsView(body){
     // an archive grid (or one played on its day, opened from the archive): the coral ticket with the grid inside,
     // Back to archive (the calendar of all the games on the home page) and Share under it (Héctor 2026-11-16)
     return `${Geomingo.archTicket({id:GRID.id,num:S.day,day:S.dayof?'':S.daily,state:S,score:scoreTxt(S),detail:S.dayof?'Played on its day':p.cells+' of '+n*n+' squares',note:S.dayof?'':undefined,body})}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre>
-    <div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result','Share')}</div>${Geomingo.archListBtn()}${lbView(S.daily)}`}
+    ${Geomingo.archBar(true)}${lbView(S.daily)}`}
   // a finished Solo game: the pink ticket with the grid inside, then New grid and Share (Héctor 2026-11-14)
   if(S.mode==='solo'){const p=S.players[0],n=S.n,best=Math.max(p.score||0,...loadGames().filter(g=>g.m==='s'&&g.n===n).map(g=>g.s||0));
     return `${Geomingo.soloTicket({id:GRID.id,what:S.nolives?'Unlimited':LIVES+' lives',code:S.code,score:EU(p.score)+' points',best:'Best: '+EU(best),detail:p.cells+' of '+n*n+' squares',body})}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre>

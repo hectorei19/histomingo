@@ -251,3 +251,8 @@ a.primary{display:block;text-align:center;text-decoration:none}
 .bigpts b{font:800 2.1rem/1 var(--display,inherit);color:var(--pc)}.bigpts span{font-weight:700;font-size:.85rem}
 @keyframes bigpts{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.bigpts{animation:none}}
+
+.nextbtn{align-self:center;background:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 22px;color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}   /* one quiet "Next clue ↓" pill above the answer box, the same in Time Desk, Chronicle and Time Compass (as in Geomingo, Héctor 2026-12-18) */
+.cl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 2px 0}
+.cl-head span{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.cl-head b{font-family:var(--mono);color:var(--gold);white-space:nowrap}

@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#151E30">
 <link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
 <link rel="manifest" href="../brand/site.webmanifest?v=1">
-<script src="../brand/mingo.js?v=2026121802"></script>
+<script src="../brand/mingo.js?v=2026121901"></script>
 <script src="../brand/account.js?v=2026121801"></script>
 <script src="../brand/party.js?v=2026120501"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<link rel="stylesheet" href="../shared/style.css?v=2026121801">
 <style>
 .silbox{position:relative;width:100%;max-width:340px;align-self:center;aspect-ratio:1;background:var(--sheet);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:14px;
   background-image:linear-gradient(var(--sea-soft) 1px,transparent 1px),linear-gradient(90deg,var(--sea-soft) 1px,transparent 1px);background-size:25% 25%;background-position:-1px -1px}
@@ -80,17 +80,17 @@ img.photo{object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter 
 .ready{display:flex}
 @media (prefers-reduced-motion:no-preference){.silbox.pop{animation:pop .35s cubic-bezier(.3,1.6,.6,1)}}
 </style>
-<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026121801">
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <footer class="foot"><button class="linkbtn" id="creditsbtn">Credits &amp; data sources</button></footer>
 <div id="layer"></div>
 
-<script src="monuments.js?v=2026121801"></script>
+<script src="monuments.js?v=2026121901"></script>
 <script src="../data/history.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
-<script src="../shared/minigames.js?v=2026121801"></script>
+<script src="../shared/minigames.js?v=2026121901"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script defer src="../brand/firebase-config.js?v=2026120501"></script>
@@ -331,7 +331,7 @@ function dailyPlayHTML(G, tkt) {
 }
 function dailyResultHTML(G) {
   const r = rightOf(G);
-  if (G.arch) return `${Histomingo.archTicket({ id: 'monuments', num: G.num, day: G.date, state: G, score: r + ' of 9', body: `<section class="panel play">${boardHTML(G)}</section>` })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  if (G.arch) return `${Histomingo.archTicket({ id: 'monuments', num: G.num, day: G.date, state: G, score: r + ' of 9', body: `<section class="panel play">${boardHTML(G)}</section>` })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre>${Histomingo.archBar(true)}`;
   return `${Histomingo.doneTicket('monuments', G.num, r + ' of 9', 'next in ' + nextIn(), `<section class="panel play">${boardHTML(G)}</section>`)}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns">${nextGameBtn('monuments')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
 }
 const rankingHTML = () => Histomingo.account.rankingHTML('mon-' + DAILY_LV, { what: 'board', score: r => [EU(Histomingo.rowKm('monuments', r, todayKey())) + ' yrs', r.s + '/9' + (r.s >= 9 && !r.m ? ' +20' : '')] });
@@ -361,7 +361,8 @@ function myStatsHTML() {
     friends: Object.assign(fr, { third: [fr.best, 'best'] })
   });
 }
-const quickRules = extra => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Drag each name below onto its black-and-white photo; the photo turns to colour when it's right. ${LIVES} lives for the whole 3×3 board. 10 ${view === 'train' ? 'points' : 'yrs'} per monument.${extra || ''}</p></section>`;
+/* the Quick rules box is gone: the gold How to play button next to the game name opens the full rules (as in Geomingo, Héctor 2026-12-18) */
+const quickRules = extra => '';
 function rulesHTML() {
   return `<h3>The idea</h3><ul>
   <li>Each black-and-white photo shows one of the world's best-known monuments: a temple, tower, palace, bridge or archaeological wonder. Its name is among the nine below the board; put it on the right photo and the photo turns to colour.</li>

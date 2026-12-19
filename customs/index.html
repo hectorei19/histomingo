@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#151E30">
 <link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
 <link rel="manifest" href="../brand/site.webmanifest?v=1">
-<script src="../brand/mingo.js?v=2026121802"></script>
+<script src="../brand/mingo.js?v=2026121901"></script>
 <script src="../brand/account.js?v=2026121801"></script>
 <script src="../brand/party.js?v=2026120501"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<link rel="stylesheet" href="../shared/style.css?v=2026121801">
 <style>
 .play{display:flex;flex-direction:column;gap:12px;width:100%}
 .desk{display:flex;flex-wrap:wrap;gap:6px;width:100%}.desk>button{flex:0 0 calc((100% - 24px) / 5)!important}
@@ -37,6 +37,10 @@
 .clue .ct small{font-size:.85rem;color:var(--ink-2)}
 .clue.new{border:2px solid var(--gold)}
 .clue.off{border-style:dashed;opacity:.55}
+/* a clue not open yet: its number and name, dimmed, with a lock (the five clues always in view, as Customs in Geomingo, Héctor 2026-12-18) */
+.clue.lk{align-items:center;border-style:dashed;opacity:.5;padding:6px 12px}
+.clue.lk .ci{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.clue.lk .lock{margin-left:auto;font-size:.85rem}
 .missed{display:flex;flex-direction:column;gap:2px;margin:0;border:2px solid var(--bad);background:var(--bad-soft);border-radius:12px;padding:9px 12px}
 .missed b{color:var(--bad)}
 .missed span{font-size:.9rem;color:var(--ink-2)}
@@ -67,7 +71,7 @@
 .cpre{display:flex;gap:6px;width:100%}
 .cpre i{flex:1;aspect-ratio:3/4;border-radius:8px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
 </style>
-<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026121801">
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -76,7 +80,7 @@
 
 <script src="../data/history.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
-<script src="../shared/minigames.js?v=2026121801"></script>
+<script src="../shared/minigames.js?v=2026121901"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="../brand/firebase-config.js?v=2026120501"></script>
@@ -129,8 +133,8 @@ function clue(q, i) {
 function cluesHTML(q) {
   const done = q.st !== 'play';
   return `<ol class="clues">${Array.from({ length: CLUES }, (_, i) => {
-    if (i >= q.k && !done) return '';
     const x = clue(q, i);
+    if (i >= q.k && !done) return `<li class="clue lk" aria-label="Clue ${i + 1}, locked"><span class="ci">${x.ico}</span><span class="ct"><span>${x.lab}</span></span><span class="lock" aria-hidden="true">🔒</span></li>`;
     return `<li class="clue${!done && i === q.k - 1 ? ' new' : ''}${i >= q.k ? ' off' : ''}"><span class="ci">${x.ico}</span><span class="ct"><span>${x.lab}</span><b>${esc(x.main)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span></li>`;
   }).join('')}</ol>`;
 }
@@ -205,8 +209,8 @@ function playHTML(G) {
   if (G.left != null) return `<div class="play">${h}${leftHTML(G, G.left)}</div>`;
   if (G.over) return `<div class="play">${h}</div>`;
   const q = G.qs[G.sel], more = CLUES - q.k;
-  h += cluesHTML(q)
-    + `<div class="locked">${more ? '🔒 ' + more + ' more clue' + (more === 1 ? '' : 's') + ' locked' : 'All five clues are open'}<button class="linkbtn" id="nextclue">${more ? 'Next clue' : "I don't know"}</button></div>`
+  h += `<div class="cl-head"><span>Clue ${q.k} of ${CLUES}</span><b>Worth ${worth(q)} ${unit(G, worth(q))}</b></div>` + cluesHTML(q)
+    + `<button class="nextbtn" id="nextclue">${more ? 'Next clue ↓' : "I don't know"}</button>`
     + (q.tries.length ? `<p class="missed"><b>✗ Not ${q.tries.map(c => esc(cByCode[c].n)).join(', not ')}.</b><span>Clue ${q.k} is open. Now worth ${worth(q)}.</span></p>` : '')
     + answerBoxHTML(q) + giveUpHTML();
   return `<div class="play">${h}</div>`;
@@ -248,7 +252,7 @@ const soloShare = G => `${Histomingo.share('Time Desk')} (practice) — ${points
 
 function resultHTML(G) {
   const p = pointsOf(G);
-  if (G.mode === 'archive') return `${Histomingo.archTicket({ id: 'customs', num: G.num, day: G.date, state: G, score: p + ' yrs', detail: rightOf(G) + ' of 5 named', body: summaryHTML(G) })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  if (G.mode === 'archive') return `${Histomingo.archTicket({ id: 'customs', num: G.num, day: G.date, state: G, score: p + ' yrs', detail: rightOf(G) + ' of 5 named', body: summaryHTML(G) })}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre>${Histomingo.archBar(true)}`;
   return `${Histomingo.doneTicket('customs', G.num, p + ' yrs', 'next in ' + nextIn(), summaryHTML(G))}<pre class="sharebox" id="share" hidden>${esc(dailyShareText(G))}</pre><div class="gm-done-btns">${nextGameBtn('customs')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
 }
 const summaryHTML = G => `<section class="panel"><span class="label">The five visitors</span>${G.qs.map(revealHTML).join('')}</section>`;
@@ -304,7 +308,8 @@ function myStatsHTML() {
     friends: (fr => Object.assign(fr, { third: [fr.best || 0, 'best'] }))(friendsOf('hcu-friends'))
   });
 }
-const quickRules = () => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Name each historical visitor at the Time Desk. Five clues from vague to specific; wrong answers open the next clue. Scoring: 20, 15, 10, 5, 3 ${view === 'train' ? 'points' : 'yrs'}.<button type="button" class="qhelp">How to play</button></p></section>`;
+/* the Quick rules box is gone: the gold How to play button next to the game name opens the full rules (as in Geomingo, Héctor 2026-12-18) */
+const quickRules = () => '';
 function rulesHTML() {
   return `<h3>The idea</h3><ul>
   <li>Five historical figures arrive at Mingo's Time Desk, one by one.</li>

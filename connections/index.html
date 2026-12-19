@@ -11,13 +11,13 @@
 <link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
 <link rel="manifest" href="../brand/site.webmanifest?v=1">
 <script src="../brand/firebase-config.js?v=2026120501"></script>
-<script src="../brand/mingo.js?v=2026121802"></script>
+<script src="../brand/mingo.js?v=2026121901"></script>
 <script src="../brand/account.js?v=2026121801"></script>
 <script src="../brand/party.js?v=2026120501"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<link rel="stylesheet" href="../shared/style.css?v=2026121801">
 <style>
 .cx-board{display:flex;flex-direction:column;gap:8px}
 .cx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -45,7 +45,11 @@
 .g0{--gc:var(--p2);--gc-soft:var(--p2-soft)}.g1{--gc:var(--p4);--gc-soft:var(--p4-soft)}.g2{--gc:var(--p1);--gc-soft:var(--p1-soft)}.g3{--gc:var(--p3);--gc-soft:var(--p3-soft)}
 .cx-actions{display:flex;gap:8px}.cx-actions button{flex:1;font-size:15px;padding-inline:8px}
 .cx-actions .primary{padding:10px}
-.cx-hintbtn{align-self:center}
+.cx-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}   /* Hint and Give up side by side (as in Geomingo, Héctor 2026-12-18) */
+.cx-hintbtn{min-height:44px;padding:10px 20px;border:1.5px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold);font-weight:700;font-size:1rem;cursor:pointer}
+.cx-hint{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);margin-bottom:12px}
+.cx-hint div{display:flex;align-items:center;gap:10px;font-weight:700}
+.cx-hint .label{min-width:3.6em}
 .cx-cats ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .primary:disabled{opacity:.4;cursor:default}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -56,7 +60,7 @@
 .chip .pin{width:10px;height:10px}.chip small{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);font-weight:500}.chip.done{border-color:var(--sea)}
 .lp .rk{font-family:var(--mono);color:var(--ink-2);min-width:1.2em}.lp.me{border-color:var(--sea)}
 </style>
-<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026121801">
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -65,7 +69,7 @@
 
 <script src="../data/history.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
-<script src="../shared/minigames.js?v=2026121801"></script>
+<script src="../shared/minigames.js?v=2026121901"></script>
 <script src="daily.js?v=2026121301"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -378,7 +382,8 @@ function myStatsHTML() {
     solo: { n: so.n, unit: 'puzzle', medal: so.n ? Math.round(so.w / so.n * 100) + '%' : 0, stats: [[so.w, 'solved'], [so.p, 'perfect'], [so.n ? EU(so.f / so.n, 1) : 0, 'groups']] },
     friends: Object.assign(fr, { third: [fr.fast ? fmtTime(fr.fast) : '–', 'fastest'] }) });
 }
-const rulesPanel = (on, free) => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Find four groups of four historical figures that share a trait. Pick four and tap <b>Submit</b>. ${on ? 'With friends you take turns, 30 s each.' : `A wrong four costs one of your ${MAX_MISTAKES} lives. ${free ? '25 points a group, −10 a mistake or category shown.' : '25 yrs a group, −10 yrs a mistake or category shown; each group found keeps at least 10 yrs.'}`}<button type="button" class="qhelp">How to play</button></p></section>`;
+/* the Quick rules box is gone: the gold How to play button next to the game name opens the full rules (as in Geomingo, Héctor 2026-12-18) */
+const rulesPanel = (on, free) => '';
 
 function render(keepShake) {
   if (view === 'home') { openDaily(); return; }
@@ -406,25 +411,30 @@ function render(keepShake) {
   h += `<div class="cx-board">`;
   S.found.forEach(g => h += groupHTML(S.groups[g]));
   if (S.over) S.groups.forEach((g, i) => { if (!S.found.includes(i)) h += groupHTML(g, true); });
-  else h += `<div class="cx-grid${keepShake ? ' shake' : ''}">${S.left.map(c => tileHTML(c, 'data-c')).join('')}</div>`;
+  else h += `${catsHTML()}<div class="cx-grid${keepShake ? ' shake' : ''}">${S.left.map(c => tileHTML(c, 'data-c')).join('')}</div>`;
   h += `</div>`;
   if (!S.over) {
     if (on && TT && !myTurn()) h += `<div class="cx-actions"><button class="ghost" id="shuf">Shuffle</button></div>${rulesPanel(on, false)}`;
-    else h += `<div class="cx-actions"><button class="ghost" id="shuf">Shuffle</button><button class="ghost" id="desel" ${sel.length ? '' : 'disabled'}>Deselect all</button><button class="primary" id="submit" ${sel.length === 4 ? '' : 'disabled'}>Submit</button></div>${on ? '' : giveUpHTML()}${catsHTML()}${rulesPanel(on, S.mode === 'free')}`;
+    else h += `<div class="cx-actions"><button class="ghost" id="shuf">Shuffle</button><button class="ghost" id="desel" ${sel.length ? '' : 'disabled'}>Deselect all</button><button class="primary" id="submit" ${sel.length === 4 ? '' : 'disabled'}>Submit</button></div><div class="cx-bar">${hintBtnHTML()}${on ? '' : giveUpHTML()}</div>${rulesPanel(on, S.mode === 'free')}`;
   }
   app.innerHTML = h; bind();
 }
 const hintsShown = () => +S.hint || 0;
 function hintOrder(G) { G = G || S; return G.groups.map((g, i) => i).sort((a, b) => G.groups[a].t - G.groups[b].t); }
+// the Hint button (gold, next to Give up): one group name at a time, easiest first
+function hintBtnHTML() {
+  const left = hintOrder().filter(i => hintOrder().indexOf(i) >= hintsShown() && !S.found.includes(i));
+  return left.length ? `<button class="cx-hintbtn" id="hint">Hint · −10 ${S.mode === 'daily' || S.mode === 'archive' ? 'yrs' : 'points'}</button>` : '';
+}
+// the hints already given: a plain grey card above the tiles (found groups are left out, they show as groups)
 function catsHTML() {
-  const n = hintsShown(), shown = hintOrder().slice(0, n), left = hintOrder().filter(i => !shown.includes(i) && !S.found.includes(i));
-  const btn = left.length ? `<button class="linkbtn cx-hintbtn" id="hint">${n ? 'Show another category' : 'Stuck? Show a category'}${S.mode === 'daily' || S.mode === 'archive' ? ' (−10 yrs)' : ' (−10 points)'}</button>` : '';
-  if (!n) return btn;
-  return `<section class="panel cx-cats"><span class="label">Categories shown</span><ul>${shown.map(i => CATS[S.groups[i].k]).map(k => `<li>${esc(k.label)} <button class="ib" data-info="${k.id}" aria-label="What this category means">i</button></li>`).join('')}</ul>${btn}</section>`;
+  const n = hintsShown(), shown = hintOrder().slice(0, n).filter(i => !S.found.includes(i));
+  if (!shown.length) return '';
+  return `<section class="cx-hint">${shown.map(i => { const k = CATS[S.groups[i].k]; return `<div><span class="label">Hint ${hintOrder().indexOf(i) + 1}</span>${esc(k.label)} <button class="ib" data-info="${k.id}" aria-label="What this category means">i</button></div>`; }).join('')}</section>`;
 }
 function resultHTML(body) {
   if (S.mode === 'daily') return `${Histomingo.doneTicket('connections', S.num, S.found.length + ' of 4', 'next in ' + nextIn(), body)}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns">${nextGameBtn('connections')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
-  if (S.mode === 'archive' && body !== undefined) return `${Histomingo.archTicket({ id: 'connections', num: S.num, day: S.date, state: S, score: S.found.length + ' of 4', detail: S.mistakes + ' mistake' + (S.mistakes === 1 ? '' : 's'), body })}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  if (S.mode === 'archive' && body !== undefined) return `${Histomingo.archTicket({ id: 'connections', num: S.num, day: S.date, state: S, score: S.found.length + ' of 4', detail: S.mistakes + ' mistake' + (S.mistakes === 1 ? '' : 's'), body })}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre>${Histomingo.archBar(true)}`;
   const st = load('hcx-solo', { n: 0 }), m = S.mistakes;
   return `${Histomingo.soloTicket({ id: 'connections', what: S.nolives ? 'Unlimited' : MAX_MISTAKES + ' lives', score: S.found.length + ' of 4', best: 'Solved ' + (st.w || 0) + ' of ' + (st.n || 0), detail: m + ' mistake' + (m === 1 ? '' : 's'), body })}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="again" style="flex:1">New puzzle</button>${SHARE_BTN.replace('Share result', 'Share')}</div>`;
 }
@@ -440,7 +450,7 @@ function rulesHTML() {
   <h3>How to play</h3><ul>
   <li>Tap four figures, then <b>Submit</b>.</li>
   <li>Wrong: you lose one of your <b>${MAX_MISTAKES} lives</b>. "One away" means three of the four belong together.</li>
-  <li><b>Show a category</b> reveals one hidden group label for −10 yrs (or −10 points in Practice).</li></ul>
+  <li><b>Hint</b> reveals one hidden group label for −10 yrs (or −10 points in Practice).</li></ul>
   <h3>Years</h3><ul>
   <li>25 yrs per group found, −10 yrs per mistake or hint (minimum 10 yrs per found group), +20 yrs for a perfect solve.</li></ul>`;
 }

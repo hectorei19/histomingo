@@ -79,7 +79,7 @@ function dayofHTML(o, k) {
     date = new Date(k + 'T12:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
   const score = p.replace(/ pts$/, ' points').replace(/^(\d+)\/(\d+)( groups)?$/, '$1 of $2');
   return Histomingo.archTicket({ id: g ? g.id : '', num: o.num(k), score, detail: 'Played on its day', note: date, body: `<p class="hint" style="margin:0">Each day can be played once, so this one is done.</p>` }) +
-    `<div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button></div>${Histomingo.archListBtn()}`;
+    `${Histomingo.archBar(false)}`;
 }
 function archiveHTML(o) {
   if (DAYOF) return dayofHTML(o, DAYOF);
