@@ -11,10 +11,11 @@ Writes tools/portraits/raw.json."""
 import json, re, sys, time, urllib.request, urllib.parse, os, hashlib
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'people'))
 from sp import sparql
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fetch_util import get, raw_page
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 IMG = os.path.join(ROOT, 'img', 'portraits')
-UA = {'User-Agent': 'HistoGameDataBot/0.1 (educational game data; low volume)'}
 TOP = int(os.environ.get('TOP', 330))
 src = open(os.path.join(ROOT, 'data', 'people.js')).read()
 people = [json.loads(l.strip().rstrip(',')) for l in src.splitlines() if l.strip().startswith('{"c"')]
@@ -40,24 +41,6 @@ if not wd:
 
 RAW = os.path.join(HERE, 'raw.json')
 raw = json.load(open(RAW)) if os.path.exists(RAW) else {'art': {}, 'file': {}}
-def get(url, binary=False, tries=12):
-    for a in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                b = r.read(); time.sleep(2); return b if binary else b.decode('utf-8', 'replace')
-        except urllib.error.HTTPError as e:
-            if e.code == 404: return None
-            print('retry', a, e.code, url[:90], file=sys.stderr); time.sleep(3 if tries == 1 else 30 * (a + 1))
-        except Exception as e:
-            print('retry', a, str(e)[:60], file=sys.stderr); time.sleep(10)
-    return None
-def raw_page(host, title):
-    t = get(f'https://{host}/w/index.php?' + urllib.parse.urlencode({'title': title, 'action': 'raw', 'redirect': 'no'}))
-    for _ in range(3):  # follow redirects by hand
-        m = t and re.match(r'#REDIRECT\s*\[\[([^\]|#]+)', t, re.I)
-        if not m: break
-        t = get(f'https://{host}/w/index.php?' + urllib.parse.urlencode({'title': m.group(1), 'action': 'raw'}))
-    return t
 def infobox_image(text):
     if not text: return None
     m = re.search(r'\|\s*(?:image|image_name|image_file|portrait)\s*=\s*(?:\[\[)?(?:File:|Image:)?([^|\]\n<{}]+?\.(?:jpe?g|png|tiff?|gif|webp))', text, re.I)
