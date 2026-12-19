@@ -30,7 +30,7 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
     { id: 'events', first: '2026-12-05', arch: 'he-arch', name: 'Events', path: 'events/', gate: '2', hint: 'Fill the grid with turning points' },
     { id: 'connections', first: '2026-12-05', arch: 'hcx-arch', name: 'Connections', path: 'connections/', gate: '3', hint: 'Find 4 hidden historical groups' },
     { id: 'top10', first: '2026-12-05', arch: 'ht10-arch', name: 'Top 10', path: 'top10/', gate: '4', hint: 'Name the top 10 in history' },
-    { id: 'monuments', first: '2026-12-05', arch: 'hmw-arch', name: 'Monuments', path: 'monuments/', gate: '5', hint: 'Guess the monument from its silhouette' },
+    { id: 'monuments', first: '2026-12-05', arch: 'hmw-arch', name: 'Monuments', path: 'monuments/', gate: '5', hint: 'Match each monument to its photo' },
     { id: 'customs', first: '2026-12-05', arch: 'hcu-arch', name: 'Time Desk', path: 'customs/', gate: '6', hint: 'Guess the historical figure from clues' },
     { id: 'chronicle', first: '2026-12-05', arch: 'hch-arch', name: 'Chronicle', path: 'chronicle/', gate: '7', hint: 'Guess the event from its era dial' },
     { id: 'impostor', first: '2026-12-05', arch: 'him-arch', name: 'Impostor', path: 'impostor/', gate: '8', hint: 'Spot the historical lie' },
