@@ -23,13 +23,13 @@
 <meta name="theme-color" content="#151E30">
 <link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
 <link rel="manifest" href="../brand/site.webmanifest?v=1">
-<script src="../brand/mingo.js?v=2026120501"></script>
+<script src="../brand/mingo.js?v=2026121801"></script>
 <script src="../brand/account.js?v=2026120501"></script>
 <script src="../brand/party.js?v=2026120501"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="../shared/style.css?v=2026120501">
+<link rel="stylesheet" href="../shared/style.css?v=2026121801">
 <style>
 .t10q{font-family:var(--display);font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(1.1rem,5vw,1.5rem);line-height:1.15;margin:0}
 .t10q .t10i{cursor:pointer;margin-left:.25em;width:18px;height:18px;vertical-align:-3px}
@@ -61,7 +61,7 @@
 body.kbon .kbgu{display:flex;flex-direction:column;align-items:center;gap:14px}
 body.kbon .kbgu #src{align-self:center!important}
 </style>
-<link rel="stylesheet" href="../brand/histomingo.css?v=2026120501">
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026121801">
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -74,7 +74,7 @@ body.kbon .kbgu #src{align-self:center!important}
 <script src="../data/history.js?v=2026121301"></script>
 <script src="lists.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
-<script src="../shared/minigames.js?v=2026120501"></script>
+<script src="../shared/minigames.js?v=2026121801"></script>
 <script>
 const T10_FIRST = '2026-12-05', LIVES = 5;
 const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -494,7 +494,8 @@ function wrongsHTML() {
   }
   return h;
 }
-const quickRules = extra => `<section class="panel qrules"><span class="label">Quick rules</span><p class="hint">Name the ten historical entries in any order. A wrong pick costs one of your ${LIVES} lives. 10 ${!S || S.mode === 'daily' ? 'yrs' : 'points'} per match.${extra || ''}</p></section>`;
+/* the Quick rules box is gone: the gold How to play button next to the game name opens the full rules (as in Geomingo, Héctor 2026-12-18) */
+const quickRules = extra => '';
 function homeHTML() {
   const key = todayKey(), num = dayNum(key, T10_FIRST), d = dailySaved(), h = load('ht10-hist', {}), days = Object.keys(h);
   let daily;
@@ -576,7 +577,7 @@ function verdict() {
 }
 function resultHTML(body) {
   if (S.mode === 'daily') return `${Histomingo.doneTicket('top10', S.num, S.found.length + ' of 10', 'next in ' + nextIn(), body)}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns">${nextGameBtn('top10')}${SHARE_BTN.replace('Share result', 'Share')}</div>`;
-  if (S.mode === 'archive' && body !== undefined) return `${Histomingo.archTicket({ id: 'top10', num: S.num, day: S.date, state: S, score: S.found.length + ' of 10', detail: S.wrong.length + ' mistake' + (S.wrong.length === 1 ? '' : 's'), body })}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="archback" style="flex:1">Back to calendar</button>${SHARE_BTN.replace('Share result', 'Share')}</div>${Histomingo.archListBtn()}`;
+  if (S.mode === 'archive' && body !== undefined) return `${Histomingo.archTicket({ id: 'top10', num: S.num, day: S.date, state: S, score: S.found.length + ' of 10', detail: S.wrong.length + ' mistake' + (S.wrong.length === 1 ? '' : 's'), body })}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre>${Histomingo.archBar(true)}`;
   if (S.mode === 'free') {
     const st = load('ht10-solo', { n: 0 }), m = S.wrong.length;
     return `${Histomingo.soloTicket({ id: 'top10', what: S.nolives ? 'Unlimited' : LIVES + ' lives', score: S.found.length + ' of 10', best: 'Best: ' + Math.max(st.best || 0, S.found.length) + ' of 10', detail: m + ' mistake' + (m === 1 ? '' : 's'), body })}<pre class="sharebox" id="share" hidden>${esc(shareText())}</pre><div class="gm-done-btns gm-solo-btns"><button class="primary" id="again" style="flex:1">New list</button>${SHARE_BTN.replace('Share result', 'Share')}</div>`;

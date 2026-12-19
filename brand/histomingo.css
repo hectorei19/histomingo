@@ -463,12 +463,10 @@ button.hcard:hover,button.hcard:active{border-color:var(--ink);background:var(--
 /* "How to play" in the Quick rules box: a real link that opens the full rules */
 /* "How to play" in Quick rules: white like the other links; blue is only for With friends (Héctor 2026-11-16) */
 .qhelp{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-/* How to play: a small gold button in the Quick rules card's top-right corner, on the same line as the label; its tap area
-   reaches 44 px (Héctor 2026-12-05, quick win 6 option B: "que quede bien integrado") */
-.qrules{position:relative}
-.qrules .qhelp{position:absolute;top:8px;right:10px;display:inline-flex;align-items:center;height:30px;padding:0 13px;border:1.5px solid var(--gold);border-radius:15px;color:var(--gold);font-size:13px;text-decoration:none;white-space:nowrap}
-.qrules .qhelp::after{content:'';position:absolute;inset:-9px -4px}
-.qrules .qhelp:hover{background:rgba(212,173,75,.12)}
+/* How to play: a small gold button at the right of the game name, opens the rules in a popup (as in Geomingo, Héctor 2026-12-18; replaces the Quick rules box); tap area reaches 44 px */
+.gm-how{position:relative;display:inline-flex;align-items:center;height:30px;padding:0 13px;border:1.5px solid var(--gold);border-radius:15px;background:none;color:var(--gold);font-size:13px;text-decoration:none;white-space:nowrap}
+.gm-how::after{content:'';position:absolute;inset:-9px -4px}
+.gm-how:hover{background:rgba(212,173,75,.12)}
 .corner{border:0!important;border-radius:8px;background:none;font-family:var(--type);color:var(--muted)}
 .corner.dnum .dl{font-family:var(--type);font-weight:400;letter-spacing:.08em}
 .corner.dnum .dn{font-family:var(--display);font-weight:900;font-stretch:90%;color:var(--coral-text)}
@@ -752,3 +750,8 @@ body:has(.ticket.gm-done) .foot{display:none}
 .pn-t{margin:0 0 6px;font:900 20px var(--display);line-height:1.2}.pn-t b{color:var(--gold)}.pn-s{margin:0;font:600 14px var(--type);color:var(--muted)}
 .pn-km{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.pn-km big{font:900 34px var(--display);color:var(--gold)}.pn-km span{font:400 12px var(--type);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .cvcard .primary{margin-top:14px;width:100%}
+/* Archive: the three buttons under a played day, one bar in three equal parts (as in Geomingo, Héctor 2026-12-18) */
+.gm-abar{display:flex;border:1.5px solid var(--coral);border-radius:14px;overflow:hidden;margin-top:10px}
+.gm-abar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 4px;background:transparent;border:0;border-radius:0;color:var(--coral-text);font:800 11.5px var(--body);letter-spacing:.05em;text-transform:uppercase;text-align:center;cursor:pointer}
+.gm-abar button+button{border-left:1.5px solid var(--coral)}
+.gm-abar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
