@@ -1,10 +1,10 @@
 # Histomingo
 
-**Nine daily world history games** starring **Mingo**, the time-traveling pink flamingo.
+**Ten daily world history games** starring **Mingo**, the time-traveling pink flamingo.
 
 All games run as static HTML, CSS, and vanilla JavaScript with zero build step â€” ready to deploy on GitHub Pages.
 
-## The 9 Games
+## The 10 Games
 
 | Game | Folder | Summary |
 | --- | --- | --- |
@@ -17,10 +17,13 @@ All games run as static HTML, CSS, and vanilla JavaScript with zero build step â
 | **Chronicle** | `chronicle/` | Identify landmark events from a radial Era Dial & 4 progressive clues |
 | **Impostor** | `impostor/` | 5 rounds of 6 historical figures: 5 true facts vs. 1 plausible myth |
 | **Time Compass** | `compass/` | Chronometer dial plotting earlier (left) and later (right) events by exact year offset |
+| **Portraits** | `portraits/` | Match 9 names to black-and-white portraits of famous people; each turns to colour when named (220 public-domain portraits) |
 
 ## Lab
 
-Trial games on the home screen, kept apart from the 9 games' stats: three Events formats (`lab/bank`, `lab/place`, `lab/quiz`) **Timeline** (`lab/timeline`): drag 7 moments of history (events, births and deaths from `data/history.js`) into order in 3 checks; and **Portraits** (`lab/portraits`): name 9 historical figures from public-domain portraits that start pixelated and sharpen with each miss. Portraits data is built by `tools/portraits/fetch.py` + `build.py` (rules in `build.py`); images are copied to `img/portraits/`, with author and licence in `data/portraits.js`.
+Trial games on the home screen, kept apart from the daily games' stats: three Events formats (`lab/bank`, `lab/place`, `lab/quiz`).
+
+Portraits data: `tools/portraits/fetch.py` + `build.py` pick the portraits (rules in `build.py`, images in `img/portraits/`, credits in `data/portraits.js`), then `tools/portraits/game.py` writes the game's file `portraits/portraits.js`.
 
 ## ChronoPass & Almanac
 

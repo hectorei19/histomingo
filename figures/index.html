@@ -6,18 +6,18 @@
 <meta name="color-scheme" content="dark">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Figures · Histomingo</title>
-<meta name="description" content="Fill the 4×4 grid with historical figures matching each row and column. Daily world history games from Histomingo.">
+<meta name="description" content="Drag 16 historical figures onto the 4×4 grid, each matching its row and column. Daily world history games from Histomingo.">
 <meta name="theme-color" content="#151E30">
 <link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
 <link rel="manifest" href="../brand/site.webmanifest?v=1">
 <script src="../brand/firebase-config.js?v=2026120501"></script>
-<script src="../brand/mingo.js?v=2026121901"></script>
-<script src="../brand/account.js?v=2026121801"></script>
+<script src="../brand/mingo.js?v=2026122001"></script>
+<script src="../brand/account.js?v=2026122001"></script>
 <script src="../brand/party.js?v=2026120501"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="../grid/grid.css?v=2026120501">
+<link rel="stylesheet" href="../grid/grid.css?v=2026122001">
 <style>
 .brand{cursor:pointer;font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,7.2vw,2.1rem);white-space:nowrap;letter-spacing:.02em;line-height:1;text-transform:uppercase;margin:0}
 .sugg .co{margin-left:auto;font-size:.82rem;color:var(--ink-2)}
@@ -245,15 +245,15 @@ const GRID = {
     return `<div class="infoscrim" id="helpscrim"></div><div class="infobox helpbox" role="dialog" aria-modal="true" aria-labelledby="helpt">
       <div class="dlg-head"><h2 id="helpt">How to play</h2><button class="dlg-x" id="helpok">Close</button></div>
       <h3>The idea</h3><ul>
-      <li>Every row and column has a historical category: when they lived, where they were born or died, their role, or a trait. Any of about 2,000 historical figures counts (everyone on Wikipedia's Vital articles list of people, facts from Wikidata).</li>
-      <li>Fill each of the 16 squares with a historical figure that matches <b>both</b> its row and column.</li>
-      <li>Each figure can only be used once per grid. Tap any category's <span class="ib">i</span> for its exact definition.</li></ul>
+      <li>Every row and column has a historical category: when they lived, where they were born or died, their role, or a trait (facts from Wikidata).</li>
+      <li>Under the grid are 16 names, one for each square. Drag each name onto a square that matches <b>both</b> its row and column, or tap a name and then a square.</li>
+      <li>A name on a square it doesn't fit costs a life. Some names fit more than one square: leave room for the others. Tap any category's <span class="ib">i</span> for its exact definition.</li></ul>
       <h3>Years</h3><ul>
       <li>The 16 squares share 100 yrs; rarer intersections earn more (e.g. ${ev[0]} yrs for 2 matches vs ${ev[15]} yrs for 45).</li>
       <li><b>Perfect grid</b> (all 16, no life lost): +20 yrs.</li></ul></div>`;
   }
 };
 </script>
-<script src="../grid/engine.js?v=2026121801"></script>
+<script src="../grid/engine.js?v=2026122001"></script>
 </body>
 </html>
