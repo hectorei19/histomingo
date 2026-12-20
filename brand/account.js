@@ -25,25 +25,26 @@
       adopt: j => { const x = json(daily); if (!(x && x.date === T() && JSON.stringify(x) === JSON.stringify(j))) { put(daily, j); return true; } return false; }
     };
   }
-  function monuments(L) {
+  function monuments(L, P) {
+    P = P || 'hmw';
     return {
-      get: d => ((json('hmw-hist') || {})[d] || {})[L],
-      put: (d, e) => { const h = json('hmw-hist') || {}; h[d] = Object.assign(h[d] || {}, { [L]: e }); put('hmw-hist', h); },
-      dates: () => { const h = json('hmw-hist') || {}; return Object.keys(h).filter(d => h[d] && h[d][L] != null); },
+      get: d => ((json(P + '-hist') || {})[d] || {})[L],
+      put: (d, e) => { const h = json(P + '-hist') || {}; h[d] = Object.assign(h[d] || {}, { [L]: e }); put(P + '-hist', h); },
+      dates: () => { const h = json(P + '-hist') || {}; return Object.keys(h).filter(d => h[d] && h[d][L] != null); },
       today: () => {
-        const x = json('hmw-daily'), g = x && x.date === T() && x[L];
+        const x = json(P + '-daily'), g = x && x.date === T() && x[L];
         return g && g.over ? { j: g, r: { s: g.qs.filter(q => q.st === 'right').length, m: g.qs.reduce((n, q) => n + q.tries.length, 0) } } : null;
       },
       adopt: j => {
-        let x = json('hmw-daily'); if (!(x && x.date === T())) x = { date: T(), over: false };
-        if (JSON.stringify(x[L]) === JSON.stringify(j)) return false; x[L] = j; x.over = true; put('hmw-daily', x); return true;
+        let x = json(P + '-daily'); if (!(x && x.date === T())) x = { date: T(), over: false };
+        if (JSON.stringify(x[L]) === JSON.stringify(j)) return false; x[L] = j; x.over = true; put(P + '-daily', x); return true;
       }
     };
   }
   const ADAPT = {
     connections: simple('hcx-hist', 'hcx-daily', S => ({ s: (S.found || []).length, m: (S.mistakes || 0) + (+S.hc || 0) })),
     top10: simple('ht10-hist', 'ht10-daily', S => ({ s: (S.found || []).length, m: (S.wrong || []).length })),
-    'mon-easy': monuments('easy'), 'mon-normal': monuments('normal'), 'mon-hard': monuments('hard'),
+    'mon-easy': monuments('easy'), 'mon-normal': monuments('normal'), 'mon-hard': monuments('hard'), 'por-normal': monuments('normal', 'hpo'),
     customs: simple('hcu-hist', 'hcu-daily', S => ({ x3: 1, s: (S.qs || []).reduce((n, q) => n + G.clFlag(q), 0), r: (S.qs || []).filter(q => q.st === 'right').length, m: (S.qs || []).reduce((n, q) => n + (q.tries || []).length, 0) })),
     chronicle: simple('hch-hist', 'hch-daily', S => ({ x3: 1, s: (S.qs || []).reduce((n, q) => n + G.clFlag(q), 0), r: (S.qs || []).filter(q => q.st === 'right').length, m: (S.qs || []).reduce((n, q) => n + (q.tries || []).length, 0) })),
     impostor: simple('him-hist', 'him-daily', S => ({ x3: 1, s: (S.qs || []).reduce((n, q) => n + G.impRound(q), 0), r: (S.qs || []).filter(q => q.st === 'right').length, m: (S.qs || []).filter(q => q.st === 'wrong' && q.pick).length })),
@@ -94,7 +95,8 @@
     'hm-pass', 'hm-days', 'hm-acct', 'hm-lbc', 'hm-ranks', 'hcx-solo', 'hcx-friends', 'ht10-solo', 'ht10-friends',
     'hmw-friends', 'hm-feats', 'hcu-daily', 'hcu-hist', 'hcu-arch', 'hcu-solo', 'hcu-diff',
     'hch-daily', 'hch-hist', 'hch-arch', 'hch-solo', 'hch-diff', 'him-daily', 'him-hist', 'him-arch',
-    'hcx-arch', 'ht10-arch', 'hmw-arch', 'htc-arch', 'him-solo', 'him-diff', 'hm-ms'
+    'hcx-arch', 'ht10-arch', 'hmw-arch', 'htc-arch', 'him-solo', 'him-diff', 'hm-ms',
+    'hpo-daily', 'hpo-hist', 'hpo-miss', 'hpo-train', 'hpo-friends', 'hpo-arch'
   ];
 
   function onUser(u) {
@@ -120,7 +122,7 @@
 
   const TRIAL = 7, LAUNCH_DAY = '2027-02-01';
   const LAUNCHED = () => T() >= LAUNCH_DAY;
-  const GAME_PAGE = /\/(figures|events|connections|top10|monuments|customs|chronicle|impostor|compass)\//.test(location.pathname);
+  const GAME_PAGE = /\/(figures|events|connections|top10|monuments|customs|chronicle|impostor|compass|portraits)\//.test(location.pathname);
   const ROOM_LINK = (() => { try { const u = new URLSearchParams(location.search); return u.has('room') || u.has('party'); } catch (e) { return false; } })();
   const EMAIL_LINK = /[?&]oobCode=/.test(location.search) && /[?&]mode=signIn/.test(location.search);
   const allDays = () => { const d = json('hm-trial'); return Array.isArray(d) ? d.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)) : []; };
@@ -390,9 +392,9 @@
   }
 
   waitFor = new Set((() => {
-    const m = location.pathname.match(/\/(connections|top10|monuments|customs|chronicle|impostor|compass)\//);
+    const m = location.pathname.match(/\/(connections|top10|monuments|customs|chronicle|impostor|compass|portraits)\//);
     if (!m || !(LAST && LAST.u) || TEST || ROOM_LINK || !hasFBConfig()) return [];
-    return (m[1] === 'monuments' ? ['mon-normal'] : [m[1]]).filter(g => !ADAPT[g].today());
+    return (m[1] === 'monuments' ? ['mon-normal'] : m[1] === 'portraits' ? ['por-normal'] : [m[1]]).filter(g => !ADAPT[g].today());
   })());
   function holdOff(g) { if (g) waitFor.delete(g); else waitFor.clear(); if (!waitFor.size) document.documentElement.classList.remove('gm-wait'); }
   if (waitFor.size) {
@@ -408,7 +410,7 @@
   function submit(g, k, r) {
     const id = uid(); if (!id || !name || TEST || k !== T()) return; const key = id + g + k;
     if (sent[key] || (LB[g] && LB[g].date === k && LB[g].rows && LB[g].rows[id])) return; sent[key] = 1;
-    const sec = G.clock && G.clock.secs(g.indexOf('mon-') === 0 ? 'monuments' : g, k);
+    const sec = G.clock && G.clock.secs(g.indexOf('mon-') === 0 ? 'monuments' : g.indexOf('por-') === 0 ? 'portraits' : g, k);
     db.ref('lb/' + g + '/' + k + '/' + id).set(Object.assign({ name: name.slice(0, 16), s: r.s, m: r.m || 0, t: TS() }, r.r != null ? { r: r.r } : {}, r.x3 ? { x3: 1 } : {}, sec ? { sec } : {})).catch(() => {});
   }
   function watch(g) {
@@ -418,7 +420,7 @@
     lbRef[g].on('value', s => { LB[g] = { date: k, rows: G.fairRows(s.val() || {}, k) }; keepLB(g); changed(); }, () => { LB[g] = { date: k, rows: null, off: true }; changed(); });
   }
   const PTS = {
-    connections: r => G.cxPts(r.s, r.m, r.h, T()), top10: r => G.KM.top10(r.s, r.m), 'mon-normal': r => G.KM.sil(r.s, r.m),
+    connections: r => G.cxPts(r.s, r.m, r.h, T()), top10: r => G.KM.top10(r.s, r.m), 'mon-normal': r => G.KM.sil(r.s, r.m), 'por-normal': r => G.KM.sil(r.s, r.m),
     customs: r => G.KM.cl3(r.r, r.s), chronicle: r => G.KM.cl3(r.r, r.s), compass: r => G.KM.cl3(r.r, r.s), impostor: r => G.KM.imp(r.r, r.s)
   };
   const rankPts = (g, r) => PTS[g] ? Math.max(0, Math.min(120, +PTS[g](r) || 0)) : r.s;
@@ -448,7 +450,8 @@
     ['customs', 'lb/customs', 'hcu-hist', r => (+r.s || 0) >= 50, e => !!e],
     ['chronicle', 'lb/chronicle', 'hch-hist', r => (+r.s || 0) >= 50, e => !!e],
     ['impostor', 'lb/impostor', 'him-hist', r => (+r.s || 0) >= 50, e => !!e],
-    ['compass', 'lb/compass', 'htc-hist', r => (+r.s || 0) >= 50, e => !!e]];
+    ['compass', 'lb/compass', 'htc-hist', r => (+r.s || 0) >= 50, e => !!e],
+    ['portraits', 'lb/por-normal', 'hpo-hist', r => (+r.s || 0) >= 5, e => e && e.normal != null]];
   let featBusy = false;
   const featStore = me => { const c = json('hm-feats'); return c && c.u === me && c.r ? c : { u: me, r: {} }; };
   const lbOrder = (a, b) => b.s - a.s || (a.m || 0) - (b.m || 0) || (b.c || 0) - (a.c || 0) || (a.t || 0) - (b.t || 0);
@@ -639,7 +642,7 @@
     ['Can I play with friends?', 'With friends uses Firebase rooms (configure your Firebase credentials in brand/firebase-config.js when deploying).']
   ];
   function openFaq() {
-    mwin('FAQ', '<div class="faq"><div class="fqa"><h3>What is Histomingo?</h3><p>Histomingo is a daily world history game: nine short puzzles every day—from historical grids and connections to landmark monument photos, lie detection, and a time compass—guided by Time-Traveler Mingo.</p></div>' +
+    mwin('FAQ', '<div class="faq"><div class="fqa"><h3>What is Histomingo?</h3><p>Histomingo is a daily world history game: ten short puzzles every day—from historical grids and connections to landmark monument photos, famous portraits, lie detection, and a time compass—guided by Time-Traveler Mingo.</p></div>' +
       '<div class="fql">' + FAQ.map((q, i) => '<details><summary><i>' + String(i + 1).padStart(2, '0') + '</i><span>' + esc(q[0]) + '</span></summary><p>' + esc(q[1]) + '</p></details>').join('') + '</div></div>');
   }
   function openCredits() {

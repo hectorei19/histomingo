@@ -37,17 +37,3 @@
 .rowbtns{display:flex;gap:8px}.rowbtns>*{flex:1}
 #labtoast{position:fixed}
 .ctx{margin:0;font-size:.88rem;color:var(--ink-2)}
-/* Portraits */
-.frame{display:flex;justify-content:center;background:#0A1328;border-radius:10px;overflow:hidden;min-height:120px;align-items:center}
-.frame canvas{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:4/5}
-.credit{margin:0;font-size:.72rem;color:var(--ink-2)}
-.credit a{color:inherit}
-.ac{position:relative}
-.sug{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
-.sug:empty{display:none}
-.sug button{width:100%;text-align:left;background:var(--guil);border:1px solid var(--line);border-radius:6px;padding:9px 10px;font-size:.95rem;color:var(--ink)}
-.dots .ctr{margin-left:auto;font-family:var(--mono);font-size:.8rem;color:var(--gold)}
-.plist{list-style:none;margin:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:4px}
-.plist li{border-left:3px solid var(--bad);padding:2px 8px;font-size:.9rem}
-.plist li.ok{border-color:var(--good)}
-.plist li span{color:var(--ink-2);font-size:.8rem}

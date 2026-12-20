@@ -40,7 +40,7 @@ def unwiki(v):
     v = re.sub(r'\[https?://\S+\s*([^\]]*)\]', r'\1', v)
     v = html.unescape(re.sub(r'<[^>]+>', ' ', v))
     v = re.sub(r"'{2,}", '', v); v = re.sub(r'\s+', ' ', v).strip(' ,;.:')
-    return v[:70]
+    return v if len(v) <= 70 else v[:70].rsplit(' ', 1)[0].rstrip(' ,;.:') + '…'
 def author_of(t):
     m = re.search(r'^\s*\|\s*(?:author|artist|photographer|Author|Artist|Photographer)[ \t]*=[ \t]*(\S.*)$', t, re.M)
     a = unwiki(m.group(1)) if m else ''
