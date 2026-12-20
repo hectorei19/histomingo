@@ -17,7 +17,7 @@ All games run as static HTML, CSS, and vanilla JavaScript with zero build step â
 | **Chronicle** | `chronicle/` | Identify landmark events from a radial Era Dial & 4 progressive clues |
 | **Impostor** | `impostor/` | 5 rounds of 6 historical figures: 5 true facts vs. 1 plausible myth |
 | **Time Compass** | `compass/` | Chronometer dial plotting earlier (left) and later (right) events by exact year offset |
-| **Portraits** | `portraits/` | Match 9 names to black-and-white portraits of famous people; each turns to colour when named (220 public-domain portraits) |
+| **Portraits** | `portraits/` | Match 9 names to black-and-white portraits of famous people; each turns to colour when named (219 public-domain portraits) |
 | **Timeline** | `timeline/` | Drag 7 moments of history (events, births and deaths from `data/history.js`) into order; 3 checks, right cards lock |
 | **Events Quiz** | `quiz/` | 5 events, 3 multiple-choice questions each (when, who, what is true) |
 
