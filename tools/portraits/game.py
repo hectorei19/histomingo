@@ -24,3 +24,4 @@ lines += ['  ' + json.dumps(e, ensure_ascii=False) + ',' for e in out]
 lines.append('];')
 open(os.path.join(ROOT, 'portraits', 'portraits.js'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
 print(len(out), 'portraits')
+import subprocess, sys; subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'credits', 'apply.py')], check=True)  # hand-fixed credit lines

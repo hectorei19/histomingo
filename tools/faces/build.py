@@ -104,3 +104,4 @@ out += ['  ' + json.dumps(c) + ': ' + json.dumps(faces[c], ensure_ascii=False) +
 out.append('};')
 open(os.path.join(ROOT, 'data', 'faces.js'), 'w').write('\n'.join(out) + '\n')
 print('faces', len(faces), 'missing', missing)
+import subprocess, sys; subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'credits', 'apply.py')], check=True)  # hand-fixed credit lines

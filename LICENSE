@@ -13,6 +13,14 @@ Third-party material used by the games (map and border data, country data,
 flags and fonts) remains under its own licence, as listed in each game's
 README and in the games' "Credits & data sources".
 
+The photos and portraits in img/ (monuments, portraits, faces) are not covered
+by this notice. They come from Wikimedia Commons and each stays in the public
+domain or under its own free licence (Creative Commons, Free Art License, GFDL
+and others), including the resized and cropped copies kept here. The author,
+licence and source of every image are listed in monuments/monuments.js,
+data/portraits.js and data/faces.js, and on the site's Image credits page
+(credits/).
+
 Data adapted from third parties stays under the licence of its source: the
 country data adapted from mledoze/countries under the Open Database License
 (ODbL) 1.0, and the figures taken from Wikipedia under CC BY-SA 4.0. Anyone

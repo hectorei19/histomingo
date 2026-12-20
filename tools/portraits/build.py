@@ -97,3 +97,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import subprocess, sys; subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'credits', 'apply.py')], check=True)  # hand-fixed credit lines

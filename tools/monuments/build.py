@@ -58,3 +58,4 @@ with open(os.path.join(ROOT, 'monuments', 'monuments.js'), 'w', encoding='utf-8'
     f.write('// Other famous sites: they can be typed as guesses (always wrong), so the answer list is not only the monuments above.\n')
     f.write('const OTHER_SITES = [\n' + ''.join('  ' + json.dumps(e, ensure_ascii=False) + ',\n' for e in others) + '];\n')
 print(len(out), 'monuments,', len(others), 'other sites')
+import subprocess, sys; subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'credits', 'apply.py')], check=True)  # hand-fixed credit lines
