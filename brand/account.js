@@ -648,7 +648,7 @@
   function openCredits() {
     mwin('Sources', '<div class="credits"><ul>' +
       '<li>Historical figures, events, dates, rankings, and trivia: curated from standard encyclopedic reference timelines and historical records.</li>' +
-      '<li>Monument photos: Wikimedia Commons, each under its own free licence (credited in the game).</li>' +
+      '<li>Monument photos, portraits and Impostor faces: Wikimedia Commons, each under its own free licence or in the public domain (author, licence and link in the game and on the <a href="' + HOME_URL.replace(/index\.html$/, '') + 'credits/">image credits</a> page).</li>' +
       '<li>Fonts: Archivo, Public Sans and Courier Prime (Google Fonts, SIL Open Font License).</li></ul>' +
       '<p>Each game\'s Menu lists its own notes.</p></div>');
   }

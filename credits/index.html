@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Image credits · Histomingo</title>
+<meta name="description" content="Author, licence and source of every photo and portrait in Histomingo.">
+<meta name="theme-color" content="#151E30">
+<link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026121801">
+<style>
+body{background:var(--bg);color:var(--ink);font-family:var(--body)}
+.wrap{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px 48px}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font:700 16px var(--display);padding:10px 0}
+.back b{color:var(--coral)}
+h1{font:900 30px var(--display);margin:10px 0 4px}
+.upd{font:700 12px var(--type);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 20px}
+h2{font:800 18px var(--display);margin:26px 0 8px}
+p,li{font-size:15.5px;line-height:1.55;color:var(--ink)}
+ul{padding-left:20px;margin:0}li+li{margin-top:6px}
+a{color:#F3D98B}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--page);padding:14px 16px}
+h2 small{font:600 13px var(--body);color:var(--muted)}
+ol{padding-left:22px;margin:8px 0 0}ol li{font-size:13.5px;line-height:1.45;color:var(--ink-2,var(--muted))}ol li b{color:var(--ink);font-weight:600}
+ol li+li{margin-top:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">‹ histo<b>mingo</b></a>
+<h1>Image credits</h1>
+<p class="upd">Updated 20 Dec 2026</p>
+<p class="box">Every photo and portrait in Histomingo comes from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>.
+Each one is in the public domain or under the free licence named next to it, and we thank its authors.
+Below are the author, the licence (with a link to its text) and a link to the original file for each image.
+Our copies are resized and cropped; Monuments and Portraits show them in black and white until the answer is named.
+Images under a share-alike licence (CC BY-SA, FAL, GFDL) stay under that same licence in our adapted form.</p>
+<h2 id="monuments">Monuments <small id="n-mon"></small></h2>
+<ol id="mon"></ol>
+<h2 id="portraits">Portraits <small id="n-por"></small></h2>
+<ol id="por"></ol>
+<h2 id="faces">Impostor <small id="n-fac"></small></h2>
+<ol id="fac"></ol>
+</div>
+<script src="../monuments/monuments.js?v=2026122002"></script>
+<script src="../portraits/portraits.js?v=2026122001"></script>
+<script src="../data/history.js?v=2026121301"></script>
+<script src="../data/faces.js?v=2026122002"></script>
+<script src="../shared/credits.js?v=2026122001"></script>
+<script>
+(function () {
+  const C = HistoCredits, byName = (a, b) => a.n.localeCompare(b.n);
+  const fig = {}; FIGURES.forEach(f => { fig[f.c] = f.n; });
+  function fill(id, list, changes) {
+    document.getElementById(id).innerHTML = list.sort(byName).map(m => `<li><b>${C.esc(m.n)}</b>: ${C.creditParts(m, changes)}</li>`).join('');
+    document.getElementById('n-' + id).textContent = list.length + ' images';
+  }
+  fill('mon', MONUMENTS.filter(m => m.img && m.src), C.CHANGES.photo);
+  fill('por', PORTRAIT_SET.filter(m => m.img && m.src), C.CHANGES.portrait);
+  fill('fac', Object.keys(FACES).map(c => Object.assign({ n: fig[c] || c }, FACES[c])), C.CHANGES.face);
+})();
+</script>
+</body>
+</html>

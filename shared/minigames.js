@@ -61,7 +61,7 @@ const allPlayedHTML = cur => Histomingo.nextGame(cur) ? '' : `<p class="hint">Yo
 
 const DATA_CREDITS = `<ul style="padding-left:18px">
   <li>Historical figures, events, dates, empires, and rankings: curated from standard world history chronologies and encyclopedic references.</li>
-  <li>Monument photos: Wikimedia Commons, each under its own free licence (credited in the game).</li>
+  <li>Monument photos, portraits and Impostor faces: Wikimedia Commons, each under its own free licence or in the public domain (author, licence and link in the game and on the <a href="${((window.Histomingo && Histomingo.HOME) || '../').replace(/index\.html$/, '')}credits/">image credits</a> page).</li>
   <li>Fonts: Archivo, Public Sans and Courier Prime (Google Fonts, SIL Open Font License).</li></ul>`;
 function openCredits() { dialog('Credits &amp; data sources', typeof creditsHTML === 'function' ? creditsHTML() : DATA_CREDITS); }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#creditsbtn')) openCredits(); });

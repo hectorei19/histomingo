@@ -25,6 +25,8 @@ Timeline and Events Quiz are one-page games built on `shared/simple.js` + `share
 
 Portraits data: `tools/portraits/fetch.py` + `build.py` pick the portraits (rules in `build.py`, images in `img/portraits/`, credits in `data/portraits.js`), then `tools/portraits/game.py` writes the game's file `portraits/portraits.js`.
 
+Image credits: every Commons image (Monuments, Portraits, Impostor faces) shows its author, licence (linked to its text) and source in the game, and all of them are listed on `credits/`. Credit lines fixed by hand live in `tools/credits/overrides.json`; the builds apply them through `tools/credits/apply.py`.
+
 ## ChronoPass & Almanac
 
 Every daily game awards **yrs** (*years travelled*), progression ranks (`Observer` → `Immortal`), a daily streak tracker, and a 60-entry **Time Almanac** spanning six historical eras (`ANC`, `CLA`, `MED`, `EAR`, `MOD`, `CON`).

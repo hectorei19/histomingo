@@ -11,7 +11,7 @@
 <link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
 <link rel="manifest" href="../brand/site.webmanifest?v=1">
 <script src="../brand/mingo.js?v=2026122002"></script>
-<script src="../brand/account.js?v=2026122001"></script>
+<script src="../brand/account.js?v=2026122002"></script>
 <script src="../brand/party.js?v=2026120501"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,13 +74,14 @@
 
 <script src="../data/history.js?v=2026121301"></script>
 <script src="../shared/games.js?v=2026120501"></script>
-<script src="../shared/minigames.js?v=2026122001"></script>
+<script src="../shared/minigames.js?v=2026122002"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="../brand/firebase-config.js?v=2026120501"></script>
 <script src="../shared/race.js?v=2026120501"></script>
 <script src="lies.js?v=2026121901"></script>
-<script src="../data/faces.js?v=2026121802"></script>
+<script src="../data/faces.js?v=2026122002"></script>
+<script src="../shared/credits.js?v=2026122001"></script>
 <script>
 const SENT = 5, ROUNDS = 5, FIRST = '2026-12-05', nOf = G => G.qs.length;
 const figByCode = Object.fromEntries(FIGURES.map(f => [f.c, f]));
@@ -245,8 +246,8 @@ function rulesHTML() {
   <li>First try: <b>20</b> · Second: 15 · Third: 10 · Fourth: 5 · Fifth: 3 · Failed: 0. All five on first try: +20 bonus.</li></ul>`;
 }
 function creditsHTML() {
-  const pics = Object.keys(FACES).sort((a, b) => nameOf(a).localeCompare(nameOf(b))).map(c => { const f = FACES[c]; return `<li>${esc(nameOf(c))}: ${f.by ? esc(f.by) + ' · ' : ''}${esc(f.lic)} · <a href="${esc(f.src)}" target="_blank" rel="noopener">Wikimedia Commons</a></li>`; }).join('');
-  return '<p class="hint">Historical facts and common myths verified against primary archival chronologies and standard encyclopedic references.</p>' + DATA_CREDITS + '<h3>Portraits</h3><ul class="hint">' + pics + '</ul>';
+  const pics = Object.keys(FACES).sort((a, b) => nameOf(a).localeCompare(nameOf(b))).map(c => { const f = FACES[c]; return `<li>${esc(nameOf(c))}: ${HistoCredits.creditParts(f, HistoCredits.CHANGES.face)}</li>`; }).join('');
+  return '<p class="hint">Historical facts and common myths verified against primary archival chronologies and standard encyclopedic references.</p>' + DATA_CREDITS + '<h3>Portraits</h3><p class="hint">From Wikimedia Commons, cropped to the face. <a href="../credits/">All image credits</a>.</p><ul class="hint">' + pics + '</ul>';
 }
 
 let view = 'home';
