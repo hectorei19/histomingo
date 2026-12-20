@@ -414,6 +414,11 @@ function guess(ci,cid){Geomingo.stat('start');
   if(S.mode==='online'){ui.sel=-1;ui.query='';drawLayer();onlineGuess(ci,cid);return}
   if(S.used.includes(cid)){say('think','Hold on.',c.n+' is already stamped on this grid. Try another '+GRID.one+'.');ui.sel=-1;ui.query='';render();return}
   const ok=S.answers[ci].includes(c.i);
+  if(dragMode()){const ref=colRef(ci%S.n)+rowRef(Math.floor(ci/S.n)),tag=ci+':'+cid;S.tried=S.tried||[];
+    if(!ok&&S.tried.includes(tag)){toast('You already tried '+c.n+' on '+ref+'.');render();return}
+    if(!ok)S.tried.push(tag);
+    // it fits, but then another name would have no square left: no life lost, try another square
+    else if(!canFinish(S.cells.map((x,k)=>k===ci?{o:0,c:cid}:x))){say('think','Fits, but…',c.n+' fits '+ref+', but then another name would have no square left. Put it on another square that fits.');render();return}}
   const p=S.players[S.turn];
   if(ok){
     const pts=plain()?plainValues(S.answers,kmsq())[ci]:valuesFor(S.answers)[ci],sb=kmsq()?0:plain()?Math.max(0,Math.floor(PLAIN_SPEED-(now()-(S.turnStart||now()))/1000)):speedPts(now()-(S.turnStart||now()),S.timer);
@@ -431,6 +436,62 @@ function guess(ci,cid){Geomingo.stat('start');
   nextTurn(ok);
 }
 function pass(){if(S.over)return;if(S.mode==='online'){ui.sel=-1;onlineAct('pass');return}S.passes++;toast(S.players[S.turn].name+' passed.');ui.sel=-1;nextTurn(false)}
+
+/* ---- drag the names (Héctor 2026-12-20, like Monuments): no typing in today's grid, the archive and Practice.
+   Under the grid sit 16 names, one for each square; drag one onto a square that fits its row and its column, or tap the
+   name and then the square. A name on a square it doesn't fit costs a life. With friends still types its answers. ---- */
+let chipSel=null;
+const dragMode=()=>!!S&&S.mode==='solo'&&!!S.bank;
+// one name for each square, the ones that fit the fewest squares of this grid first; names already stamped stay
+function makeBank(answers,seed,cells){
+  const N=answers.length,fit={};answers.forEach(a=>a.forEach(x=>fit[x]=(fit[x]||0)+1));
+  for(let t=0;t<40;t++){const r=rngFrom((seed+t*7919)>>>0),bank=Array(N).fill(null),taken=new Set();
+    (cells||[]).forEach((c,ci)=>{if(c&&c.o>=0&&byCode[c.c]){bank[ci]=byCode[c.c].i;taken.add(bank[ci])}});
+    const order=[...Array(N).keys()].filter(ci=>bank[ci]==null).map(ci=>[answers[ci].length+r(),ci]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    let ok=true;
+    for(const ci of order){const cand=answers[ci].filter(x=>!taken.has(x)).map(x=>[fit[x]+r(),x]).sort((a,b)=>a[0]-b[0]);
+      if(!cand.length){ok=false;break}bank[ci]=cand[0][1];taken.add(cand[0][1])}
+    if(!ok)continue;
+    const out=bank.map(i=>GRID.code(C[i]));
+    for(let k=out.length-1;k>0;k--){const m=Math.floor(r()*(k+1));[out[k],out[m]]=[out[m],out[k]]}
+    return out}
+  return null}
+// can every name still left find a free square it fits? (a name may fit several squares: one choice can block another name)
+function canFinish(cells){
+  const free=cells.map((c,i)=>c.o<0?i:-1).filter(i=>i>=0),left=S.bank.filter(cd=>!cells.some(c=>c.c===cd)),m={};
+  const place=(x,seen)=>{for(const ci of free){if(seen.has(ci)||!S.answers[ci].includes(byCode[x].i))continue;seen.add(ci);
+    if(m[ci]==null||place(m[ci],seen)){m[ci]=x;return true}}return false};
+  return left.every(x=>place(x,new Set()))}
+function chipsHTML(){
+  const left=new Set(S.bank.filter(cd=>!S.used.includes(cd)));if(!left.has(chipSel))chipSel=null;
+  return `<div class="chips" role="group" aria-label="Names to place">${S.bank.map(cd=>left.has(cd)?`<button type="button" data-chip="${cd}" class="${cd===chipSel?'on':''}">${esc(byCode[cd].n)}</button>`:'<span class="gone" aria-hidden="true"></span>').join('')}</div>`
+    +`<p class="chiphint">${chipSel?'Now tap the square for '+esc(byCode[chipSel].n)+'.':'Drag each name onto a square that fits its row and its column, or tap a name and then a square.'}</p>`}
+function dropChip(ci,cd){if(!S||S.over||!S.cells[ci]||S.cells[ci].o>=0)return;chipSel=null;guess(ci,cd)}
+function bindChips(){
+  app.querySelectorAll('[data-chip]').forEach(b=>{
+    b.onpointerdown=e=>{
+      if(e.button)return;e.preventDefault();
+      const cd=b.dataset.chip,x0=e.clientX,y0=e.clientY;let ghost=null,over=null;
+      const cellAt=(x,y)=>{const el=document.elementFromPoint(x,y),c=el&&el.closest('.board [data-cell]');return c&&!c.classList.contains('taken')?c:null};
+      const move=ev=>{
+        if(!ghost&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<6)return;
+        if(!ghost){ghost=document.createElement('div');ghost.className='chipghost';ghost.textContent=byCode[cd].n;document.body.appendChild(ghost);b.classList.add('drag')}
+        ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+        const t=cellAt(ev.clientX,ev.clientY);if(t!==over){if(over)over.classList.remove('over');over=t;if(t)t.classList.add('over')}
+      };
+      const up=ev=>{
+        window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+        if(over)over.classList.remove('over');
+        if(!ghost){chipSel=chipSel===cd?null:cd;render();return}
+        ghost.remove();b.classList.remove('drag');
+        const t=ev.type==='pointerup'&&cellAt(ev.clientX,ev.clientY);
+        if(t)dropChip(+t.dataset.cell,cd);
+      };
+      window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+    };
+    b.onclick=e=>e.preventDefault();
+  });
+}
 
 
 /* ---- online (Firebase Realtime Database) ---- */
@@ -874,6 +935,7 @@ function homeView(){
 }
 const QRULES=''; // the Quick rules box is gone: How to play sits next to the game name (Héctor 2026-12-18)
 function gameView(){
+  if(S.mode==='solo'&&!S.over&&!S.bank)S.bank=makeBank(S.answers,S.seed||0,S.cells)||undefined;
   // today's daily done: the grid goes inside the result ticket, Next trip and Share under it (Héctor 2026-11-12)
   const n=S.n,done=S.over&&S.daily&&!S.archive&&!S.dayof,solo=S.over&&S.mode==='solo';let h='',mark=0;
   // the title (in a room also ← Leave); the back is the "‹ geomingo" on top, as in every game (Héctor 2026-11-15)
@@ -889,7 +951,7 @@ function gameView(){
     const m=mood&&mood.g===gameKey()?mood:null,p=S.players[S.turn];
     const say=m?Geomingo.hello(m.pose,m.t,m.s)
       :S.mode==='online'?Geomingo.hello('pass',S.turn===S.me?'Your turn':p.name+"'s turn",S.passes>=2*S.players.length?'Two rounds with no stamp. If nobody stamps this round, the game ends.':'Name a '+GRID.one+' that fits its row and its column.')
-      :Geomingo.hello('pass',S.n*S.n+' stamps to win.','Each '+GRID.one+' must match its row and its column.');
+      :Geomingo.hello('pass',S.n*S.n+' stamps to win.',dragMode()?'Drag each name onto a square that fits its row and its column.':'Each '+GRID.one+' must match its row and its column.');
     const cell=Geomingo.tk;
     const time=S.timer?cell('Time',`<span id="tleft">${Geomingo.mmss(S.deadline?S.deadline-now():S.timer*1000)}</span>`):'';
     const stub=S.mode==='solo'
@@ -918,6 +980,7 @@ function gameView(){
     }
   });
   h+=`</div></div>`;
+  if(dragMode()&&!S.over)h+=chipsHTML();
   // the new-stamp animation survives a quick re-render (sync, flags arriving) for 1.5 s, then it is cleared
   if(Date.now()-(ui.freshAt||0)>1500)ui.fresh=-1;ui.bad=-1;
   if(!S.over)h+=(S.mode==='solo'||(S.mode==='online'&&S.turn!==S.me)?'':'<div class="actions"><button class="ghost" id="pass">Pass turn</button></div>')+`<button class="linkbtn giveup" id="giveup">${S.mode==='solo'?'Give up':'End game'}</button>`+QRULES;
@@ -1100,7 +1163,7 @@ function bind(){
     if(USER&&db&&!TESTDAY)db.ref('users/'+USER.uid+GRID.fb+'/daily/'+todayKey()).remove().catch(()=>{});
     toast('Today\'s grid reset (test mode).','good');render()};
   app.querySelectorAll('[data-dcell]').forEach(b=>b.onclick=()=>{const ci=+b.dataset.dcell;playDaily();
-    if(S&&S.daily&&!S.over&&S.cells[ci].o<0){ui.sel=ci;ui.query='';render()}});
+    if(S&&S.daily&&!S.over&&S.cells[ci].o<0&&!dragMode()){ui.sel=ci;ui.query='';render()}});
   // the title: in Practice and With friends you stay where you are (the game is kept), else today's grid
   const titleTap=()=>{const m=Geomingo.mode();if(m==='solo'||m==='friends')window.scrollTo(0,0);else goHome()};
   if($('brand')){$('brand').onclick=titleTap;$('brand').onkeydown=e=>{if(e.key==='Enter')titleTap()}}
@@ -1125,8 +1188,10 @@ function bind(){
     if(S.over){ui.reveal=ui.reveal===ci?-1:ci;render();return}
     if(S.cells[ci].o>=0)return;
     if(S.mode==='online'&&S.turn!==S.me){toast('Wait for your turn. It is '+S.players[S.turn].name+"'s go.");return}
+    if(dragMode()){if(chipSel)dropChip(ci,chipSel);else toast('Pick a name below first, then tap its square.');return}
     ui.sel=ci;ui.query='';render();
   });
+  if(S&&dragMode()&&!S.over)bindChips();
 }
 function selectShare(){const el=document.getElementById('share');if(!el)return;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
 

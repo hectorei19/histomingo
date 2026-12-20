@@ -238,3 +238,13 @@ button.hcard:hover,button.hcard:active{border-color:var(--sea);background:var(--
 .respanel .gm-hello{margin:-4px 0 -6px}
 .corner .mingo{width:auto;height:88%}
 .corner.dnum .dn.code{font-size:clamp(.56rem,2.5vw,.8rem);letter-spacing:0;white-space:nowrap;line-height:1.05}
+
+/* names to drag onto the grid (Héctor 2026-12-20, like Monuments) */
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin-top:10px}
+.chips button,.chips .gone{touch-action:none;user-select:none;-webkit-user-select:none;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);padding:3px 4px;font-size:.7rem;font-weight:700;line-height:1.1;cursor:grab;width:100%;min-width:0;height:48px;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
+.chips .gone{border:1.5px dashed var(--line);background:none;cursor:default}
+.chips button.on{background:var(--flamingo);border-color:var(--flamingo);color:#fff}
+.chips button.drag{opacity:.35}
+.chipghost{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);border:1.5px solid var(--ink);border-radius:999px;background:var(--flamingo);color:#fff;padding:7px 12px;font-size:.9rem;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+.cell.over{background:var(--sea-soft);box-shadow:inset 0 0 0 2px var(--flamingo)}
+.chiphint{margin:6px 0 0;text-align:center;font-size:.85rem;color:var(--ink-2)}
