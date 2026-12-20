@@ -142,7 +142,7 @@ footer .links i{font-style:normal}
     <div class="hrow" id="todayhead"><span class="hmingo"></span><div class="gm-head"><span class="gm-lab" id="dep">Today</span><h2>Today's itinerary</h2></div><button class="mypass" id="mypass" type="button" aria-label="Open my ChronoPass"></button></div>
     <div class="pkhead" id="pkhead" hidden></div>
     <ul class="tiles c3" id="games"></ul>
-    <section class="lab" id="lab" hidden aria-label="Lab"><h2 class="labh">Lab <small>Trial games: three formats for Events, and Portraits. Try them and pick.</small></h2><ul class="tiles c3" id="labgames"></ul></section>
+    <section class="lab" id="lab" hidden aria-label="Lab"><h2 class="labh">Lab <small>Trial games: three formats for Events, Portraits and Timeline. Try them and pick.</small></h2><ul class="tiles c3" id="labgames"></ul></section>
     <section id="party" aria-label="With friends room" hidden></section>
     <div class="two" id="two">
       <button type="button" data-mode="practice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Practice<small>Unlimited games</small></button>
@@ -303,13 +303,15 @@ const LAB_GAMES = [
   { id: 'bank', name: 'Events Bank', hint: 'Pick events from a bank of 40', c: '#D4AD4B' },
   { id: 'place', name: 'Events Place', hint: 'Place 20 cards: 4 are decoys', c: '#E3B95C' },
   { id: 'quiz', name: 'Events Quiz', hint: '5 events, 3 questions each', c: '#C9A23E' },
-  { id: 'portraits', name: 'Portraits', hint: 'Name 9 faces from history', c: '#E8A0B4' }
+  { id: 'portraits', name: 'Portraits', hint: 'Name 9 faces from history', c: '#E8A0B4' },
+  { id: 'timeline', name: 'Timeline', hint: 'Put 7 moments in order', c: '#7FA2F0' }
 ];
 const LAB_ICON = {
   bank: look('events').svg,
   place: '<svg viewBox="0 0 30 30" aria-hidden="true"><g fill="#16202F"><rect x="1" y="3" width="12" height="16" rx="2" opacity=".35"/><rect x="9" y="7" width="12" height="16" rx="2" opacity=".6"/><rect x="17" y="11" width="12" height="16" rx="2"/></g></svg>',
   quiz: '<svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#16202F" stroke-width="3" stroke-linecap="round"><path d="M10 10a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V19"/></g><circle cx="15" cy="25" r="2" fill="#16202F"/></svg>',
-  portraits: '<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="2" width="24" height="26" rx="2" fill="none" stroke="#16202F" stroke-width="2.4"/><circle cx="15" cy="12" r="4.5" fill="#16202F"/><path d="M7 25c1-5 4.5-7 8-7s7 2 8 7z" fill="#16202F"/></svg>'
+  portraits: '<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="2" width="24" height="26" rx="2" fill="none" stroke="#16202F" stroke-width="2.4"/><circle cx="15" cy="12" r="4.5" fill="#16202F"/><path d="M7 25c1-5 4.5-7 8-7s7 2 8 7z" fill="#16202F"/></svg>',
+  timeline: '<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 3v24" stroke="#16202F" stroke-width="2.4" stroke-linecap="round"/><g fill="#16202F"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="15" r="3"/><circle cx="6" cy="24" r="3"/><rect x="12" y="3.5" width="15" height="5" rx="1.5"/><rect x="12" y="12.5" width="12" height="5" rx="1.5"/><rect x="12" y="21.5" width="14" height="5" rx="1.5"/></g></svg>'
 };
 function labTiles() {
   const res = json('hlab-res') || {}, k = G.dayKey();

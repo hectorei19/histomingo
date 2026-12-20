@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Timeline · Lab · Histomingo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151E30">
+<link rel="icon" href="../../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<script src="../../brand/mingo.js?v=2026121901"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/style.css?v=2026121801">
+<link rel="stylesheet" href="../../brand/histomingo.css?v=2026121801">
+<link rel="stylesheet" href="../lab.css?v=2026121302">
+<style>
+.tl-end{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--gold);margin:2px 0}
+.tl{position:relative;list-style:none;margin:0;padding:0 0 0 26px;display:flex;flex-direction:column;gap:8px;touch-action:pan-y}
+.tl::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:color-mix(in srgb,var(--gold) 45%,transparent)}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-23px;top:50%;width:10px;height:10px;margin-top:-6px;border-radius:50%;border:2px solid var(--gold);background:var(--page)}
+.tl li.ok::before{background:var(--good);border-color:var(--good)}
+.tl li.bad::before{border-color:var(--bad)}
+.ev{display:flex;align-items:flex-start;gap:10px;background:var(--guil);border:1.5px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:12px;padding:10px 10px 12px 12px;min-height:64px;box-sizing:border-box;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;outline:none}
+.ev:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+.ev .tx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ev .cat{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.ev .nm{font-weight:700;font-size:1rem;line-height:1.2;color:var(--ink)}
+.ev .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.ev .yr{font-family:var(--mono);font-size:.75rem;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.ev .grip{width:14px;height:22px;background:radial-gradient(circle,var(--ink-2) 1.6px,transparent 2px) 0 0/7px 7px;opacity:.7}
+.ev.sel{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent)}
+.ev.drag{position:relative;z-index:5;cursor:grabbing;box-shadow:0 10px 24px -6px rgba(0,0,0,.6);border-color:var(--gold)}
+.ev.ok{cursor:default;border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--guil))}
+.ev.ok .yr,.ev.ok .cat{color:var(--good)}
+.ev.bad{border-color:var(--bad)}
+.ev.bad .yr{color:var(--bad)}
+.tries{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--ink-2)}
+.tries i{width:12px;height:12px;border-radius:50%;background:var(--gold);display:inline-block}
+.tries i.off{background:transparent;border:1.5px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="../../data/history.js?v=2026121301"></script>
+<script src="../lab.js?v=2026121301"></script>
+<script>
+/* Timeline (lab): put 7 moments of history in order, oldest at the top. 3 checks a day.
+   After each check the cards already in the right place turn green, show their year and stay put.
+   Moments: the dated EVENTS (no "c." years) and the birth and death years of the FIGURES with exact dates,
+   all from data/history.js. Each day's 7 come from a stretch of ~36 neighbouring moments, so they are close in time. */
+const { esc, rngFrom, seedOf, shuffle, load, store } = LAB;
+const PER = 7, TRIES = 3, SPAN = 36, MAXPEOPLE = 4;  // at least 3 of the 7 are events
+// names that read as a single moment when the event lasted years (the year in the data is when it began)
+const RENAME = { OPIUM_WAR: 'First Opium War Begins', MEXICAN_REV: 'Mexican Revolution Begins', SPANISH_FLU: 'Spanish Flu Pandemic Begins',
+  SPANISH_CIVIL: 'Spanish Civil War Begins', COVID: 'COVID-19 Pandemic Begins', CUBAN_REV: 'Cuban Revolution Triumphs' };
+const EV_CAT = { war: 'War', politics: 'Politics', science: 'Science', culture: 'Culture', crisis: 'Crisis', exploration: 'Exploration' };
+const ROLE_CAT = { ruler: 'Rulers', military: 'Military', thought: 'Thought', arts: 'Arts', science: 'Science', explorer: 'Exploration', sport: 'Sport' };
+const evName = e => RENAME[e.c] || e.n;
+const FACTS = [];
+EVENTS.filter(e => !e.ap).forEach(e => FACTS.push({ id: 'e' + e.c, y: e.y, n: evName(e), cat: EV_CAT[e.type[0]] || 'History', who: null }));
+FIGURES.filter(f => !f.ap).forEach(f => {
+  const cat = ROLE_CAT[f.role[0]] || 'People';
+  if (f.born != null) FACTS.push({ id: 'b' + f.c, y: f.born, n: 'Birth of ' + f.n, cat, who: f.c });
+  if (f.died != null) FACTS.push({ id: 'd' + f.c, y: f.died, n: 'Death of ' + f.n, cat, who: f.c });
+});
+FACTS.sort((a, b) => a.y - b.y || a.id.localeCompare(b.id));
+const byId = Object.fromEntries(FACTS.map(f => [f.id, f]));
+
+// 7 moments from one stretch of the timeline: all different years, never the same person twice, at most 4 births or deaths
+function pick(r) {
+  for (let t = 0; t < 200; t++) {
+    const s = Math.floor(r() * (FACTS.length - SPAN + 1)), out = [], years = new Set(), who = new Set();
+    for (const f of shuffle(FACTS.slice(s, s + SPAN), r)) {
+      if (years.has(f.y) || (f.who && (who.has(f.who) || who.size >= MAXPEOPLE))) continue;
+      out.push(f); years.add(f.y); if (f.who) who.add(f.who);
+      if (out.length === PER) break;
+    }
+    if (out.length < PER) continue;
+    // a starting order with at most one card already in place
+    const right = out.slice().sort((a, b) => a.y - b.y).map(f => f.id);
+    for (let k = 0; k < 50; k++) {
+      const o = shuffle(right, r);
+      if (o.filter((id, i) => id === right[i]).length <= 1) return o;
+    }
+  }
+}
+const fresh = order => ({ order, lock: [], tries: 0, over: false, won: false });
+const right = () => S.order.slice().sort((a, b) => byId[a].y - byId[b].y);
+
+const today = LAB.dayKey(), KEY = 'hlab-timeline';
+let practice = false, S = null, sel = null;
+function start() {
+  const saved = load(KEY, null);
+  S = saved && saved.date === today && !practice ? saved.S : fresh(pick(rngFrom(seedOf(practice ? 'p' + Math.random() : 'lab-timeline-' + today))));
+  sel = null; draw();
+}
+function save() { if (!practice) store(KEY, { date: today, S }); }
+
+function check() {
+  if (S.over) return;
+  const ok = right(); S.tries++;
+  S.lock = S.order.map((id, i) => id === ok[i] ? i : -1).filter(i => i >= 0);
+  const n = S.lock.length;
+  if (n === PER) { S.won = true; S.over = true; LAB.toast('All in order!', 'good'); }
+  else if (S.tries >= TRIES) { S.over = true; LAB.toast(n + ' of ' + PER + ' in place.', 'bad'); }
+  else LAB.toast(n + ' of ' + PER + ' in the right place.', n ? '' : 'bad');
+  if (S.over && !practice) LAB.done('timeline', S.won ? S.tries + '/' + TRIES : 'X/' + TRIES);
+  sel = null; save(); draw();
+}
+const locked = i => S.over || S.lock.includes(i);
+function swap(i, j) { if (i === j || locked(i) || locked(j)) return; [S.order[i], S.order[j]] = [S.order[j], S.order[i]]; save(); }
+
+function cardHTML(id, i) {
+  const f = byId[id], ok = S.lock.includes(i), show = ok || S.over, cls = ok ? 'ok' : S.over ? 'bad' : sel === i ? 'sel' : '';
+  return `<li class="${ok ? 'ok' : S.over ? 'bad' : ''}"><div class="ev ${cls}" data-i="${i}" tabindex="${locked(i) ? -1 : 0}" aria-label="${esc(f.n)}${show ? ', ' + esc(fmtYear(f.y)) : ''}">
+    <span class="tx"><span class="cat">${esc(f.cat)}</span><span class="nm">${esc(f.n)}</span></span>
+    <span class="side"><span class="yr">${show ? esc(fmtYear(f.y)) : '? YEAR'}</span>${locked(i) ? '' : '<span class="grip" aria-hidden="true"></span>'}</span></div></li>`;
+}
+function draw() {
+  const app = document.getElementById('app');
+  let h = LAB.head('Timeline', practice ? 'Practice' : 'Daily · ' + LAB.dayLabel());
+  h += `<p class="hint">Drag the cards into order, oldest at the top. ${TRIES} checks: cards in the right place turn green and stay. <span class="lab-tag">LAB</span></p>`;
+  if (S.over) {
+    const ok = right();
+    h += `<section class="panel result"><b class="big">${S.won ? S.tries + '/' + TRIES : S.lock.length + '/' + PER}</b><span>${S.won ? 'All ' + PER + ' in order' + (S.tries === 1 ? ' at the first try!' : ' in ' + S.tries + ' checks.') : S.lock.length + ' of ' + PER + ' in the right place. The right order:'}</span>
+      ${S.won ? '' : `<ul class="plist">${ok.map(id => `<li class="ok"><b>${esc(byId[id].n)}</b> <span>${esc(fmtYear(byId[id].y))}</span></li>`).join('')}</ul>`}</section>`;
+  } else {
+    h += `<div class="tries">${Array.from({ length: TRIES }, (_, i) => `<i class="${i < S.tries ? 'off' : ''}"></i>`).join('')}<span>${TRIES - S.tries} check${TRIES - S.tries === 1 ? '' : 's'} left</span></div>`;
+  }
+  h += `<div class="tl-end">OLDEST</div><ul class="tl" id="tl">${S.order.map(cardHTML).join('')}</ul><div class="tl-end">NEWEST</div>`;
+  if (!S.over) h += `<button class="primary" id="check">Check order</button>`;
+  h += `<div class="rowbtns">${practice ? '<button class="ghost" id="daily">Back to daily</button>' : '<button class="ghost" id="again">Practice set</button>'}${LAB.homeLink()}</div>`;
+  app.innerHTML = h; bind();
+}
+
+// drag with mouse or finger; a tap picks a card and a second tap swaps; arrow keys move the focused card
+function bind() {
+  const $ = id => document.getElementById(id), list = $('tl');
+  if ($('check')) $('check').onclick = check;
+  if ($('again')) $('again').onclick = () => { practice = true; start(); };
+  if ($('daily')) $('daily').onclick = () => { practice = false; start(); };
+  if (S.over) return;
+  const cards = () => [...list.querySelectorAll('.ev')];
+  list.querySelectorAll('.ev').forEach(el => {
+    el.onkeydown = e => {
+      const i = +el.dataset.i, d = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0; if (!d || locked(i)) return;
+      e.preventDefault(); let j = i + d; while (j >= 0 && j < PER && locked(j)) j += d;
+      if (j < 0 || j >= PER) return; swap(i, j); draw(); document.querySelector(`.ev[data-i="${j}"]`).focus();
+    };
+    el.onpointerdown = e => {
+      const i0 = +el.dataset.i; if (locked(i0) || e.button > 0) return;
+      e.preventDefault(); el.setPointerCapture(e.pointerId);
+      let cur = i0, moved = false; const y0 = e.clientY, grab = e.clientY - el.getBoundingClientRect().top;
+      const top0 = el.parentNode.offsetTop;
+      el.onpointermove = m => {
+        if (!moved && Math.abs(m.clientY - y0) < 6) return;
+        if (!moved) { moved = true; el.classList.add('drag'); el.classList.remove('sel'); sel = null; }
+        // which unlocked card is under the finger?
+        const mid = m.clientY - grab + el.offsetHeight / 2;
+        for (const other of cards()) {
+          if (other === el) continue;
+          const j = +other.dataset.i; if (locked(j)) continue;
+          const r = other.getBoundingClientRect();
+          if (mid > r.top + r.height * 0.25 && mid < r.bottom - r.height * 0.25 && ((j > cur && mid > r.top + r.height / 2) || (j < cur && mid < r.top + r.height / 2))) {
+            // swap the two list items in the page and in the order
+            const a = el.parentNode, b = other.parentNode, nb = b.nextSibling;
+            if (nb === a) list.insertBefore(a, b); else { list.insertBefore(b, a); list.insertBefore(a, nb); }
+            other.dataset.i = cur; el.dataset.i = j;
+            [S.order[cur], S.order[j]] = [S.order[j], S.order[cur]]; cur = j; break;
+          }
+        }
+        el.style.transform = `translateY(${m.clientY - y0 - (el.parentNode.offsetTop - top0)}px)`;
+      };
+      const end = () => {
+        el.onpointermove = el.onpointerup = el.onpointercancel = null;
+        if (moved) { save(); draw(); return; }
+        if (sel == null) { sel = i0; draw(); }
+        else if (sel === i0) { sel = null; draw(); }
+        else { swap(sel, i0); sel = null; draw(); }
+      };
+      el.onpointerup = end; el.onpointercancel = end;
+    };
+  });
+}
+start();
+</script>
+</body>
+</html>

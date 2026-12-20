@@ -20,7 +20,7 @@ All games run as static HTML, CSS, and vanilla JavaScript with zero build step â
 
 ## Lab
 
-Trial games on the home screen, kept apart from the 9 games' stats: three Events formats (`lab/bank`, `lab/place`, `lab/quiz`) and **Portraits** (`lab/portraits`): name 9 historical figures from public-domain portraits that start pixelated and sharpen with each miss. Portraits data is built by `tools/portraits/fetch.py` + `build.py` (rules in `build.py`); images are copied to `img/portraits/`, with author and licence in `data/portraits.js`.
+Trial games on the home screen, kept apart from the 9 games' stats: three Events formats (`lab/bank`, `lab/place`, `lab/quiz`) **Timeline** (`lab/timeline`): drag 7 moments of history (events, births and deaths from `data/history.js`) into order in 3 checks; and **Portraits** (`lab/portraits`): name 9 historical figures from public-domain portraits that start pixelated and sharpen with each miss. Portraits data is built by `tools/portraits/fetch.py` + `build.py` (rules in `build.py`); images are copied to `img/portraits/`, with author and licence in `data/portraits.js`.
 
 ## ChronoPass & Almanac
 

@@ -2,7 +2,7 @@
 //   npm i --no-save playwright && npx playwright install chromium && node tools/smoke.js
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), PORT = 8899;
-const ALL = ['/', '/figures/', '/events/', '/connections/', '/top10/', '/monuments/', '/customs/', '/chronicle/', '/impostor/', '/compass/', '/privacy/', '/lab/portraits/'];
+const ALL = ['/', '/figures/', '/events/', '/connections/', '/top10/', '/monuments/', '/customs/', '/chronicle/', '/impostor/', '/compass/', '/privacy/', '/lab/portraits/', '/lab/timeline/'];
 const PAGES = process.env.SMOKE_PAGES ? process.env.SMOKE_PAGES.split(',') : ALL;
 const DAYS = [0, 1, 7, 30, 60, 120];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
