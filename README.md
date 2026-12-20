@@ -4,7 +4,7 @@
 
 All games run as static HTML, CSS, and vanilla JavaScript with zero build step â€” ready to deploy on GitHub Pages.
 
-## The 10 Games
+## The 12 Games
 
 | Game | Folder | Summary |
 | --- | --- | --- |
@@ -18,10 +18,10 @@ All games run as static HTML, CSS, and vanilla JavaScript with zero build step â
 | **Impostor** | `impostor/` | 5 rounds of 6 historical figures: 5 true facts vs. 1 plausible myth |
 | **Time Compass** | `compass/` | Chronometer dial plotting earlier (left) and later (right) events by exact year offset |
 | **Portraits** | `portraits/` | Match 9 names to black-and-white portraits of famous people; each turns to colour when named (220 public-domain portraits) |
+| **Timeline** | `timeline/` | Drag 7 moments of history (events, births and deaths from `data/history.js`) into order; 3 checks, right cards lock |
+| **Events Quiz** | `quiz/` | 5 events, 3 multiple-choice questions each (when, who, what is true) |
 
-## Lab
-
-Trial games on the home screen, kept apart from the daily games' stats: three Events formats (`lab/bank`, `lab/place`, `lab/quiz`).
+Timeline and Events Quiz are one-page games built on `shared/simple.js` + `shared/simple.css` (saves in `htl-*` / `hqz-*`; `?day=` plays an archive day, `?solo` practice).
 
 Portraits data: `tools/portraits/fetch.py` + `build.py` pick the portraits (rules in `build.py`, images in `img/portraits/`, credits in `data/portraits.js`), then `tools/portraits/game.py` writes the game's file `portraits/portraits.js`.
 

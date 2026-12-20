@@ -35,7 +35,9 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
     { id: 'chronicle', first: '2026-12-05', arch: 'hch-arch', name: 'Chronicle', path: 'chronicle/', gate: '7', hint: 'Guess the event from its era dial' },
     { id: 'impostor', first: '2026-12-05', arch: 'him-arch', name: 'Impostor', path: 'impostor/', gate: '8', hint: 'Spot the historical lie' },
     { id: 'compass', first: '2026-12-05', arch: 'htc-arch', name: 'Time Compass', path: 'compass/', gate: '9', hint: 'Triangulate the event by years' },
-    { id: 'portraits', first: '2026-12-05', arch: 'hpo-arch', name: 'Portraits', path: 'portraits/', gate: '10', hint: 'Match each name to its portrait' }
+    { id: 'portraits', first: '2026-12-05', arch: 'hpo-arch', name: 'Portraits', path: 'portraits/', gate: '10', hint: 'Match each name to its portrait' },
+    { id: 'timeline', first: '2026-12-05', arch: 'htl-arch', name: 'Timeline', path: 'timeline/', gate: '11', hint: 'Put 7 moments of history in order' },
+    { id: 'quiz', first: '2026-12-05', arch: 'hqz-arch', name: 'Events Quiz', path: 'quiz/', gate: '12', hint: '5 events, 3 questions each' }
   ];
   const ARCH_FROM = '2026-12-05';
   const archNo = n => typeof n === 'string' && !/^\d+$/.test(n) ? n : '#' + n;
@@ -101,7 +103,8 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
   };
 
   /* ---------- today's result per game ---------- */
-  const BOARD9 = { monuments: 'hmw', portraits: 'hpo' };  // the 3x3 photo-board games and their storage prefix
+  const BOARD9 = { monuments: 'hmw', portraits: 'hpo' };
+  const SIMPLE = { timeline: 'htl', quiz: 'hqz' };  // one-page games (shared/simple.js): the years are saved with the result  // the 3x3 photo-board games and their storage prefix
   function result(id, k) {
     k = k || dayKey();
     if (id === 'figures' || id === 'events') {
@@ -123,6 +126,10 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
       const P = BOARD9[id], d = json(P + '-daily'); if (!(d && d.date === k && d.over)) return { done: false };
       const day = (json(P + '-hist') || {})[k] || {}, v = Object.values(day).filter(x => typeof x === 'number');
       return { done: true, label: v.length ? Math.max(...v) + '/9' : 'Done' };
+    }
+    if (SIMPLE[id]) {
+      const d = json(SIMPLE[id] + '-daily'); if (!(d && d.date === k && d.S && d.S.over)) return { done: false };
+      return { done: true, label: d.S.label || 'Done' };
     }
     if (id === 'customs') {
       const d = json('hcu-daily'); if (!(d && d.date === k && d.over && d.S)) return { done: false };
@@ -146,7 +153,8 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
 
   const HIST = {
     figures: 'hf-hist', events: 'he-hist', connections: 'hcx-hist', top10: 'ht10-hist',
-    monuments: 'hmw-hist', customs: 'hcu-hist', chronicle: 'hch-hist', impostor: 'him-hist', compass: 'htc-hist', portraits: 'hpo-hist'
+    monuments: 'hmw-hist', customs: 'hcu-hist', chronicle: 'hch-hist', impostor: 'him-hist', compass: 'htc-hist', portraits: 'hpo-hist',
+    timeline: 'htl-hist', quiz: 'hqz-hist'
   };
   function tried(id, d) {
     if (!d) return true;
@@ -255,7 +263,7 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
 
   /* ---------- Time-traveler levels & daily years ---------- */
   const LEVELS = [['Observer', 0], ['Chronicler', 2000], ['Archivist', 7500], ['Timewalker', 20000], ['Historian', 50000], ['Sage', 100000], ['Immortal', 250000]];
-  const ALL5 = 50, ALLN = GAMES.filter(g => !g.soon).length, ALLW = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][ALLN] || String(ALLN);
+  const ALL5 = 50, ALLN = GAMES.filter(g => !g.soon).length, ALLW = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][ALLN] || String(ALLN);
 
   function ledger() {
     const L = {}, add = (d, id, mi) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) (L[d] = L[d] || {})[id] = mi; };
@@ -277,6 +285,7 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
     const ch = json('hch-hist') || {}; for (const d in ch) if (ch[d]) add(d, 'chronicle', KM.cl3(ch[d].r, ch[d].p));
     const im = json('him-hist') || {}; for (const d in im) if (im[d]) add(d, 'impostor', KM.imp(im[d].r, im[d].p));
     const cm = json('htc-hist') || {}; for (const d in cm) if (cm[d]) add(d, 'compass', KM.cl3(cm[d].r, cm[d].p));
+    for (const id in SIMPLE) { const h = json(SIMPLE[id] + '-hist') || {}; for (const d in h) if (h[d]) add(d, id, Math.max(0, Math.round(+h[d].p || 0))); }
 
     GAMES.forEach(g => {
       const f = ARL[g.id], a = f && g.arch && json(g.arch);
@@ -297,6 +306,8 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
     top10: [() => 'lb/top10', S => ({ s: (S.found || []).length, m: (S.wrong || []).length })],
     monuments: [S => 'lb/mon-' + (S.diff || 'normal'), S => ({ s: rightN(S), m: triesN(S) })],
     portraits: [S => 'lb/por-' + (S.diff || 'normal'), S => ({ s: rightN(S), m: triesN(S) })],
+    timeline: [() => 'lb/timeline', S => ({ p: +S.yrs || 0 })],
+    quiz: [() => 'lb/quiz', S => ({ p: +S.yrs || 0 })],
     customs: [() => 'lb/customs', clRow],
     chronicle: [() => 'lb/chronicle', clRow],
     impostor: [() => 'lb/impostor', S => ({ x3: x3Of(S), s: qsOf(S).reduce((n, q) => n + impRound(q), 0), r: rightN(S), m: qsOf(S).filter(q => q.st === 'wrong' && q.pick).length })],
@@ -307,6 +318,7 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
     if (id === 'connections') return cxPts(r.s, r.m, r.h, d);
     if (id === 'top10') return KM.top10(r.s, r.m);
     if (id === 'monuments' || id === 'portraits') return KM.sil(r.s, r.m);
+    if (SIMPLE[id]) return Math.max(0, Math.round(+r.p || 0));
     if (id === 'impostor') return KM.imp(r.r, r.s, d, r.x3);
     return KM.cl3(r.r, r.s, d, r.x3, 5);
   }
@@ -518,7 +530,7 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
   }
 
   const MG_CSS = '.mg-body{fill:#F07884}.mg-deep{fill:#D85C69}.mg-neck{stroke:#F07884;fill:none}.mg-leg{stroke:#D85C69;fill:none}.mg-beak{fill:#F6F1E4}.mg-tip{fill:#16202F}.mg-eye{fill:#16202F}.mg-eyel{stroke:#16202F;fill:none}.mg-pass{fill:#24365F}.mg-gold{fill:none;stroke:#D4AD4B}.mg-strap{stroke:#5A3E28;fill:none}.mg-lens{fill:#7FA2F0;stroke:#D4AD4B}';
-  const DCOL = { figures: '#F07884', events: '#D4AD4B', connections: '#7FA2F0', top10: '#5FC28F', monuments: '#A98BE0', customs: '#E39A5C', chronicle: '#5CC2C2', impostor: '#E58BC8', compass: '#B5D46A', portraits: '#9FB4C8' };
+  const DCOL = { figures: '#F07884', events: '#D4AD4B', connections: '#7FA2F0', top10: '#5FC28F', monuments: '#A98BE0', customs: '#E39A5C', chronicle: '#5CC2C2', impostor: '#E58BC8', compass: '#B5D46A', portraits: '#9FB4C8', timeline: '#7FA2F0', quiz: '#C9A23E' };
   function dayInfo(k) {
     k = k || dayKey(); const day = ledger()[k] || {}, g = live(); let st = 0; try { st = streak(); } catch (e) {}
     return { k, km: dayTotal(day), st, games: g.map(x => ({ id: x.id, name: x.name, km: day[x.id] })), all: g.every(x => day[x.id] != null) };
@@ -665,9 +677,9 @@ window.EUT = s => String(s).replace(/(\d),(?=\d{3}(?!\d))/g, '$1\u0001').replace
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('gm-window')) { e.stopPropagation(); closeWindow(); } }, true);
 
   /* ---------- ChronoPass ---------- */
-  const GCOL = { figures: '#7FA2F0', events: '#5FC28F', connections: '#D4AD4B', top10: '#A98BE0', monuments: '#C99B78', customs: '#F07884', chronicle: '#6FC7C7', impostor: '#E58FC0', compass: '#B5D46A', portraits: '#D98FA6' };
-  const SHORT = { figures: 'FIGS', events: 'EVNT', connections: 'CONN', top10: 'TOP10', monuments: 'MONU', customs: 'DESK', chronicle: 'CHRN', impostor: 'IMP', compass: 'TIME', portraits: 'PORT' };
-  const GORDER = [['figures', 'Figures'], ['events', 'Events'], ['top10', 'Top 10'], ['monuments', 'Monuments'], ['customs', 'Time Desk'], ['chronicle', 'Chronicle'], ['impostor', 'Impostor'], ['compass', 'Time Compass'], ['portraits', 'Portraits']];
+  const GCOL = { figures: '#7FA2F0', events: '#5FC28F', connections: '#D4AD4B', top10: '#A98BE0', monuments: '#C99B78', customs: '#F07884', chronicle: '#6FC7C7', impostor: '#E58FC0', compass: '#B5D46A', portraits: '#D98FA6', timeline: '#8FB0F2', quiz: '#D4B65A' };
+  const SHORT = { figures: 'FIGS', events: 'EVNT', connections: 'CONN', top10: 'TOP10', monuments: 'MONU', customs: 'DESK', chronicle: 'CHRN', impostor: 'IMP', compass: 'TIME', portraits: 'PORT', timeline: 'LINE', quiz: 'QUIZ' };
+  const GORDER = [['figures', 'Figures'], ['events', 'Events'], ['top10', 'Top 10'], ['monuments', 'Monuments'], ['customs', 'Time Desk'], ['chronicle', 'Chronicle'], ['impostor', 'Impostor'], ['compass', 'Time Compass'], ['portraits', 'Portraits'], ['timeline', 'Timeline'], ['quiz', 'Events Quiz']];
   const CONT = [['all', 'All'], ['ANC', 'Ancient'], ['CLA', 'Classical'], ['MED', 'Medieval'], ['EAR', 'Early Mod.'], ['MOD', 'Modern'], ['CON', 'Contemp.']];
   const inCont = (c, k) => k === 'all' || c.r === k;
   let gpCont = 'all', gpAll = false;

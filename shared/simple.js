@@ -1,9 +1,15 @@
-// Histomingo Events lab: three trial formats for Events (Bank, Place, Quiz).
-// Héctor (2026-12-13) asked for all three so he can compare them; they sit in their own
-// "Events lab" row on the home screen and keep their own results, apart from the 9 games.
+// Shared helpers for the small one-page games (Timeline, Events Quiz): seeded random, saves,
+// the day being played (today, an archive day from ?day=, or practice from ?solo) and the result
+// that the home page and ChronoPass read (<prefix>-daily, <prefix>-hist, <prefix>-arch in localStorage).
 const LAB = (() => {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
-  const dayKey = () => (window.Histomingo && Histomingo.dayKey) ? Histomingo.dayKey() : new Date().toISOString().slice(0, 10);
+  const today = (window.Histomingo && Histomingo.dayKey) ? Histomingo.dayKey() : new Date().toISOString().slice(0, 10);
+  const Q = new URLSearchParams(location.search), askDay = Q.get('day');
+  const FIRST = '2026-12-05';
+  // archive day from the home page's Archive screen; anything else plays today
+  const day = askDay && /^\d{4}-\d{2}-\d{2}$/.test(askDay) && askDay < today && askDay >= FIRST ? askDay : today;
+  const startMode = Q.has('solo') ? 'practice' : day !== today ? 'archive' : 'daily';
+  const dayKey = () => day;
   function seedOf(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; }
   function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   const shuffle = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -47,19 +53,35 @@ const LAB = (() => {
     for (let i = 0; i < cells.length; i++) if (!tryCell(i, new Set())) return null;
     const out = Array(cells.length); own.forEach((i, c) => out[i] = c); return out;
   }
-  const dayLabel = () => new Date(dayKey() + 'T12:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const dayLabel = () => new Date(day + 'T12:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const yearText = e => (e.ap ? 'c. ' : '') + fmtYear(e.y);
 
   // page chrome
   function head(title, sub) {
-    return `<header class="top"><h1 class="brand" onclick="location.href='../../'">${title}</h1><span class="coord">${esc(sub)}</span></header>`;
+    return `<header class="top"><h1 class="brand" onclick="location.href='../'">${title}</h1><span class="coord">${esc(sub)}</span></header>`;
   }
-  const homeLink = () => `<a class="ghost" href="../../" style="text-decoration:none;text-align:center">Back to Histomingo</a>`;
-  function done(id, label) { const r = load('hlab-res', {}); r[id] = { d: dayKey(), l: label }; store('hlab-res', r); }
+  const homeLink = () => `<a class="ghost" href="../" style="text-decoration:none;text-align:center">Back to Histomingo</a>`;
+  // saved game for the day: daily in <P>-daily {date, S}, archive days in <P>-arch {day: S}
+  function loadGame(P, mode) {
+    if (mode === 'daily') { const d = load(P + '-daily', null); return d && d.date === day ? d.S : null; }
+    if (mode === 'archive') return (load(P + '-arch', {}) || {})[day] || null;
+    return null;
+  }
+  function saveGame(P, mode, S) {
+    if (mode === 'daily') store(P + '-daily', { date: day, S, over: !!S.over });
+    else if (mode === 'archive') { const a = load(P + '-arch', {}); a[day] = S; store(P + '-arch', a); }
+  }
+  // a finished day: S.yrs and S.label go with the save; the daily also logs <P>-hist {day: {p, r, m}}
+  function finish(P, mode, S, yrs, label, r, m) {
+    S.over = true; S.yrs = yrs; S.label = label;
+    if (mode === 'archive' && !S.pd) S.pd = today;
+    if (mode === 'daily') { const h = load(P + '-hist', {}); if (!h[day]) { h[day] = { p: yrs, r, m }; store(P + '-hist', h); } }
+  }
   function toast(msg, kind) {
     let t = document.getElementById('labtoast'); if (!t) { t = document.createElement('div'); t.id = 'labtoast'; document.body.appendChild(t); }
     t.className = 'toast ' + (kind || ''); t.textContent = msg; t.hidden = false;
     clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 1800);
   }
-  return { esc, dayKey, dayLabel, seedOf, rngFrom, shuffle, load, store, CATS, EV, byCode, fits, matching, yearText, head, homeLink, done, toast };
+  const subTitle = mode => mode === 'practice' ? 'Practice' : (mode === 'archive' ? 'Archive · ' : 'Daily · ') + dayLabel();
+  return { esc, today, day, startMode, dayKey, dayLabel, subTitle, seedOf, rngFrom, shuffle, load, store, CATS, EV, byCode, fits, matching, yearText, head, homeLink, loadGame, saveGame, finish, toast };
 })();

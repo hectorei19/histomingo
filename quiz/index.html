@@ -5,22 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <style>body{margin:0}[hidden]{display:none!important}</style>
-<title>Events Quiz · Events lab · Histomingo</title>
-<meta name="robots" content="noindex">
+<title>Events Quiz · Histomingo</title>
 <meta name="theme-color" content="#151E30">
-<link rel="icon" href="../../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
-<script src="../../brand/mingo.js?v=2026122001"></script>
+<link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<script src="../brand/mingo.js?v=2026122002"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="../../shared/style.css?v=2026121801">
-<link rel="stylesheet" href="../../brand/histomingo.css?v=2026121801">
-<link rel="stylesheet" href="../lab.css?v=2026121302">
+<link rel="stylesheet" href="../shared/style.css?v=2026121801">
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026121801">
+<link rel="stylesheet" href="../shared/simple.css?v=2026122001">
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="../../data/history.js?v=2026121301"></script>
-<script src="../lab.js?v=2026121301"></script>
+<script src="../data/history.js?v=2026121301"></script>
+<script src="../shared/simple.js?v=2026122001"></script>
 <script>
 const { esc, EV, byCode, rngFrom, seedOf, shuffle, load, store } = LAB;
 const PER = 5, ORDER = ['when', 'who', 'what'];
@@ -61,27 +60,29 @@ function makeGame(seed, daily) {
   else evs = shuffle(POOL, r).slice(0, PER);
   return { qs: evs.map(e => makeQ(e, r)), cur: 0, over: false };
 }
-const today = LAB.dayKey(), KEY = 'hlab-quiz';
-let practice = false, S = null;
+const P = 'hqz';
+let mode = LAB.startMode, S = null;
+const practice = () => mode === 'practice';
 function start() {
-  const saved = load(KEY, null);
-  S = saved && saved.date === today && !practice ? saved.S : makeGame(practice ? 'p' + Math.random() : 'lab-quiz-' + today, !practice);
+  S = LAB.loadGame(P, mode) || makeGame(practice() ? 'p' + Math.random() : 'lab-quiz-' + LAB.day, !practice());
   draw();
 }
-function save() { if (!practice) store(KEY, { date: today, S }); }
+function save() { LAB.saveGame(P, mode, S); }
 const score = () => S.qs.reduce((n, q) => n + ORDER.filter(k => q.a[k] != null && q[k].o[q.a[k]].ok).length, 0);
+// years for ChronoPass: 100 for all 15 right, scaled down for fewer
+const yrsOf = () => Math.round(score() * 100 / 15);
 function answer(k, i) {
   const q = S.qs[S.cur]; if (q.a[k] != null) return; q.a[k] = i;
-  if (ORDER.every(x => q.a[x] != null) && S.cur === PER - 1) { S.over = true; if (!practice) LAB.done('quiz', score() + '/15'); }
+  if (ORDER.every(x => q.a[x] != null) && S.cur === PER - 1) LAB.finish(P, mode, S, yrsOf(), score() + '/15', score(), PER * 3 - score());
   save(); draw();
 }
 function draw() {
   const app = document.getElementById('app');
-  let h = LAB.head('Events <span>Quiz</span>', practice ? 'Practice' : 'Daily · ' + LAB.dayLabel());
-  h += `<p class="hint">5 events, 3 questions each: when, who, and what is true about it. <span class="lab-tag">LAB</span></p>`;
+  let h = LAB.head('Events <span>Quiz</span>', LAB.subTitle(mode));
+  h += `<p class="hint">5 events, 3 questions each: when, who, and what is true about it.</p>`;
   h += '<div class="dots">' + S.qs.flatMap((q, n) => ORDER.map(k => `<i class="${q.a[k] == null ? (n === S.cur ? 'cur' : '') : q[k].o[q.a[k]].ok ? 'ok' : 'bad'}"></i>`)).join('') + `</div>`;
   if (S.over && S.cur === PER) {
-    h += `<section class="panel result"><b class="big">${score()}/15</b><span>${score() >= 13 ? 'Historian level.' : score() >= 9 ? 'Well travelled.' : 'Keep exploring.'}</span>
+    h += `<section class="panel result"><b class="big">${score()}/15</b>${practice() ? '' : `<span class="label">+${yrsOf()} yrs</span>`}<span>${score() >= 13 ? 'Historian level.' : score() >= 9 ? 'Well travelled.' : 'Keep exploring.'}</span>
       <div class="rowbtns"><button class="ghost" id="again">Practice quiz</button>${LAB.homeLink()}</div></section>`;
   } else {
     const q = S.qs[S.cur], e = byCode[q.c], all = ORDER.every(k => q.a[k] != null);
@@ -92,13 +93,13 @@ function draw() {
     }
     if (all) h += `<p class="ctx">${esc(e.hint)}. ${esc(e.where)}, ${esc(LAB.yearText(e))}.</p><button class="primary" id="next">${S.cur === PER - 1 ? 'See result' : 'Next event'}</button>`;
     h += '</section>';
-    h += `<div class="rowbtns">${practice ? '<button class="ghost" id="daily">Back to daily</button>' : '<button class="ghost" id="again">Practice quiz</button>'}${LAB.homeLink()}</div>`;
+    h += `<div class="rowbtns">${practice() ? '<button class="ghost" id="daily">Back to daily</button>' : '<button class="ghost" id="again">Practice quiz</button>'}${LAB.homeLink()}</div>`;
   }
   app.innerHTML = h;
   app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => answer(b.dataset.k, +b.dataset.i));
   const nx = document.getElementById('next'); if (nx) nx.onclick = () => { S.cur++; save(); draw(); window.scrollTo(0, 0); };
-  const ag = document.getElementById('again'); if (ag) ag.onclick = () => { practice = true; start(); };
-  const dl = document.getElementById('daily'); if (dl) dl.onclick = () => { practice = false; start(); };
+  const ag = document.getElementById('again'); if (ag) ag.onclick = () => { mode = 'practice'; start(); };
+  const dl = document.getElementById('daily'); if (dl) dl.onclick = () => { mode = LAB.day === LAB.today ? 'daily' : 'archive'; start(); };
 }
 start();
 </script>

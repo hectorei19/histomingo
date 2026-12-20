@@ -5,17 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <style>body{margin:0}[hidden]{display:none!important}</style>
-<title>Timeline · Lab · Histomingo</title>
-<meta name="robots" content="noindex">
+<title>Timeline · Histomingo</title>
 <meta name="theme-color" content="#151E30">
-<link rel="icon" href="../../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
-<script src="../../brand/mingo.js?v=2026121901"></script>
+<link rel="icon" href="../brand/icons/favicon.svg?v=2026120501" type="image/svg+xml">
+<script src="../brand/mingo.js?v=2026122002"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="../../shared/style.css?v=2026121801">
-<link rel="stylesheet" href="../../brand/histomingo.css?v=2026121801">
-<link rel="stylesheet" href="../lab.css?v=2026121302">
+<link rel="stylesheet" href="../shared/style.css?v=2026121801">
+<link rel="stylesheet" href="../brand/histomingo.css?v=2026121801">
+<link rel="stylesheet" href="../shared/simple.css?v=2026122001">
 <style>
 .tl-end{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--gold);margin:2px 0}
 .tl{position:relative;list-style:none;margin:0;padding:0 0 0 26px;display:flex;flex-direction:column;gap:8px;touch-action:pan-y}
@@ -45,10 +44,10 @@
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="../../data/history.js?v=2026121301"></script>
-<script src="../lab.js?v=2026121301"></script>
+<script src="../data/history.js?v=2026121301"></script>
+<script src="../shared/simple.js?v=2026122001"></script>
 <script>
-/* Timeline (lab): put 7 moments of history in order, oldest at the top. 3 checks a day.
+/* Timeline: put 7 moments of history in order, oldest at the top. 3 checks a day.
    After each check the cards already in the right place turn green, show their year and stay put.
    Moments: the dated EVENTS (no "c." years) and the birth and death years of the FIGURES with exact dates,
    all from data/history.js. Each day's 7 come from a stretch of ~36 neighbouring moments, so they are close in time. */
@@ -91,14 +90,16 @@ function pick(r) {
 const fresh = order => ({ order, lock: [], tries: 0, over: false, won: false });
 const right = () => S.order.slice().sort((a, b) => byId[a].y - byId[b].y);
 
-const today = LAB.dayKey(), KEY = 'hlab-timeline';
-let practice = false, S = null, sel = null;
+const P = 'htl';
+let mode = LAB.startMode, S = null, sel = null;
+const practice = () => mode === 'practice';
 function start() {
-  const saved = load(KEY, null);
-  S = saved && saved.date === today && !practice ? saved.S : fresh(pick(rngFrom(seedOf(practice ? 'p' + Math.random() : 'lab-timeline-' + today))));
+  S = LAB.loadGame(P, mode) || fresh(pick(rngFrom(seedOf(practice() ? 'p' + Math.random() : 'lab-timeline-' + LAB.day))));
   sel = null; draw();
 }
-function save() { if (!practice) store(KEY, { date: today, S }); }
+function save() { LAB.saveGame(P, mode, S); }
+// years for ChronoPass: 100 / 70 / 40 for all 7 at the 1st / 2nd / 3rd check, else 5 per card in place
+const yrsOf = () => S.won ? [100, 70, 40][S.tries - 1] : 5 * S.lock.length;
 
 function check() {
   if (S.over) return;
@@ -108,7 +109,7 @@ function check() {
   if (n === PER) { S.won = true; S.over = true; LAB.toast('All in order!', 'good'); }
   else if (S.tries >= TRIES) { S.over = true; LAB.toast(n + ' of ' + PER + ' in place.', 'bad'); }
   else LAB.toast(n + ' of ' + PER + ' in the right place.', n ? '' : 'bad');
-  if (S.over && !practice) LAB.done('timeline', S.won ? S.tries + '/' + TRIES : 'X/' + TRIES);
+  if (S.over) LAB.finish(P, mode, S, yrsOf(), S.won ? S.tries + '/' + TRIES : 'X/' + TRIES, n, S.tries);
   sel = null; save(); draw();
 }
 const locked = i => S.over || S.lock.includes(i);
@@ -122,18 +123,18 @@ function cardHTML(id, i) {
 }
 function draw() {
   const app = document.getElementById('app');
-  let h = LAB.head('Timeline', practice ? 'Practice' : 'Daily · ' + LAB.dayLabel());
-  h += `<p class="hint">Drag the cards into order, oldest at the top. ${TRIES} checks: cards in the right place turn green and stay. <span class="lab-tag">LAB</span></p>`;
+  let h = LAB.head('Timeline', LAB.subTitle(mode));
+  h += `<p class="hint">Drag the cards into order, oldest at the top. ${TRIES} checks: cards in the right place turn green and stay.</p>`;
   if (S.over) {
     const ok = right();
-    h += `<section class="panel result"><b class="big">${S.won ? S.tries + '/' + TRIES : S.lock.length + '/' + PER}</b><span>${S.won ? 'All ' + PER + ' in order' + (S.tries === 1 ? ' at the first try!' : ' in ' + S.tries + ' checks.') : S.lock.length + ' of ' + PER + ' in the right place. The right order:'}</span>
+    h += `<section class="panel result"><b class="big">${S.won ? S.tries + '/' + TRIES : S.lock.length + '/' + PER}</b>${practice() ? '' : `<span class="label">+${yrsOf()} yrs</span>`}<span>${S.won ? 'All ' + PER + ' in order' + (S.tries === 1 ? ' at the first try!' : ' in ' + S.tries + ' checks.') : S.lock.length + ' of ' + PER + ' in the right place. The right order:'}</span>
       ${S.won ? '' : `<ul class="plist">${ok.map(id => `<li class="ok"><b>${esc(byId[id].n)}</b> <span>${esc(fmtYear(byId[id].y))}</span></li>`).join('')}</ul>`}</section>`;
   } else {
     h += `<div class="tries">${Array.from({ length: TRIES }, (_, i) => `<i class="${i < S.tries ? 'off' : ''}"></i>`).join('')}<span>${TRIES - S.tries} check${TRIES - S.tries === 1 ? '' : 's'} left</span></div>`;
   }
   h += `<div class="tl-end">OLDEST</div><ul class="tl" id="tl">${S.order.map(cardHTML).join('')}</ul><div class="tl-end">NEWEST</div>`;
   if (!S.over) h += `<button class="primary" id="check">Check order</button>`;
-  h += `<div class="rowbtns">${practice ? '<button class="ghost" id="daily">Back to daily</button>' : '<button class="ghost" id="again">Practice set</button>'}${LAB.homeLink()}</div>`;
+  h += `<div class="rowbtns">${practice() ? '<button class="ghost" id="daily">Back to daily</button>' : '<button class="ghost" id="again">Practice set</button>'}${LAB.homeLink()}</div>`;
   app.innerHTML = h; bind();
 }
 
@@ -141,8 +142,8 @@ function draw() {
 function bind() {
   const $ = id => document.getElementById(id), list = $('tl');
   if ($('check')) $('check').onclick = check;
-  if ($('again')) $('again').onclick = () => { practice = true; start(); };
-  if ($('daily')) $('daily').onclick = () => { practice = false; start(); };
+  if ($('again')) $('again').onclick = () => { mode = 'practice'; start(); };
+  if ($('daily')) $('daily').onclick = () => { mode = LAB.day === LAB.today ? 'daily' : 'archive'; start(); };
   if (S.over) return;
   const cards = () => [...list.querySelectorAll('.ev')];
   list.querySelectorAll('.ev').forEach(el => {
