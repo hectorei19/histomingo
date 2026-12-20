@@ -11,7 +11,7 @@ function msToNextDay() { const p = Histomingo.madridParts(Date.now()); return (2
 const nextIn = () => { const ms = msToNextDay(); return `${Math.floor(ms / 36e5)} h ${Math.floor(ms % 36e5 / 6e4)} min`; };
 function seedOf(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; }
 function load(k, def) { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? def : v; } catch (e) { return def; } }
-function store(k, v) { if (TESTDAY && k !== 'hcx-free' && k !== 'ht10-free' && k !== 'hmw-train') return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function store(k, v) { if (TESTDAY && k !== 'hcx-free' && k !== 'ht10-free' && k !== 'hmw-train' && k !== 'hpo-train') return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function streakOf(hist) {
   const day = k => Math.round(Date.parse(k + 'T12:00Z') / 864e5), set = new Set(Object.keys(hist).map(day));
   let d = set.has(day(todayKey())) ? day(todayKey()) : day(todayKey()) - 1, n = 0; while (set.has(d)) { n++; d--; } return n;

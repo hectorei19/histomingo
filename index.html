@@ -20,8 +20,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&family=Public+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap">
 <link rel="stylesheet" href="brand/histomingo.css?v=2026121801">
 <script src="brand/firebase-config.js?v=2026120501"></script>
-<script src="brand/mingo.js?v=2026121901"></script>
-<script src="brand/account.js?v=2026121801"></script>
+<script src="brand/mingo.js?v=2026122001"></script>
+<script src="brand/account.js?v=2026122001"></script>
 <script src="brand/party.js?v=2026120501"></script>
 <style>
 .app{max-width:460px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:max(16px,env(safe-area-inset-top,0px)) calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
@@ -47,8 +47,6 @@ button.gm-home{background:none;border:0;font:inherit;cursor:pointer}
 .tile.ctr svg{margin:0 -4px 4px}
 .tiles.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .c3 li{container-type:inline-size}
-#labgames{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#labgames .tile.ctr small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15}
 .c3 .tile{padding:8cqw 7cqw;border-radius:14px;gap:2.5cqw}
 .c3 .tile .tt{font-size:8.4cqw;letter-spacing:0;gap:2cqw}
 .c3 .tile.ctr svg{margin:1cqw 0 1.5cqw}
@@ -142,7 +140,7 @@ footer .links i{font-style:normal}
     <div class="hrow" id="todayhead"><span class="hmingo"></span><div class="gm-head"><span class="gm-lab" id="dep">Today</span><h2>Today's itinerary</h2></div><button class="mypass" id="mypass" type="button" aria-label="Open my ChronoPass"></button></div>
     <div class="pkhead" id="pkhead" hidden></div>
     <ul class="tiles c3" id="games"></ul>
-    <section class="lab" id="lab" hidden aria-label="Lab"><h2 class="labh">Lab <small>Trial games: three formats for Events, and Portraits. Try them and pick.</small></h2><ul class="tiles c3" id="labgames"></ul></section>
+    <section class="lab" id="lab" hidden aria-label="Events lab"><h2 class="labh">Events lab <small>Three trial formats for Events. Try them and pick one.</small></h2><ul class="tiles c3" id="labgames"></ul></section>
     <section id="party" aria-label="With friends room" hidden></section>
     <div class="two" id="two">
       <button type="button" data-mode="practice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Practice<small>Unlimited games</small></button>
@@ -174,7 +172,8 @@ const LOOK = {
   customs: { c: '#E39A5C', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="5" y="1" width="20" height="28" rx="3" fill="#16202F"/><circle cx="15" cy="12" r="5.5" fill="none" stroke="#E39A5C" stroke-width="1.6"/><path d="M15 8.5 V12 L17.5 13.5" fill="none" stroke="#E39A5C" stroke-width="1.4" stroke-linecap="round"/><path d="M10 23h10" stroke="#E39A5C" stroke-width="1.6" stroke-linecap="round"/></svg>' },
   chronicle: { c: '#5CC2C2', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#16202F"/><path d="M15 15V2A13 13 0 0 1 27.4 19Z" fill="#16202F" stroke="#5CC2C2" stroke-width="1.4" stroke-linejoin="round" transform="translate(1.2 -1.2)"/><path d="M15 15L27.4 19A13 13 0 0 1 6 24.4Z" fill="#16202F" opacity=".55"/></svg>' },
   impostor: { c: '#E58BC8', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#16202F"><path d="M8.5 12.5L10 4.6Q15 2.6 20 4.6L21.5 12.5Z"/><ellipse cx="15" cy="13" rx="13.5" ry="2.4"/><circle cx="10" cy="20.5" r="4.2"/><circle cx="20" cy="20.5" r="4.2"/></g><path d="M9.3 10.4H20.7" stroke="#E58BC8" stroke-width="1.4"/><path d="M13.6 20Q15 18.6 16.4 20" fill="none" stroke="#16202F" stroke-width="1.4"/></svg>' },
-  compass: { c: '#B5D46A', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="#16202F"/><circle cx="15" cy="15" r="10" fill="none" stroke="#B5D46A" stroke-width="1" opacity=".6"/><path d="M15 5 V15 L21 18" fill="none" stroke="#B5D46A" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="2" fill="#B5D46A"/></svg>' }
+  compass: { c: '#B5D46A', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="#16202F"/><circle cx="15" cy="15" r="10" fill="none" stroke="#B5D46A" stroke-width="1" opacity=".6"/><path d="M15 5 V15 L21 18" fill="none" stroke="#B5D46A" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="2" fill="#B5D46A"/></svg>' },
+  portraits: { c: '#9FB4C8', ctr: 1, svg: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="3" y="1.5" width="24" height="27" rx="2.5" fill="none" stroke="#16202F" stroke-width="2.6"/><circle cx="15" cy="11.5" r="4.8" fill="#16202F"/><path d="M7 25.5c1.1-5.3 4.6-7.6 8-7.6s6.9 2.3 8 7.6z" fill="#16202F"/></svg>' }
 };
 const look = id => LOOK[id] || { c: '#9AA6B6', svg: '' };
 const LEVELS = G.LEVELS, ALL5 = G.ALL5, level = G.level, geo = G.geo;
@@ -188,14 +187,14 @@ function rightOf(id) {
   }
   if (id === 'connections') { const d = json('hcx-daily') || {}, s = d.S || {}; return (s.won ? 4 : (s.found || []).length) + '/4'; }
   if (id === 'top10') { const d = json('ht10-daily') || {}; return ((d.S && d.S.found) || []).length + '/10'; }
-  if (id === 'monuments') { const day = (json('hmw-hist') || {})[k] || {}, v = Object.values(day).filter(x => typeof x === 'number'); return v.length ? Math.max(...v) + '/9' : ''; }
+  if (id === 'monuments' || id === 'portraits') { const day = (json(id === 'monuments' ? 'hmw-hist' : 'hpo-hist') || {})[k] || {}, v = Object.values(day).filter(x => typeof x === 'number'); return v.length ? Math.max(...v) + '/9' : ''; }
   const key = { customs: 'hcu-daily', chronicle: 'hch-daily', impostor: 'him-daily', compass: 'htc-daily' }[id];
   return key ? q(json(key)) : '';
 }
 function doneLine(id, label) { if (G.tried && !G.tried(id, G.dayKey())) return 'Gave up'; const r = rightOf(id); return r ? 'Right · ' + r : esc(label); }
 const HINT3 = {
   figures: 'Fill a figure grid', events: 'Fill an event grid', connections: 'Find 4 groups', top10: 'Name the top 10',
-  monuments: 'Guess the wonder', customs: 'Guess from clues', chronicle: 'Date the event', impostor: 'Spot the lie', compass: 'Triangulate by years'
+  monuments: 'Guess the wonder', customs: 'Guess from clues', chronicle: 'Date the event', impostor: 'Spot the lie', compass: 'Triangulate by years', portraits: 'Name the faces'
 };
 
 let MODE = 'today'; const SCREENS = ['practice', 'friends', 'archive'];
@@ -215,7 +214,7 @@ const livesHTML = lv => '<div class="pklives"><div class="seg" role="group" aria
   [['5', '5 lives'], ['unl', 'Unlimited']].map(([v, l]) => '<button type="button" data-lives="' + v + '" aria-pressed="' + (v === lv) + '">' + l + '</button>').join('') + '</div></div>';
 const PKHEAD = {
   practice: ['Practice', 'Play as much as you like. Unlimited random history puzzles.'],
-  friends: ['With friends', 'One room, all 9 games. 2 to 6 players (requires Firebase config).'],
+  friends: ['With friends', 'One room, all 10 games. 2 to 6 players (requires Firebase config).'],
   archive: ['Archive', 'Play the days you missed. One try each. Years count for that day.']
 };
 
@@ -302,14 +301,12 @@ function myPassHTML(P) {
 const LAB_GAMES = [
   { id: 'bank', name: 'Events Bank', hint: 'Pick events from a bank of 40', c: '#D4AD4B' },
   { id: 'place', name: 'Events Place', hint: 'Place 20 cards: 4 are decoys', c: '#E3B95C' },
-  { id: 'quiz', name: 'Events Quiz', hint: '5 events, 3 questions each', c: '#C9A23E' },
-  { id: 'portraits', name: 'Portraits', hint: 'Name 9 faces from history', c: '#E8A0B4' }
+  { id: 'quiz', name: 'Events Quiz', hint: '5 events, 3 questions each', c: '#C9A23E' }
 ];
 const LAB_ICON = {
   bank: look('events').svg,
   place: '<svg viewBox="0 0 30 30" aria-hidden="true"><g fill="#16202F"><rect x="1" y="3" width="12" height="16" rx="2" opacity=".35"/><rect x="9" y="7" width="12" height="16" rx="2" opacity=".6"/><rect x="17" y="11" width="12" height="16" rx="2"/></g></svg>',
-  quiz: '<svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#16202F" stroke-width="3" stroke-linecap="round"><path d="M10 10a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V19"/></g><circle cx="15" cy="25" r="2" fill="#16202F"/></svg>',
-  portraits: '<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="2" width="24" height="26" rx="2" fill="none" stroke="#16202F" stroke-width="2.4"/><circle cx="15" cy="12" r="4.5" fill="#16202F"/><path d="M7 25c1-5 4.5-7 8-7s7 2 8 7z" fill="#16202F"/></svg>'
+  quiz: '<svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#16202F" stroke-width="3" stroke-linecap="round"><path d="M10 10a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V19"/></g><circle cx="15" cy="25" r="2" fill="#16202F"/></svg>'
 };
 function labTiles() {
   const res = json('hlab-res') || {}, k = G.dayKey();
